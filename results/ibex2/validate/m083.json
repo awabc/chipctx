@@ -1,0 +1,65 @@
+{
+ "id": "m083",
+ "file": "rtl/ibex_fetch_fifo.sv",
+ "line": 107,
+ "op": "and_or",
+ "prog": "zcmp_lost.elf",
+ "edges": 6000,
+ "symptom": {
+  "edge": 17,
+  "msg": "instruction 3: retired pc 0x1000f2, the ISA model retires 0x1000f4",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+  ],
+  "expected": [
+   "32'd1048820"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_fetch_fifo.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 326,
+     "patched_units": 1,
+     "changed_values": 177444,
+     "runs": 349210,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 36.8
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 36.8,
+   "edit": "assign aligned_is_compressed   = (rdata[ 1: 0] != 2'b11) & ~err;"
+  },
+  "wrong": {
+   "patch": "wrong__ibex_fetch_fifo.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 64,
+     "patched_units": 1,
+     "changed_values": 0,
+     "runs": 66,
+     "verdict": "fail",
+     "failure": {
+      "edge": 17,
+      "msg": "instruction 3: retired pc 0x1000f2, the ISA model retires 0x1000f4",
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+      ],
+      "expected": [
+       "32'd1048820"
+      ]
+     },
+     "seconds": 2.7
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 2.7,
+   "edit": "line 107: assign aligned_is_compressed   = (rdata[ 1: 0] == 2'b11) | ~err;"
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "m024",
+ "file": "rtl/ibex_prefetch_buffer.sv",
+ "line": 184,
+ "op": "neg_if",
+ "prog": "zcmp_lost.elf",
+ "edges": 6000,
+ "symptom": {
+  "edge": 12,
+  "msg": "instruction 0 (pc 0x1000e6): writes x2=0x6f8000, the ISA model x2=0x138000",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd1277952"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_prefetch_buffer.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 326,
+     "patched_units": 1,
+     "changed_values": 177544,
+     "runs": 369412,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 43.9
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 44.0,
+   "edit": "if (fetch_addr_en) begin"
+  }
+ }
+}

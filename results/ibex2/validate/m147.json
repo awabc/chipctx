@@ -1,0 +1,38 @@
+{
+ "id": "m147",
+ "file": "rtl/ibex_decoder.sv",
+ "line": 363,
+ "op": "const",
+ "prog": "zcmp_lost.elf",
+ "edges": 6000,
+ "symptom": {
+  "edge": 18,
+  "msg": "instruction 1: retired pc 0x100084, the ISA model retires 0x1000ea",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+  ],
+  "expected": [
+   "32'd1048810"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_decoder.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 326,
+     "patched_units": 1,
+     "changed_values": 178300,
+     "runs": 333616,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 25.1
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 25.1,
+   "edit": "3'b111: illegal_insn = 1'b0;"
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "m011",
+ "file": "rtl/ibex_compressed_decoder.sv",
+ "line": 167,
+ "op": "const",
+ "prog": "zcmp_lost.elf",
+ "edges": 300,
+ "symptom": {
+  "edge": 23,
+  "msg": "instruction 9 (pc 0x10010a): stores (1277948, (0, 4)), the ISA model (1277948, (572662306, 4))",
+  "signals": [],
+  "expected": []
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_compressed_decoder.sv",
+   "tests": {
+    "failing": {
+     "edges": 300,
+     "replayed_through": 298,
+     "patched_units": 1,
+     "changed_values": 141789,
+     "runs": 272208,
+     "verdict": "open",
+     "horizon": 299,
+     "reason": "the recording ends with $finish, which the patched design no longer executes there",
+     "seconds": 28.9
+    }
+   },
+   "verdict": "OPEN",
+   "seconds": 28.9,
+   "edit": "rlist = {1'b0, instr_rlist};"
+  },
+  "wrong": {
+   "patch": "wrong__ibex_compressed_decoder.sv",
+   "tests": {
+    "failing": {
+     "edges": 300,
+     "replayed_through": 64,
+     "patched_units": 1,
+     "changed_values": 15343,
+     "runs": 30913,
+     "verdict": "fail",
+     "failure": {
+      "edge": 23,
+      "msg": "instruction 9 (pc 0x10010a): stores (1277948, (0, 4)), the ISA model (1277948, (572662306, 4))",
+      "signals": [],
+      "expected": []
+     },
+     "seconds": 6.2
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 6.2,
+   "edit": "line 168: if (rlist != 5'd15) begin"
+  }
+ }
+}

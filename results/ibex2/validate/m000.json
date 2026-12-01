@@ -1,0 +1,65 @@
+{
+ "id": "m000",
+ "file": "rtl/ibex_fetch_fifo.sv",
+ "line": 219,
+ "op": "and_or",
+ "prog": "zcmp_lost.elf",
+ "edges": 6000,
+ "symptom": {
+  "edge": 19,
+  "msg": "instruction 2: retired pc 0x100084, the ISA model retires 0x1000f0",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+  ],
+  "expected": [
+   "32'd1048816"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_fetch_fifo.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 326,
+     "patched_units": 1,
+     "changed_values": 177580,
+     "runs": 343272,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 35.8
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 35.9,
+   "edit": "assign valid_d [DEPTH-1]          = valid_popped[DEPTH-1] & ~clear_i;"
+  },
+  "wrong": {
+   "patch": "wrong__ibex_fetch_fifo.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 64,
+     "patched_units": 1,
+     "changed_values": 26104,
+     "runs": 50334,
+     "verdict": "fail",
+     "failure": {
+      "edge": 17,
+      "msg": "instruction 2: retired pc 0x1004c2, the ISA model retires 0x1000f0",
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+      ],
+      "expected": [
+       "32'd1048816"
+      ]
+     },
+     "seconds": 10.3
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 10.3,
+   "edit": "line 220: assign entry_en[DEPTH-1]          = in_valid_i;"
+  }
+ }
+}

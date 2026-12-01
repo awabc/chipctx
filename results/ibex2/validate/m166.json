@@ -1,0 +1,38 @@
+{
+ "id": "m166",
+ "file": "rtl/ibex_fetch_fifo.sv",
+ "line": 114,
+ "op": "neg_if",
+ "prog": "zcmp_lost.elf",
+ "edges": 6000,
+ "symptom": {
+  "edge": 9,
+  "msg": "instruction 0: retired pc 0x100080, the ISA model retires 0x1000e6",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+  ],
+  "expected": [
+   "32'd1048806"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_fetch_fifo.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 326,
+     "patched_units": 1,
+     "changed_values": 157738,
+     "runs": 294013,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 22.7
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 22.8,
+   "edit": "if (out_addr_o[1]) begin"
+  }
+ }
+}

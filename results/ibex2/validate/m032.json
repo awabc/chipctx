@@ -1,0 +1,73 @@
+{
+ "id": "m032",
+ "file": "rtl/ibex_multdiv_fast.sv",
+ "line": 408,
+ "op": "and_or",
+ "prog": "p1.elf",
+ "edges": 634,
+ "symptom": {
+  "edge": 120,
+  "msg": "instruction 66 (pc 0x1001e4): writes x7=0xffffffff, the ISA model x7=0x1",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd1"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_multdiv_fast.sv",
+   "tests": {
+    "failing": {
+     "edges": 634,
+     "replayed_through": 632,
+     "patched_units": 1,
+     "changed_values": 158040,
+     "runs": 280754,
+     "verdict": "open",
+     "horizon": 633,
+     "reason": "the recording ends with $finish, which the patched design no longer executes there",
+     "seconds": 39.5
+    }
+   },
+   "verdict": "OPEN",
+   "seconds": 39.6,
+   "edit": "assign div_change_sign = (div_sign_a ^ div_sign_b) & ~div_by_zero_q;",
+   "exactness": {
+    "edges": 633,
+    "signals": 1817,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__ibex_multdiv_fast.sv",
+   "tests": {
+    "failing": {
+     "edges": 634,
+     "replayed_through": 128,
+     "patched_units": 1,
+     "changed_values": 2446,
+     "runs": 4028,
+     "verdict": "fail",
+     "failure": {
+      "edge": 120,
+      "msg": "instruction 66 (pc 0x1001e4): writes x7=0xfffffffe, the ISA model x7=0x1",
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+      ],
+      "expected": [
+       "32'd1"
+      ]
+     },
+     "seconds": 4.5
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 4.5,
+   "edit": "line 407: assign div_sign_b      = op_b_i[31];"
+  }
+ }
+}

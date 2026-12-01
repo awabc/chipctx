@@ -1,0 +1,40 @@
+{
+ "id": "m119",
+ "file": "rtl/ibex_fetch_fifo.sv",
+ "line": 249,
+ "op": "neg_if",
+ "prog": "zcmp_lost.elf",
+ "edges": 6000,
+ "symptom": {
+  "edge": 12,
+  "msg": "instruction 0 (pc 0x1000e6): writes x8=0x30c, the ISA model x2=0x138000",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_addr",
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "5'b10",
+   "32'd1277952"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_fetch_fifo.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 326,
+     "patched_units": 3,
+     "changed_values": 141916,
+     "runs": 281988,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 32.0
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 32.1,
+   "edit": "if (entry_en[i]) begin"
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "m173",
+ "file": "rtl/ibex_decoder.sv",
+ "line": 455,
+ "op": "eq_ne",
+ "prog": "zcmp_lost.elf",
+ "edges": 54,
+ "symptom": {
+  "edge": 27,
+  "msg": "instruction 8: retired pc 0x100084, the ISA model retires 0x100108",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+  ],
+  "expected": [
+   "32'd1048840"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_decoder.sv",
+   "tests": {
+    "failing": {
+     "edges": 54,
+     "replayed_through": 52,
+     "patched_units": 1,
+     "changed_values": 18277,
+     "runs": 38222,
+     "verdict": "open",
+     "horizon": 53,
+     "reason": "the recording ends with $finish, which the patched design no longer executes there",
+     "seconds": 5.2
+    }
+   },
+   "verdict": "OPEN",
+   "seconds": 5.2,
+   "edit": "if ({instr[26], instr[13:12]} == {1'b1, 2'b01}) begin"
+  },
+  "wrong": {
+   "patch": "wrong__ibex_decoder.sv",
+   "tests": {
+    "failing": {
+     "edges": 54,
+     "replayed_through": 53,
+     "patched_units": 1,
+     "changed_values": 0,
+     "runs": 55,
+     "verdict": "fail",
+     "failure": {
+      "edge": 27,
+      "msg": "instruction 8: retired pc 0x100084, the ISA model retires 0x100108",
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+      ],
+      "expected": [
+       "32'd1048840"
+      ]
+     },
+     "seconds": 2.1
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 2.1,
+   "edit": "line 455: if ({instr[26], instr[13:12]} != {1'b0, 2'b01}) begin"
+  }
+ }
+}

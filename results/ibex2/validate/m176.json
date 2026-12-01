@@ -1,0 +1,40 @@
+{
+ "id": "m176",
+ "file": "rtl/ibex_compressed_decoder.sv",
+ "line": 661,
+ "op": "neg_if",
+ "prog": "zcmp_lost.elf",
+ "edges": 336,
+ "symptom": {
+  "edge": 43,
+  "msg": "instruction 22 (pc 0x10012c): writes x2=0x138000, the ISA model x1=0x33333333",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_addr",
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "5'b1",
+   "32'd858993459"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_compressed_decoder.sv",
+   "tests": {
+    "failing": {
+     "edges": 336,
+     "replayed_through": 326,
+     "patched_units": 1,
+     "changed_values": 127289,
+     "runs": 264308,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 25.6
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 25.6,
+   "edit": "if (cm_rlist_q == 5'd4) begin"
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "m030",
+ "file": "rtl/ibex_decoder.sv",
+ "line": 705,
+ "op": "neg_if",
+ "prog": "zcmp_lost.elf",
+ "edges": 386,
+ "symptom": {
+  "edge": 11,
+  "msg": "instruction 0: retired pc 0x100084, the ISA model retires 0x1000e6",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+  ],
+  "expected": [
+   "32'd1048806"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_decoder.sv",
+   "tests": {
+    "failing": {
+     "edges": 386,
+     "replayed_through": 326,
+     "patched_units": 1,
+     "changed_values": 157611,
+     "runs": 319664,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 36.4
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 36.4,
+   "edit": "if (instr_first_cycle_i && !BranchTargetALU) begin"
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "id": "m122",
+ "file": "rtl/ibex_fetch_fifo.sv",
+ "line": 217,
+ "op": "and_or",
+ "prog": "zcmp_lost.elf",
+ "edges": 6000,
+ "symptom": {
+  "edge": 14,
+  "msg": "instruction 2: retired pc 0x1000ec, the ISA model retires 0x1000f0",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+  ],
+  "expected": [
+   "32'd1048816"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_fetch_fifo.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 326,
+     "patched_units": 1,
+     "changed_values": 145552,
+     "runs": 301166,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 34.2
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 34.3,
+   "edit": "assign valid_pushed     [DEPTH-1] = valid_q[DEPTH-1] | (in_valid_i & lowest_free_entry[DEPTH-1]);"
+  },
+  "wrong": {
+   "patch": "wrong__ibex_fetch_fifo.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 64,
+     "patched_units": 1,
+     "changed_values": 25120,
+     "runs": 51532,
+     "verdict": "fail",
+     "failure": {
+      "edge": 28,
+      "msg": "instruction 14: retired pc 0x100110, the ISA model retires 0x100114",
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+      ],
+      "expected": [
+       "32'd1048852"
+      ]
+     },
+     "seconds": 9.0
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 9.0,
+   "edit": "line 217: assign valid_pushed     [DEPTH-1] = valid_q[DEPTH-1] & (in_valid_i | lowest_free_entry[DEPTH-1]);"
+  }
+ }
+}

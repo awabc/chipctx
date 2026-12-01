@@ -1,0 +1,71 @@
+{
+ "id": "m152",
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 408,
+ "op": "neg_if",
+ "prog": "p1.elf",
+ "edges": 635,
+ "symptom": {
+  "edge": 120,
+  "msg": "instruction 66 (pc 0x1001e4): writes x7=0x0, the ISA model x7=0x1",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd1"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_id_stage.sv",
+   "tests": {
+    "failing": {
+     "edges": 635,
+     "replayed_through": 634,
+     "patched_units": 2,
+     "changed_values": 20518,
+     "runs": 33666,
+     "verdict": "pass",
+     "seconds": 9.5
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 9.5,
+   "edit": "end else if (imd_val_we_ex_i[i]) begin",
+   "exactness": {
+    "edges": 634,
+    "signals": 1817,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__ibex_id_stage.sv",
+   "tests": {
+    "failing": {
+     "edges": 635,
+     "replayed_through": 128,
+     "patched_units": 2,
+     "changed_values": 0,
+     "runs": 252,
+     "verdict": "fail",
+     "failure": {
+      "edge": 120,
+      "msg": "instruction 66 (pc 0x1001e4): writes x7=0x0, the ISA model x7=0x1",
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+      ],
+      "expected": [
+       "32'd1"
+      ]
+     },
+     "seconds": 2.3
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 2.3,
+   "edit": "line 406: if (!(!rst_ni)) begin"
+  }
+ }
+}

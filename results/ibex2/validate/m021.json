@@ -1,0 +1,58 @@
+{
+ "id": "m021",
+ "file": "rtl/ibex_compressed_decoder.sv",
+ "line": 524,
+ "op": "neg_if",
+ "prog": "zcmp_lost.elf",
+ "edges": 46,
+ "symptom": {
+  "edge": 26,
+  "msg": "instruction 8: retired pc 0x84, the ISA model retires 0x100108",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+  ],
+  "expected": [
+   "32'd1048840"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_compressed_decoder.sv",
+   "tests": {
+    "failing": {
+     "edges": 46,
+     "replayed_through": 44,
+     "patched_units": 1,
+     "changed_values": 13587,
+     "runs": 29235,
+     "verdict": "open",
+     "horizon": 45,
+     "reason": "the recording ends with $finish, which the patched design no longer executes there",
+     "seconds": 5.2
+    }
+   },
+   "verdict": "OPEN",
+   "seconds": 5.2,
+   "edit": "if (instr_i[6:2] != 5'b0) begin"
+  },
+  "wrong": {
+   "patch": "wrong__ibex_compressed_decoder.sv",
+   "tests": {
+    "failing": {
+     "edges": 46,
+     "replayed_through": 44,
+     "patched_units": 1,
+     "changed_values": 13576,
+     "runs": 29875,
+     "verdict": "open",
+     "horizon": 45,
+     "reason": "the recording ends with $finish, which the patched design no longer executes there",
+     "seconds": 5.8
+    }
+   },
+   "verdict": "OPEN",
+   "seconds": 5.8,
+   "edit": "line 523: if (instr_i[12] != 1'b0) begin"
+  }
+ }
+}

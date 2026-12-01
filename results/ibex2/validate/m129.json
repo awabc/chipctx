@@ -1,0 +1,69 @@
+{
+ "id": "m129",
+ "file": "rtl/ibex_decoder.sv",
+ "line": 300,
+ "op": "const",
+ "prog": "p10.elf",
+ "edges": 455,
+ "symptom": {
+  "edge": 222,
+  "msg": "instruction 155 (pc 0x1002d0): stores (1179668, (1179696, 4)), the ISA model (1179668, (0, 4))",
+  "signals": [],
+  "expected": []
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_decoder.sv",
+   "tests": {
+    "failing": {
+     "edges": 455,
+     "replayed_through": 453,
+     "patched_units": 1,
+     "changed_values": 84638,
+     "runs": 153307,
+     "verdict": "open",
+     "horizon": 454,
+     "reason": "the recording ends with $finish, which the patched design no longer executes there",
+     "seconds": 21.6
+    }
+   },
+   "verdict": "OPEN",
+   "seconds": 21.6,
+   "edit": "rf_ren_b_o         = 1'b1;",
+   "exactness": {
+    "edges": 454,
+    "signals": 1817,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__ibex_decoder.sv",
+   "tests": {
+    "failing": {
+     "edges": 455,
+     "replayed_through": 64,
+     "patched_units": 1,
+     "changed_values": 762,
+     "runs": 1602,
+     "verdict": "fail",
+     "failure": {
+      "edge": 64,
+      "msg": "instruction 49 (pc 0x1001ce): writes x18=0x0, the ISA model x18=0x12477011",
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+      ],
+      "expected": [
+       "32'd306671633"
+      ]
+     },
+     "seconds": 2.3
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 2.3,
+   "edit": "line 301: data_req_o         = 1'b0;"
+  }
+ }
+}

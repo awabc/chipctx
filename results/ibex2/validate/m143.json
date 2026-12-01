@@ -1,0 +1,56 @@
+{
+ "id": "m143",
+ "file": "rtl/ibex_load_store_unit.sv",
+ "line": 395,
+ "op": "const",
+ "prog": "zcmp_lost.elf",
+ "edges": 328,
+ "symptom": {
+  "edge": 23,
+  "msg": "instruction 9: event ('x', 28, 0), the ISA model has ('st', 1277948, (572662306, 4))",
+  "signals": [],
+  "expected": []
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_load_store_unit.sv",
+   "tests": {
+    "failing": {
+     "edges": 328,
+     "replayed_through": 327,
+     "patched_units": 1,
+     "changed_values": 2744,
+     "runs": 5735,
+     "verdict": "pass",
+     "seconds": 6.4
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 6.4,
+   "edit": "ctrl_update         = 1'b1;"
+  },
+  "wrong": {
+   "patch": "wrong__ibex_load_store_unit.sv",
+   "tests": {
+    "failing": {
+     "edges": 328,
+     "replayed_through": 64,
+     "patched_units": 1,
+     "changed_values": 354,
+     "runs": 496,
+     "verdict": "fail",
+     "failure": {
+      "edge": 23,
+      "msg": "instruction 9: event ('x', 28, 0), the ISA model has ('st', 1277948, (572662306, 4))",
+      "signals": [],
+      "expected": []
+     },
+     "seconds": 2.5
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 2.5,
+   "edit": "line 396: addr_update         = 1'b0;"
+  }
+ }
+}

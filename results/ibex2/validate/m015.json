@@ -1,0 +1,44 @@
+{
+ "id": "m015",
+ "file": "rtl/ibex_load_store_unit.sv",
+ "line": 309,
+ "op": "neg_if",
+ "prog": "p1.elf",
+ "edges": 635,
+ "symptom": {
+  "edge": 554,
+  "msg": "instruction 354 (pc 0x1004be): writes x13=0xc0, the ISA model x13=0xffffffc0",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd4294967232"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_load_store_unit.sv",
+   "tests": {
+    "failing": {
+     "edges": 635,
+     "replayed_through": 634,
+     "patched_units": 1,
+     "changed_values": 102,
+     "runs": 849,
+     "verdict": "pass",
+     "seconds": 6.9
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 6.9,
+   "edit": "if (!data_sign_ext_q) begin",
+   "exactness": {
+    "edges": 634,
+    "signals": 1817,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  }
+ }
+}

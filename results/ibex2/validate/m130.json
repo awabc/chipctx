@@ -1,0 +1,38 @@
+{
+ "id": "m130",
+ "file": "rtl/ibex_fetch_fifo.sv",
+ "line": 120,
+ "op": "neg_if",
+ "prog": "zcmp_lost.elf",
+ "edges": 6000,
+ "symptom": {
+  "edge": 11,
+  "msg": "instruction 0 (pc 0x1000e6): writes x2=0xaed98000, the ISA model x2=0x138000",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd1277952"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_fetch_fifo.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 326,
+     "patched_units": 1,
+     "changed_values": 173050,
+     "runs": 337688,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 36.7
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 36.8,
+   "edit": "if (unaligned_is_compressed) begin"
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "m007",
+ "file": "rtl/ibex_prefetch_buffer.sv",
+ "line": 203,
+ "op": "eq_ne",
+ "prog": "zcmp_lost.elf",
+ "edges": 76,
+ "symptom": {
+  "edge": 13,
+  "msg": "instruction 0 (pc 0x1000e6): writes x27=0x0, the ISA model x2=0x138000",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_addr",
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "5'b10",
+   "32'd1277952"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_prefetch_buffer.sv",
+   "tests": {
+    "failing": {
+     "verdict": "open",
+     "reason": "the patch changes no executable statement (declarations, ports or new processes are not replayed): re-simulate",
+     "seconds": 2.4
+    }
+   },
+   "verdict": "OPEN",
+   "seconds": 2.4,
+   "edit": "if (i == 0) begin : g_req0"
+  },
+  "wrong": {
+   "patch": "wrong__ibex_prefetch_buffer.sv",
+   "tests": {
+    "failing": {
+     "verdict": "invalid",
+     "reason": "the patched design does not elaborate: ../../../../private/var/folders/m4/k2mzh_x14_l57lnc7rh5x_vw0000gn/T/chipctx_patches/7cb00703dffb1b81/wrong__ibex_prefetch_buffer.sv:207:61: error: expected ')'\n                                      rdata_outstanding_q[i];\n                                                            ^\n../../../../priv",
+     "seconds": 0.4
+    }
+   },
+   "verdict": "INVALID",
+   "seconds": 0.4,
+   "edit": "line 206: assign rdata_outstanding_n[i] = (valid_req |"
+  }
+ }
+}

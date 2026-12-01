@@ -1,0 +1,70 @@
+{
+ "id": "m054",
+ "file": "rtl/ibex_compressed_decoder.sv",
+ "line": 636,
+ "op": "neg_if",
+ "prog": "zcmp_lost.elf",
+ "edges": 294,
+ "symptom": {
+  "edge": 42,
+  "msg": "instruction 21 (pc 0x10012c): writes x2=0x138000, the ISA model x8=0x11111111",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_addr",
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "5'b1000",
+   "32'd286331153"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_compressed_decoder.sv",
+   "tests": {
+    "failing": {
+     "edges": 294,
+     "replayed_through": 292,
+     "patched_units": 1,
+     "changed_values": 127139,
+     "runs": 252931,
+     "verdict": "open",
+     "horizon": 293,
+     "reason": "the recording ends with $finish, which the patched design no longer executes there",
+     "seconds": 29.2
+    }
+   },
+   "verdict": "OPEN",
+   "seconds": 29.2,
+   "edit": "end else if (cm_rlist_d == 5'd4) begin"
+  },
+  "wrong": {
+   "patch": "wrong__ibex_compressed_decoder.sv",
+   "tests": {
+    "failing": {
+     "edges": 294,
+     "replayed_through": 64,
+     "patched_units": 1,
+     "changed_values": 0,
+     "runs": 66,
+     "verdict": "fail",
+     "failure": {
+      "edge": 42,
+      "msg": "instruction 21 (pc 0x10012c): writes x2=0x138000, the ISA model x8=0x11111111",
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_addr",
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+      ],
+      "expected": [
+       "5'b1000",
+       "32'd286331153"
+      ]
+     },
+     "seconds": 2.8
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 2.8,
+   "edit": "line 635: illegal_instr_o = 1'b0;"
+  }
+ }
+}

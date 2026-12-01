@@ -1,0 +1,72 @@
+{
+ "id": "m188",
+ "file": "rtl/ibex_alu.sv",
+ "line": 378,
+ "op": "const",
+ "prog": "p1.elf",
+ "edges": 705,
+ "symptom": {
+  "edge": 79,
+  "msg": "instruction 61 (pc 0x1001d0): writes x20=0x87d4bfff, the ISA model x20=0xfffffedc",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd4294967004"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_alu.sv",
+   "tests": {
+    "failing": {
+     "edges": 705,
+     "replayed_through": 633,
+     "patched_units": 1,
+     "changed_values": 145299,
+     "runs": 263579,
+     "verdict": "pass",
+     "finished_at": 634,
+     "seconds": 32.9
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 32.9,
+   "edit": "default:  bwlogic_op_b_negate = 1'b0;",
+   "exactness": {
+    "edges": 634,
+    "signals": 1817,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__ibex_alu.sv",
+   "tests": {
+    "failing": {
+     "edges": 705,
+     "replayed_through": 128,
+     "patched_units": 1,
+     "changed_values": 0,
+     "runs": 130,
+     "verdict": "fail",
+     "failure": {
+      "edge": 79,
+      "msg": "instruction 61 (pc 0x1001d0): writes x20=0x87d4bfff, the ISA model x20=0xfffffedc",
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+      ],
+      "expected": [
+       "32'd4294967004"
+      ]
+     },
+     "seconds": 3.0
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 3.0,
+   "edit": "line 377: ALU_CMIX: bwlogic_op_b_negate = (RV32B == RV32BNone) ? ~instr_first_cycle_i : 1'b0;"
+  }
+ }
+}

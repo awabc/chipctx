@@ -1,0 +1,71 @@
+{
+ "id": "m191",
+ "file": "rtl/ibex_alu.sv",
+ "line": 315,
+ "op": "const",
+ "prog": "p1.elf",
+ "edges": 635,
+ "symptom": {
+  "edge": 54,
+  "msg": "instruction 39 (pc 0x1001a8): writes x13=0xe0000000, the ISA model x13=0xfffffff0",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd4294967280"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_alu.sv",
+   "tests": {
+    "failing": {
+     "edges": 635,
+     "replayed_through": 634,
+     "patched_units": 1,
+     "changed_values": 12749,
+     "runs": 18442,
+     "verdict": "pass",
+     "seconds": 8.1
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 8.1,
+   "edit": "default: shift_left = 1'b0;",
+   "exactness": {
+    "edges": 634,
+    "signals": 1817,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__ibex_alu.sv",
+   "tests": {
+    "failing": {
+     "edges": 635,
+     "replayed_through": 64,
+     "patched_units": 1,
+     "changed_values": 0,
+     "runs": 66,
+     "verdict": "fail",
+     "failure": {
+      "edge": 54,
+      "msg": "instruction 39 (pc 0x1001a8): writes x13=0xe0000000, the ISA model x13=0xfffffff0",
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+      ],
+      "expected": [
+       "32'd4294967280"
+      ]
+     },
+     "seconds": 2.0
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 2.0,
+   "edit": "line 314: (shift_amt[5] ? instr_first_cycle_i : ~instr_first_cycle_i) : 1'b1;"
+  }
+ }
+}

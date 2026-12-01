@@ -1,0 +1,56 @@
+{
+ "id": "m070",
+ "file": "rtl/ibex_wb_stage.sv",
+ "line": 145,
+ "op": "and_or",
+ "prog": "zcmp_lost.elf",
+ "edges": 6000,
+ "symptom": {
+  "edge": 17,
+  "msg": "instruction 3 (pc 0x1000f4): writes x8=0x111, the ISA model x8=0x11111111",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd286331153"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_wb_stage.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 326,
+     "patched_units": 1,
+     "changed_values": 173371,
+     "runs": 356050,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 39.4
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 39.4,
+   "edit": "assign rf_write_wb_o = wb_valid_q & (rf_we_wb_q | (wb_instr_type_q == WB_INSTR_LOAD));"
+  },
+  "wrong": {
+   "patch": "wrong__ibex_wb_stage.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 326,
+     "patched_units": 1,
+     "changed_values": 173617,
+     "runs": 364327,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 40.2
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 40.2,
+   "edit": "line 145: assign rf_write_wb_o = wb_valid_q | (rf_we_wb_q & (wb_instr_type_q == WB_INSTR_LOAD));"
+  }
+ }
+}

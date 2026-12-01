@@ -1,0 +1,56 @@
+{
+ "id": "m114",
+ "file": "rtl/ibex_ex_block.sv",
+ "line": 76,
+ "op": "eq_ne",
+ "prog": "p1.elf",
+ "edges": 511,
+ "symptom": {
+  "edge": 84,
+  "msg": "instruction 66 (pc 0x1001e4): writes x7=0x87d4becf, the ISA model x7=0x1",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd1"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_ex_block.sv",
+   "tests": {
+    "failing": {
+     "verdict": "open",
+     "reason": "the patch changes no executable statement (declarations, ports or new processes are not replayed): re-simulate",
+     "seconds": 2.9
+    }
+   },
+   "verdict": "OPEN",
+   "seconds": 2.9,
+   "edit": "if (RV32M != RV32MNone) begin : gen_multdiv_m",
+   "exactness": {
+    "edges": 510,
+    "signals": 1817,
+    "mismatches": 201393,
+    "first": [
+     "ibex_simple_system.u_top.u_ibex_top.u_ibex_core.imd_val_we_ex",
+     81
+    ],
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__ibex_ex_block.sv",
+   "tests": {
+    "failing": {
+     "verdict": "open",
+     "reason": "the patch changes no executable statement (declarations, ports or new processes are not replayed): re-simulate",
+     "seconds": 2.4
+    }
+   },
+   "verdict": "OPEN",
+   "seconds": 2.4,
+   "edit": "line 77: assign multdiv_sel = mult_sel_i;"
+  }
+ }
+}

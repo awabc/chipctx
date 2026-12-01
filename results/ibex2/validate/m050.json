@@ -1,0 +1,72 @@
+{
+ "id": "m050",
+ "file": "rtl/ibex_multdiv_fast.sv",
+ "line": 449,
+ "op": "const",
+ "prog": "p4.elf",
+ "edges": 860,
+ "symptom": {
+  "edge": 697,
+  "msg": "instruction 324 (pc 0x10047a): writes x5=0xffffffff, the ISA model x5=0x1",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd1"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_multdiv_fast.sv",
+   "tests": {
+    "failing": {
+     "edges": 860,
+     "replayed_through": 753,
+     "patched_units": 1,
+     "changed_values": 149743,
+     "runs": 282135,
+     "verdict": "pass",
+     "finished_at": 754,
+     "seconds": 39.3
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 39.4,
+   "edit": "alu_operand_b_o  = {~op_b_i, 1'b1};",
+   "exactness": {
+    "edges": 754,
+    "signals": 1817,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__ibex_multdiv_fast.sv",
+   "tests": {
+    "failing": {
+     "edges": 860,
+     "replayed_through": 704,
+     "patched_units": 1,
+     "changed_values": 1406,
+     "runs": 2143,
+     "verdict": "fail",
+     "failure": {
+      "edge": 697,
+      "msg": "instruction 324 (pc 0x10047a): writes x5=0xffffffff, the ISA model x5=0x1",
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+      ],
+      "expected": [
+       "32'd1"
+      ]
+     },
+     "seconds": 3.1
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 3.1,
+   "edit": "line 448: alu_operand_a_o  = {32'h0  , 1'b0};"
+  }
+ }
+}

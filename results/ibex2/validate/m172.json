@@ -1,0 +1,65 @@
+{
+ "id": "m172",
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 798,
+ "op": "neg_if",
+ "prog": "zcmp_lost.elf",
+ "edges": 365,
+ "symptom": {
+  "edge": 24,
+  "msg": "instruction 10 (pc 0x10010a): stores (1277948, (572662306, 4)), the ISA model (1277944, (286331153, 4))",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_mem_addr"
+  ],
+  "expected": [
+   "32'd1277944"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_id_stage.sv",
+   "tests": {
+    "failing": {
+     "edges": 365,
+     "replayed_through": 326,
+     "patched_units": 1,
+     "changed_values": 132174,
+     "runs": 272065,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 30.3
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 30.4,
+   "edit": "if (!WritebackStage) begin"
+  },
+  "wrong": {
+   "patch": "wrong__ibex_id_stage.sv",
+   "tests": {
+    "failing": {
+     "edges": 365,
+     "replayed_through": 64,
+     "patched_units": 1,
+     "changed_values": 28411,
+     "runs": 57152,
+     "verdict": "fail",
+     "failure": {
+      "edge": 10,
+      "msg": "instruction 0: retired pc 0x100084, the ISA model retires 0x1000e6",
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+      ],
+      "expected": [
+       "32'd1048806"
+      ]
+     },
+     "seconds": 8.6
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 8.6,
+   "edit": "line 796: unique case (1'b0)"
+  }
+ }
+}

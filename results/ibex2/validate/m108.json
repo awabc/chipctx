@@ -1,0 +1,57 @@
+{
+ "id": "m108",
+ "file": "rtl/ibex_alu.sv",
+ "line": 100,
+ "op": "const",
+ "prog": "zcmp_lost.elf",
+ "edges": 6000,
+ "symptom": {
+  "edge": 12,
+  "msg": "instruction 0 (pc 0x1000e6): writes x2=0x138001, the ISA model x2=0x138000",
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd1277952"
+  ]
+ },
+ "patches": {
+  "true": {
+   "patch": "true__ibex_alu.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 326,
+     "patched_units": 1,
+     "changed_values": 164621,
+     "runs": 364501,
+     "verdict": "pass",
+     "finished_at": 327,
+     "seconds": 38.3
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 38.3,
+   "edit": "default:           adder_in_b = {operand_b_i, 1'b0};"
+  },
+  "wrong": {
+   "patch": "wrong__ibex_alu.sv",
+   "tests": {
+    "failing": {
+     "edges": 6000,
+     "replayed_through": 968,
+     "patched_units": 1,
+     "changed_values": 343254,
+     "runs": 600008,
+     "verdict": "open",
+     "horizon": 969,
+     "reason": "replay budget exhausted",
+     "seconds": 67.6
+    }
+   },
+   "verdict": "OPEN",
+   "seconds": 67.7,
+   "edit": "line 97: unique case (1'b0)"
+  }
+ }
+}
