@@ -1,0 +1,156 @@
+{
+ "id": "e067",
+ "file": "eth_mac_10g_fifo.v",
+ "line": 172,
+ "op": "const",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__eth_mac_10g_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 8603,
+     "runs": 6455,
+     "verdict": "pass",
+     "seconds": 5.2
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 8647,
+     "runs": 6488,
+     "verdict": "pass",
+     "seconds": 4.3
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 8747,
+     "runs": 6563,
+     "verdict": "pass",
+     "seconds": 3.8
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 8603,
+     "runs": 6455,
+     "verdict": "pass",
+     "seconds": 2.8
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 16.1,
+   "edit": "tx_sync_reg_1 <= 1'b0;",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__eth_mac_10g_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 64,
+     "patched_units": 1,
+     "changed_values": 10,
+     "runs": 39,
+     "verdict": "fail",
+     "failure": {
+      "edge": 23,
+      "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.tx_error_underflow"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     },
+     "seconds": 0.6
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.6,
+   "edit": "line 171: if (!(tx_rst)) begin"
+  },
+  "unpatched": {
+   "patch": "unpatched__eth_mac_10g_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 0.4,
+     "verdict": "fail",
+     "failure": {
+      "edge": 23,
+      "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.tx_error_underflow"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.4,
+   "edit": ""
+  },
+  "overfit_nonin": {
+   "patch": "overfit_nonin__eth_mac_10g_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 8593,
+     "runs": 6450,
+     "verdict": "pass",
+     "seconds": 3.0
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 8637,
+     "runs": 6483,
+     "verdict": "pass",
+     "seconds": 3.0
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 8737,
+     "runs": 6558,
+     "verdict": "pass",
+     "seconds": 2.8
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 8593,
+     "runs": 6450,
+     "verdict": "pass",
+     "seconds": 2.8
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 11.7,
+   "edit": "eth_mac_10g_fifo.v:174: tx_sync_reg_1 <= (tx_sync_reg_1 ^ {tx_error_underflow_int}) & ~logic_rst;"
+  }
+ }
+}

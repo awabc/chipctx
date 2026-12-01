@@ -1,0 +1,68 @@
+{
+ "id": "e054",
+ "file": "axis_xgmii_rx_64.v",
+ "line": 256,
+ "op": "const",
+ "failing_test": "sim",
+ "design_tokens": 38952,
+ "oracle_file": 4178,
+ "fix_drivers": 1,
+ "checker_symptom": {
+  "edge": 248,
+  "msg": "output beat 13 (input frame 0) differs: tb.dut.rx_axis_tlast",
+  "signals": [
+   "tb.dut.rx_axis_tlast"
+  ],
+  "expected": [
+   "1'b1"
+  ]
+ },
+ "checker": {
+  "repair": {
+   "tree_tokens_until_fix": 25674,
+   "tree_steps": 1744,
+   "drivers": 195,
+   "tokens_until_fix": 3308,
+   "seconds": 21.8
+  },
+  "why": {
+   "tokens_until_fix": 3221,
+   "drivers": 804
+  },
+  "static": {
+   "k1": null,
+   "k2": null,
+   "k3": 9114,
+   "k4": 9676
+  }
+ },
+ "golden_symptom": {
+  "edge": 141,
+  "msg": "differs from the reference run: tb.dut.rx_fifo_good_frame",
+  "signals": [
+   "tb.dut.rx_fifo_good_frame"
+  ],
+  "expected": [
+   "1'b1"
+  ]
+ },
+ "golden": {
+  "repair": {
+   "tree_tokens_until_fix": null,
+   "tree_steps": 1826,
+   "drivers": 113,
+   "tokens_until_fix": null,
+   "seconds": 6.5
+  },
+  "why": {
+   "tokens_until_fix": 2289,
+   "drivers": 468
+  },
+  "static": {
+   "k1": null,
+   "k2": null,
+   "k3": null,
+   "k4": null
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "e066",
+ "patches": {
+  "true": {
+   "replay": "CERTIFIED",
+   "resim": "pass",
+   "agree": true,
+   "resim_seconds": 65.5,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  },
+  "wrong": {
+   "replay": "REJECTED",
+   "resim": "fail",
+   "agree": true,
+   "resim_seconds": 51.4,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": {
+     "edge": 496,
+     "msg": "output beat 84 (input frame 10) differs: tb.dut.rx_axis_tdata",
+     "signals": [
+      "tb.dut.rx_axis_tdata"
+     ],
+     "expected": [
+      "64'h88b60e12c6754147/mask 0xffffffffffffffff"
+     ]
+    }
+   }
+  }
+ }
+}

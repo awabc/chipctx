@@ -104,6 +104,22 @@ class VCD:
             v = (v[0] if v[0] in "xz" else "0") * (w - len(v)) + v
         return v[-w:]
 
+    def at_edge(self, name, k):
+        """bit string of `name` at the timestamp of edge k itself, after the changes at that instant
+        (what a process triggered by that edge sees for a clock), or None."""
+        code = self.code_of.get(name)
+        if code is None or not (0 <= k < self.ncycles):
+            return None
+        ts = self.times[code]
+        i = bisect.bisect_right(ts, self.edges[k]) - 1
+        if i < 0:
+            return None
+        v = self.vals[code][i].lower()
+        w = self.width[code]
+        if len(v) < w:
+            v = (v[0] if v[0] in "xz" else "0") * (w - len(v)) + v
+        return v[-w:]
+
     def int(self, name, k):
         v = self.raw(name, k)
         if v is None or any(ch in "xz" for ch in v):

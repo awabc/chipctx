@@ -1,0 +1,45 @@
+{
+ "id": "e005",
+ "file": "axis_xgmii_rx_64.v",
+ "line": 265,
+ "op": "const",
+ "failing_test": "inj",
+ "design_tokens": 38952,
+ "oracle_file": 4178,
+ "fix_drivers": 1,
+ "checker_symptom": {
+  "edge": 2166,
+  "msg": "tb.dut.rx_error_bad_frame rose 2 times, expected 9",
+  "signals": [],
+  "expected": []
+ },
+ "golden_symptom": {
+  "edge": 164,
+  "msg": "differs from the reference run: tb.dut.rx_error_bad_frame",
+  "signals": [
+   "tb.dut.rx_error_bad_frame"
+  ],
+  "expected": [
+   "1'b1"
+  ]
+ },
+ "golden": {
+  "repair": {
+   "tree_tokens_until_fix": null,
+   "tree_steps": 732,
+   "drivers": 53,
+   "tokens_until_fix": null,
+   "seconds": 32.8
+  },
+  "why": {
+   "tokens_until_fix": 990,
+   "drivers": 613
+  },
+  "static": {
+   "k1": null,
+   "k2": null,
+   "k3": null,
+   "k4": 1822
+  }
+ }
+}

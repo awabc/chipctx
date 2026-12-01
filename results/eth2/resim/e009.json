@@ -1,0 +1,65 @@
+{
+ "id": "e009",
+ "patches": {
+  "true": {
+   "replay": "CERTIFIED",
+   "resim": "pass",
+   "agree": true,
+   "resim_seconds": 99.5,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  },
+  "wrong": {
+   "replay": "REJECTED",
+   "resim": "fail",
+   "agree": true,
+   "resim_seconds": 85.9,
+   "tests": {
+    "sim": {
+     "edge": 287,
+     "msg": "output beat 36 (input frame 2) differs: tb.dut.rx_axis_tlast",
+     "signals": [
+      "tb.dut.rx_axis_tlast"
+     ],
+     "expected": [
+      "1'b1"
+     ]
+    },
+    "seed2": {
+     "edge": 341,
+     "msg": "output beat 52 (input frame 2) differs: tb.dut.rx_axis_tlast",
+     "signals": [
+      "tb.dut.rx_axis_tlast"
+     ],
+     "expected": [
+      "1'b1"
+     ]
+    },
+    "seed3": {
+     "edge": 237,
+     "msg": "output beat 11 (input frame 0) differs: tb.dut.rx_axis_tlast",
+     "signals": [
+      "tb.dut.rx_axis_tlast"
+     ],
+     "expected": [
+      "1'b1"
+     ]
+    },
+    "inj": {
+     "edge": 287,
+     "msg": "output beat 26 (input frame 2) differs: tb.dut.rx_axis_tlast",
+     "signals": [
+      "tb.dut.rx_axis_tlast"
+     ],
+     "expected": [
+      "1'b1"
+     ]
+    }
+   }
+  }
+ }
+}

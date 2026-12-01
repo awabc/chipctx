@@ -1,0 +1,65 @@
+{
+ "id": "e062",
+ "patches": {
+  "true": {
+   "replay": "CERTIFIED",
+   "resim": "pass",
+   "agree": true,
+   "resim_seconds": 59.4,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  },
+  "wrong": {
+   "replay": "REJECTED",
+   "resim": "fail",
+   "agree": true,
+   "resim_seconds": 89.7,
+   "tests": {
+    "sim": {
+     "edge": 767,
+     "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.rx_error_bad_fcs"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed2": {
+     "edge": 313,
+     "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.rx_error_bad_fcs"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed3": {
+     "edge": 205,
+     "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.rx_error_bad_fcs"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "inj": {
+     "edge": 826,
+     "msg": "output beat 153 (input frame 17) differs: tb.dut.rx_axis_tdata",
+     "signals": [
+      "tb.dut.rx_axis_tdata"
+     ],
+     "expected": [
+      "64'h9a9b2e6a29d211a0/mask 0xffffffffffffffff"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "e006",
+ "patches": {
+  "true": {
+   "replay": "OPEN",
+   "resim": "pass",
+   "agree": null,
+   "resim_seconds": 122.2,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  },
+  "wrong": {
+   "replay": "OPEN",
+   "resim": "pass",
+   "agree": null,
+   "resim_seconds": 59.8,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  }
+ }
+}

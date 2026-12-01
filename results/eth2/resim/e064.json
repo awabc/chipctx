@@ -1,0 +1,65 @@
+{
+ "id": "e064",
+ "patches": {
+  "true": {
+   "replay": "CERTIFIED",
+   "resim": "pass",
+   "agree": true,
+   "resim_seconds": 59.1,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  },
+  "overfit_nonin": {
+   "replay": "REJECTED",
+   "resim": "fail",
+   "agree": true,
+   "resim_seconds": 79.0,
+   "tests": {
+    "sim": {
+     "edge": 126,
+     "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.tx_error_underflow"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed2": {
+     "edge": 132,
+     "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.tx_error_underflow"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed3": {
+     "edge": 119,
+     "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.tx_error_underflow"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "inj": {
+     "edge": 126,
+     "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.tx_error_underflow"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "id": "e031",
+ "file": "axis_async_fifo.v",
+ "line": 631,
+ "op": "neg_if",
+ "failing_test": "inj",
+ "design_tokens": 38952,
+ "oracle_file": 9566,
+ "fix_drivers": 18,
+ "checker_symptom": {
+  "edge": 2166,
+  "msg": "tb.dut.rx_fifo_bad_frame rose 0 times, expected 9",
+  "signals": [],
+  "expected": []
+ },
+ "golden_symptom": {
+  "edge": 141,
+  "msg": "differs from the reference run: tb.dut.rx_fifo_good_frame",
+  "signals": [
+   "tb.dut.rx_fifo_good_frame"
+  ],
+  "expected": [
+   "1'b1"
+  ]
+ },
+ "golden": {
+  "repair": {
+   "tree_tokens_until_fix": 172,
+   "tree_steps": 4,
+   "drivers": 7,
+   "tokens_until_fix": 184,
+   "seconds": 0.7
+  },
+  "why": {
+   "tokens_until_fix": 184,
+   "drivers": 8
+  },
+  "static": {
+   "k1": 203,
+   "k2": 203,
+   "k3": 203,
+   "k4": 203
+  }
+ }
+}

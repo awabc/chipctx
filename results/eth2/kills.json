@@ -1,0 +1,2710 @@
+{
+ "e000": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 139,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 145,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 129,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 468,
+    "msg": "tb.dut.rx_error_bad_frame rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 365,
+  "op": "eq_ne"
+ },
+ "e001": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 715,
+  "op": "const"
+ },
+ "e002": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 284,
+    "msg": "tb.dut.rx_error_bad_fcs rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 216,
+  "op": "const"
+ },
+ "e003": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 285,
+  "op": "const"
+ },
+ "e004": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 688,
+  "op": "const"
+ },
+ "e005": {
+  "status": "killed",
+  "failing_test": "inj",
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": {
+    "edge": 2166,
+    "msg": "tb.dut.rx_error_bad_frame rose 2 times, expected 9",
+    "signals": [],
+    "expected": []
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 265,
+  "op": "const"
+ },
+ "e006": {
+  "status": "killed",
+  "failing_test": "inj",
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": {
+    "edge": 19374,
+    "msg": "tb.dut.rx_error_bad_fcs rose 0 times, expected 9",
+    "signals": [],
+    "expected": []
+   }
+  },
+  "file": "axis_async_fifo.v",
+  "line": 357,
+  "op": "neg_if"
+ },
+ "e007": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 616,
+  "op": "const"
+ },
+ "e008": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 486,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 499,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 408,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 558,
+    "msg": "output beat 84 (input frame 10) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h88b60e12c6754147/mask 0xffffffffffffffff"
+    ]
+   }
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 423,
+  "op": "neg_if"
+ },
+ "e009": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 207,
+    "msg": "tb.dut.rx_fifo_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_fifo_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 251,
+    "msg": "tb.dut.rx_fifo_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_fifo_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 133,
+    "msg": "tb.dut.rx_fifo_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_fifo_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 248,
+    "msg": "output beat 14 (input frame 2) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h20175defe8ae1949/mask 0xffffffffffffffff"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 283,
+  "op": "const"
+ },
+ "e010": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 164,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 499,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 408,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 826,
+    "msg": "output beat 140 (input frame 15) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h420f8b9c6e6d98c6/mask 0xffffffffffffffff"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 384,
+  "op": "const"
+ },
+ "e011": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 498,
+  "op": "neg_if"
+ },
+ "e012": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 980,
+    "msg": "tb.dut.rx_error_bad_frame rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 440,
+  "op": "const"
+ },
+ "e013": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 369,
+  "op": "const"
+ },
+ "e014": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 457,
+  "op": "neg_if"
+ },
+ "e015": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 164,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 499,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 408,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 826,
+    "msg": "output beat 140 (input frame 15) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h420f8b9c6e6d98c6/mask 0xffffffffffffffff"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 199,
+  "op": "land_lor"
+ },
+ "e016": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 249,
+  "op": "const"
+ },
+ "e017": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 480,
+  "op": "const"
+ },
+ "e018": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 182,
+  "op": "land_lor"
+ },
+ "e019": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "eth_mac_10g_fifo.v",
+  "line": 179,
+  "op": "neg_if"
+ },
+ "e020": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 490,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed2": {
+    "edge": 493,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed3": {
+    "edge": 486,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "inj": {
+    "edge": 490,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   }
+  },
+  "file": "axis_async_fifo.v",
+  "line": 541,
+  "op": "neg_if"
+ },
+ "e021": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 704,
+  "op": "const"
+ },
+ "e022": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 386,
+  "op": "const"
+ },
+ "e023": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 114,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 118,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 110,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 439,
+    "msg": "tb.dut.rx_error_bad_fcs rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 251,
+  "op": "neg_if"
+ },
+ "e024": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 139,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 145,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 131,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 468,
+    "msg": "tb.dut.rx_error_bad_fcs rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 206,
+  "op": "const"
+ },
+ "e025": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 543,
+  "op": "const"
+ },
+ "e026": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 317,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 424,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 131,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 438,
+    "msg": "output beat 38 (input frame 5) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h827ab58a35dc6680/mask 0xffffffffffffffff"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 157,
+  "op": "eq_ne"
+ },
+ "e027": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 287,
+    "msg": "output beat 36 (input frame 2) differs: tb.dut.rx_axis_tkeep, tb.dut.rx_axis_tdata, tb.dut.rx_axis_tlast",
+    "signals": [
+     "tb.dut.rx_axis_tkeep",
+     "tb.dut.rx_axis_tdata",
+     "tb.dut.rx_axis_tlast"
+    ],
+    "expected": [
+     "8'd1",
+     "64'h54/mask 0xff",
+     "1'b1"
+    ]
+   },
+   "seed2": {
+    "edge": 341,
+    "msg": "output beat 52 (input frame 2) differs: tb.dut.rx_axis_tkeep, tb.dut.rx_axis_tdata, tb.dut.rx_axis_tlast",
+    "signals": [
+     "tb.dut.rx_axis_tkeep",
+     "tb.dut.rx_axis_tdata",
+     "tb.dut.rx_axis_tlast"
+    ],
+    "expected": [
+     "8'd1",
+     "64'h13/mask 0xff",
+     "1'b1"
+    ]
+   },
+   "seed3": {
+    "edge": 237,
+    "msg": "output beat 11 (input frame 0) differs: tb.dut.rx_axis_tkeep, tb.dut.rx_axis_tdata, tb.dut.rx_axis_tlast",
+    "signals": [
+     "tb.dut.rx_axis_tkeep",
+     "tb.dut.rx_axis_tdata",
+     "tb.dut.rx_axis_tlast"
+    ],
+    "expected": [
+     "8'd3",
+     "64'ha588/mask 0xffff",
+     "1'b1"
+    ]
+   },
+   "inj": {
+    "edge": 287,
+    "msg": "output beat 26 (input frame 2) differs: tb.dut.rx_axis_tkeep, tb.dut.rx_axis_tdata, tb.dut.rx_axis_tlast",
+    "signals": [
+     "tb.dut.rx_axis_tkeep",
+     "tb.dut.rx_axis_tdata",
+     "tb.dut.rx_axis_tlast"
+    ],
+    "expected": [
+     "8'd1",
+     "64'h54/mask 0xff",
+     "1'b1"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 281,
+  "op": "const"
+ },
+ "e028": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 141,
+    "msg": "tb.dut.rx_fifo_overflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_fifo_overflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 147,
+    "msg": "tb.dut.rx_fifo_overflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_fifo_overflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 133,
+    "msg": "tb.dut.rx_fifo_overflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_fifo_overflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 141,
+    "msg": "tb.dut.rx_fifo_overflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_fifo_overflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_async_fifo.v",
+  "line": 550,
+  "op": "const"
+ },
+ "e029": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 139,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 145,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 410,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 212,
+    "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h731e3ae8a87007dd/mask 0xffffffffffffffff"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 155,
+  "op": "eq_ne"
+ },
+ "e030": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 146,
+    "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h731e3ae8a87007dd/mask 0xffffffffffffffff"
+    ]
+   },
+   "seed2": {
+    "edge": 152,
+    "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h3c0c1a480730ecbb/mask 0xffffffffffffffff"
+    ]
+   },
+   "seed3": {
+    "edge": 138,
+    "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h3be4224ffd955254/mask 0xffffffffffffffff"
+    ]
+   },
+   "inj": {
+    "edge": 146,
+    "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h731e3ae8a87007dd/mask 0xffffffffffffffff"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 210,
+  "op": "const"
+ },
+ "e031": {
+  "status": "killed",
+  "failing_test": "inj",
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": {
+    "edge": 2166,
+    "msg": "tb.dut.rx_fifo_bad_frame rose 0 times, expected 9",
+    "signals": [],
+    "expected": []
+   }
+  },
+  "file": "axis_async_fifo.v",
+  "line": 631,
+  "op": "neg_if"
+ },
+ "e032": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 638,
+  "op": "const"
+ },
+ "e033": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 166,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 530,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 430,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 878,
+    "msg": "output beat 140 (input frame 15) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h420f8b9c6e6d98c6/mask 0xffffffffffffffff"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 351,
+  "op": "const"
+ },
+ "e034": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 490,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed2": {
+    "edge": 493,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed3": {
+    "edge": 486,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "inj": {
+    "edge": 490,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   }
+  },
+  "file": "axis_async_fifo.v",
+  "line": 693,
+  "op": "neg_if"
+ },
+ "e035": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 533,
+  "op": "const"
+ },
+ "e036": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 209,
+  "op": "const"
+ },
+ "e037": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 467,
+  "op": "const"
+ },
+ "e038": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 490,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed2": {
+    "edge": 493,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed3": {
+    "edge": 486,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "inj": {
+    "edge": 490,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   }
+  },
+  "file": "axis_async_fifo.v",
+  "line": 413,
+  "op": "neg_if"
+ },
+ "e039": {
+  "status": "build_or_run_fail"
+ },
+ "e040": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 437,
+  "op": "const"
+ },
+ "e041": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 63,
+    "msg": "tb.dut.rx_error_bad_frame rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 383,
+  "op": "eq_ne"
+ },
+ "e042": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 508,
+  "op": "neg_if"
+ },
+ "e043": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 490,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed2": {
+    "edge": 493,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed3": {
+    "edge": 486,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "inj": {
+    "edge": 490,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   }
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 630,
+  "op": "neg_if"
+ },
+ "e044": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 554,
+  "op": "const"
+ },
+ "e045": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 719,
+  "op": "const"
+ },
+ "e046": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 146,
+    "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h731e3ae8a87007dd/mask 0xffffffffffffffff"
+    ]
+   },
+   "seed2": {
+    "edge": 152,
+    "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h3c0c1a480730ecbb/mask 0xffffffffffffffff"
+    ]
+   },
+   "seed3": {
+    "edge": 138,
+    "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h3be4224ffd955254/mask 0xffffffffffffffff"
+    ]
+   },
+   "inj": {
+    "edge": 146,
+    "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h731e3ae8a87007dd/mask 0xffffffffffffffff"
+    ]
+   }
+  },
+  "file": "axis_async_fifo.v",
+  "line": 532,
+  "op": "const"
+ },
+ "e047": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 1,
+    "msg": "tb.dut.rx_fifo_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_fifo_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 1,
+    "msg": "tb.dut.rx_fifo_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_fifo_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 1,
+    "msg": "tb.dut.rx_fifo_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_fifo_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 982,
+    "msg": "tb.dut.rx_fifo_bad_frame rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_fifo_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_async_fifo.v",
+  "line": 637,
+  "op": "const"
+ },
+ "e048": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 1,
+    "msg": "tb.dut.rx_fifo_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_fifo_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 1,
+    "msg": "tb.dut.rx_fifo_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_fifo_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 1,
+    "msg": "tb.dut.rx_fifo_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_fifo_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 982,
+    "msg": "tb.dut.rx_fifo_bad_frame rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_fifo_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_async_fifo.v",
+  "line": 636,
+  "op": "const"
+ },
+ "e049": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 453,
+  "op": "neg_if"
+ },
+ "e050": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 139,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 145,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 129,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 468,
+    "msg": "tb.dut.rx_error_bad_frame rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 368,
+  "op": "and_or"
+ },
+ "e051": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 594,
+  "op": "const"
+ },
+ "e052": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 184,
+  "op": "const"
+ },
+ "e053": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 548,
+  "op": "const"
+ },
+ "e054": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 248,
+    "msg": "output beat 13 (input frame 0) differs: tb.dut.rx_axis_tlast",
+    "signals": [
+     "tb.dut.rx_axis_tlast"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed2": {
+    "edge": 293,
+    "msg": "output beat 14 (input frame 0) differs: tb.dut.rx_axis_tlast",
+    "signals": [
+     "tb.dut.rx_axis_tlast"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed3": {
+    "edge": 312,
+    "msg": "output beat 34 (input frame 1) differs: tb.dut.rx_axis_tlast",
+    "signals": [
+     "tb.dut.rx_axis_tlast"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "inj": {
+    "edge": 248,
+    "msg": "output beat 13 (input frame 0) differs: tb.dut.rx_axis_tlast",
+    "signals": [
+     "tb.dut.rx_axis_tlast"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 256,
+  "op": "const"
+ },
+ "e055": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 431,
+  "op": "const"
+ },
+ "e056": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 63,
+    "msg": "tb.dut.rx_error_bad_frame rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 328,
+  "op": "const"
+ },
+ "e057": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 650,
+  "op": "const"
+ },
+ "e058": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 421,
+  "op": "neg_if"
+ },
+ "e059": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 139,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 145,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 131,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 468,
+    "msg": "tb.dut.rx_error_bad_fcs rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 414,
+  "op": "neg_if"
+ },
+ "e060": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 586,
+  "op": "drop_land"
+ },
+ "e061": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 576,
+  "op": "const"
+ },
+ "e062": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 902,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 313,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 205,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 934,
+    "msg": "output beat 200 (input frame 22) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'he3ca01aeefd8962c/mask 0xffffffffffffffff"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 159,
+  "op": "eq_ne"
+ },
+ "e063": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 171,
+    "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h731e3ae8a87007dd/mask 0xffffffffffffffff"
+    ]
+   },
+   "seed2": {
+    "edge": 508,
+    "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h3c0c1a480730ecbb/mask 0xffffffffffffffff"
+    ]
+   },
+   "seed3": {
+    "edge": 417,
+    "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h3be4224ffd955254/mask 0xffffffffffffffff"
+    ]
+   },
+   "inj": {
+    "edge": 704,
+    "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h731e3ae8a87007dd/mask 0xffffffffffffffff"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 378,
+  "op": "const"
+ },
+ "e064": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 23,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 23,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 23,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 23,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 323,
+  "op": "const"
+ },
+ "e065": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 710,
+  "op": "const"
+ },
+ "e066": {
+  "status": "killed",
+  "failing_test": "inj",
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": {
+    "edge": 496,
+    "msg": "output beat 84 (input frame 10) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h88b60e12c6754147/mask 0xffffffffffffffff"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 292,
+  "op": "const"
+ },
+ "e067": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 23,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 23,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 23,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 23,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "eth_mac_10g_fifo.v",
+  "line": 172,
+  "op": "const"
+ },
+ "e068": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 679,
+  "op": "const"
+ },
+ "e069": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 213,
+  "op": "const"
+ },
+ "e070": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 381,
+  "op": "const"
+ },
+ "e071": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 1,
+    "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_fifo_overflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 1,
+    "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_fifo_overflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 1,
+    "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_fifo_overflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 1,
+    "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_fifo_overflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_async_fifo.v",
+  "line": 555,
+  "op": "const"
+ },
+ "e072": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 321,
+  "op": "const"
+ },
+ "e073": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 382,
+  "op": "eq_ne"
+ },
+ "e074": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 211,
+  "op": "const"
+ },
+ "e075": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 21,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 21,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 21,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 21,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "eth_mac_10g_fifo.v",
+  "line": 180,
+  "op": "const"
+ },
+ "e076": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 23,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 23,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 23,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 23,
+    "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.tx_error_underflow"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_async_fifo.v",
+  "line": 701,
+  "op": "land_lor"
+ },
+ "e077": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 490,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed2": {
+    "edge": 493,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed3": {
+    "edge": 486,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "inj": {
+    "edge": 490,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   }
+  },
+  "file": "axis_async_fifo.v",
+  "line": 531,
+  "op": "neg_if"
+ },
+ "e078": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 640,
+  "op": "const"
+ },
+ "e079": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 352,
+  "op": "const"
+ },
+ "e080": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 23,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 284,
+    "msg": "tb.dut.rx_error_bad_frame rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 215,
+  "op": "const"
+ },
+ "e081": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 490,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed2": {
+    "edge": 493,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed3": {
+    "edge": 486,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "inj": {
+    "edge": 490,
+    "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   }
+  },
+  "file": "axis_async_fifo.v",
+  "line": 373,
+  "op": "const"
+ },
+ "e082": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 205,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 249,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 236,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 248,
+    "msg": "output beat 14 (input frame 2) differs: tb.dut.rx_axis_tdata",
+    "signals": [
+     "tb.dut.rx_axis_tdata"
+    ],
+    "expected": [
+     "64'h20175defe8ae1949/mask 0xffffffffffffffff"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 158,
+  "op": "eq_ne"
+ },
+ "e083": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 139,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 145,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 131,
+    "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 468,
+    "msg": "tb.dut.rx_error_bad_fcs rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_error_bad_fcs"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 608,
+  "op": "neg_if"
+ },
+ "e084": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 579,
+  "op": "const"
+ },
+ "e085": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 557,
+    "msg": "input frame 2 not delivered within 400 edges (output beat 24 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed2": {
+    "edge": 614,
+    "msg": "input frame 3 not delivered within 400 edges (output beat 53 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "seed3": {
+    "edge": 538,
+    "msg": "input frame 1 not delivered within 400 edges (output beat 12 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   },
+   "inj": {
+    "edge": 557,
+    "msg": "input frame 2 not delivered within 400 edges (output beat 14 missing)",
+    "signals": [
+     "tb.dut.rx_axis_tvalid"
+    ],
+    "expected": [
+     "1'b1"
+    ]
+   }
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 505,
+  "op": "neg_if"
+ },
+ "e086": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 457,
+  "op": "const"
+ },
+ "e087": {
+  "status": "survived",
+  "failing_test": null,
+  "failures": {
+   "sim": null,
+   "seed2": null,
+   "seed3": null,
+   "inj": null
+  },
+  "file": "axis_async_fifo.v",
+  "line": 697,
+  "op": "neg_if"
+ },
+ "e088": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 207,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 251,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 133,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 596,
+    "msg": "tb.dut.rx_error_bad_frame rose 10 times, expected 9",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   }
+  },
+  "file": "axis_xgmii_rx_64.v",
+  "line": 297,
+  "op": "neg_if"
+ },
+ "e089": {
+  "status": "killed",
+  "failing_test": "sim",
+  "failures": {
+   "sim": {
+    "edge": 255,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed2": {
+    "edge": 995,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "seed3": {
+    "edge": 639,
+    "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+    "signals": [
+     "tb.dut.rx_error_bad_frame"
+    ],
+    "expected": [
+     "1'b0"
+    ]
+   },
+   "inj": {
+    "edge": 2166,
+    "msg": "tb.dut.rx_error_bad_fcs rose 8 times, expected 9",
+    "signals": [],
+    "expected": []
+   }
+  },
+  "file": "axis_xgmii_tx_64.v",
+  "line": 388,
+  "op": "neg_if"
+ }
+}

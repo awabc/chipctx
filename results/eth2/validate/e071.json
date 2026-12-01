@@ -1,0 +1,139 @@
+{
+ "id": "e071",
+ "file": "axis_async_fifo.v",
+ "line": 555,
+ "op": "const",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 2,
+     "changed_values": 17306,
+     "runs": 15161,
+     "verdict": "pass",
+     "seconds": 14.8
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 2,
+     "changed_values": 17394,
+     "runs": 15238,
+     "verdict": "pass",
+     "seconds": 10.7
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 2,
+     "changed_values": 17594,
+     "runs": 15413,
+     "verdict": "pass",
+     "seconds": 9.6
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 2,
+     "changed_values": 17306,
+     "runs": 15161,
+     "verdict": "pass",
+     "seconds": 8.7
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 43.9,
+   "edit": "overflow_reg <= 1'b0;",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 64,
+     "patched_units": 2,
+     "changed_values": 490,
+     "runs": 447,
+     "verdict": "fail",
+     "failure": {
+      "edge": 1,
+      "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.tx_fifo_overflow"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     },
+     "seconds": 1.0
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 1.0,
+   "edit": "line 556: bad_frame_reg <= 1'b1;"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 1.8,
+     "verdict": "fail",
+     "failure": {
+      "edge": 1,
+      "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.tx_fifo_overflow"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 1.8,
+   "edit": ""
+  },
+  "overfit_nonin": {
+   "patch": "overfit_nonin__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 64,
+     "patched_units": 2,
+     "changed_values": 70,
+     "runs": 128,
+     "verdict": "fail",
+     "failure": {
+      "edge": 15,
+      "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.tx_fifo_overflow"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     },
+     "seconds": 0.9
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.9,
+   "edit": "axis_async_fifo.v:541: if ((s_rst) && s_clk) begin"
+  }
+ }
+}

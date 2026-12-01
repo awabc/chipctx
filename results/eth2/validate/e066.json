@@ -1,0 +1,112 @@
+{
+ "id": "e066",
+ "file": "axis_xgmii_rx_64.v",
+ "line": 292,
+ "op": "const",
+ "failing_test": "inj.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 288497,
+     "runs": 25848,
+     "verdict": "pass",
+     "seconds": 13.5
+    },
+    "sim": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 0,
+     "runs": 2168,
+     "verdict": "pass",
+     "seconds": 3.1
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 0,
+     "runs": 2179,
+     "verdict": "pass",
+     "seconds": 3.1
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 0,
+     "runs": 2204,
+     "verdict": "pass",
+     "seconds": 3.0
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 22.7,
+   "edit": "m_axis_tuser_next[0] = 1'b1;",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 512,
+     "patched_units": 1,
+     "changed_values": 193,
+     "runs": 745,
+     "verdict": "fail",
+     "failure": {
+      "edge": 496,
+      "msg": "output beat 84 (input frame 10) differs: tb.dut.rx_axis_tdata",
+      "signals": [
+       "tb.dut.rx_axis_tdata"
+      ],
+      "expected": [
+       "64'h88b60e12c6754147/mask 0xffffffffffffffff"
+      ]
+     },
+     "seconds": 0.9
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.9,
+   "edit": "line 293: error_bad_frame_next = 1'b0;"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 0.4,
+     "verdict": "fail",
+     "failure": {
+      "edge": 496,
+      "msg": "output beat 84 (input frame 10) differs: tb.dut.rx_axis_tdata",
+      "signals": [
+       "tb.dut.rx_axis_tdata"
+      ],
+      "expected": [
+       "64'h88b60e12c6754147/mask 0xffffffffffffffff"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.4,
+   "edit": ""
+  }
+ }
+}

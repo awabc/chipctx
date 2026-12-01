@@ -1,0 +1,73 @@
+{
+ "id": "e030",
+ "patches": {
+  "true": {
+   "replay": "CERTIFIED",
+   "resim": "pass",
+   "agree": true,
+   "resim_seconds": 124.3,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  },
+  "wrong": {
+   "replay": "REJECTED",
+   "resim": "fail",
+   "agree": true,
+   "resim_seconds": 182.8,
+   "tests": {
+    "sim": {
+     "edge": 37,
+     "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata, tb.dut.rx_axis_tlast",
+     "signals": [
+      "tb.dut.rx_axis_tdata",
+      "tb.dut.rx_axis_tlast"
+     ],
+     "expected": [
+      "64'h731e3ae8a87007dd/mask 0xffffffffffffffff",
+      "1'b0"
+     ]
+    },
+    "seed2": {
+     "edge": 37,
+     "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata, tb.dut.rx_axis_tlast",
+     "signals": [
+      "tb.dut.rx_axis_tdata",
+      "tb.dut.rx_axis_tlast"
+     ],
+     "expected": [
+      "64'h3c0c1a480730ecbb/mask 0xffffffffffffffff",
+      "1'b0"
+     ]
+    },
+    "seed3": {
+     "edge": 39,
+     "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata, tb.dut.rx_axis_tlast",
+     "signals": [
+      "tb.dut.rx_axis_tdata",
+      "tb.dut.rx_axis_tlast"
+     ],
+     "expected": [
+      "64'h3be4224ffd955254/mask 0xffffffffffffffff",
+      "1'b0"
+     ]
+    },
+    "inj": {
+     "edge": 37,
+     "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata, tb.dut.rx_axis_tlast",
+     "signals": [
+      "tb.dut.rx_axis_tdata",
+      "tb.dut.rx_axis_tlast"
+     ],
+     "expected": [
+      "64'h731e3ae8a87007dd/mask 0xffffffffffffffff",
+      "1'b0"
+     ]
+    }
+   }
+  }
+ }
+}

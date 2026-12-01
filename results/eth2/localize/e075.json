@@ -1,0 +1,68 @@
+{
+ "id": "e075",
+ "file": "eth_mac_10g_fifo.v",
+ "line": 180,
+ "op": "const",
+ "failing_test": "sim",
+ "design_tokens": 38952,
+ "oracle_file": 4248,
+ "fix_drivers": 1,
+ "checker_symptom": {
+  "edge": 21,
+  "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+  "signals": [
+   "tb.dut.tx_error_underflow"
+  ],
+  "expected": [
+   "1'b0"
+  ]
+ },
+ "checker": {
+  "repair": {
+   "tree_tokens_until_fix": 169,
+   "tree_steps": 5,
+   "drivers": 5,
+   "tokens_until_fix": 216,
+   "seconds": 0.3
+  },
+  "why": {
+   "tokens_until_fix": 261,
+   "drivers": 6
+  },
+  "static": {
+   "k1": 307,
+   "k2": 307,
+   "k3": 307,
+   "k4": 307
+  }
+ },
+ "golden_symptom": {
+  "edge": 21,
+  "msg": "differs from the reference run: tb.dut.tx_error_underflow",
+  "signals": [
+   "tb.dut.tx_error_underflow"
+  ],
+  "expected": [
+   "1'b0"
+  ]
+ },
+ "golden": {
+  "repair": {
+   "tree_tokens_until_fix": 169,
+   "tree_steps": 5,
+   "drivers": 5,
+   "tokens_until_fix": 216,
+   "seconds": 0.0
+  },
+  "why": {
+   "tokens_until_fix": 261,
+   "drivers": 6
+  },
+  "static": {
+   "k1": 307,
+   "k2": 307,
+   "k3": 307,
+   "k4": 307
+  }
+ }
+}

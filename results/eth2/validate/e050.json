@@ -1,0 +1,129 @@
+{
+ "id": "e050",
+ "file": "axis_xgmii_rx_64.v",
+ "line": 368,
+ "op": "and_or",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 635058,
+     "runs": 87511,
+     "verdict": "pass",
+     "seconds": 35.7
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 648036,
+     "runs": 75503,
+     "verdict": "pass",
+     "seconds": 23.7
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 666783,
+     "runs": 91824,
+     "verdict": "pass",
+     "seconds": 26.1
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 448044,
+     "runs": 57200,
+     "verdict": "pass",
+     "seconds": 22.4
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 108.1,
+   "edit": "framing_error_reg <= (xgmii_rxc & ({CTRL_WIDTH{1'b1}} >> (CTRL_WIDTH-i))) != 0;",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 635058,
+     "runs": 87511,
+     "verdict": "pass",
+     "seconds": 37.0
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 648036,
+     "runs": 75503,
+     "verdict": "pass",
+     "seconds": 25.6
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 666783,
+     "runs": 91824,
+     "verdict": "pass",
+     "seconds": 26.4
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 448044,
+     "runs": 57200,
+     "verdict": "pass",
+     "seconds": 22.4
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 111.5,
+   "edit": "line 368: framing_error_reg <= (xgmii_rxc | ({CTRL_WIDTH{1'b1}} >> (CTRL_WIDTH-i))) == 0;"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 0.7,
+     "verdict": "fail",
+     "failure": {
+      "edge": 139,
+      "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.rx_error_bad_frame"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.7,
+   "edit": ""
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "id": "e088",
+ "patches": {
+  "true": {
+   "replay": "CERTIFIED",
+   "resim": "pass",
+   "agree": true,
+   "resim_seconds": 60.8,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  },
+  "wrong": {
+   "replay": "REJECTED",
+   "resim": "fail",
+   "agree": true,
+   "resim_seconds": 102.6,
+   "tests": {
+    "sim": {
+     "edge": 207,
+     "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.rx_error_bad_frame"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed2": {
+     "edge": 251,
+     "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.rx_error_bad_frame"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed3": {
+     "edge": 133,
+     "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.rx_error_bad_frame"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "inj": {
+     "edge": 596,
+     "msg": "tb.dut.rx_error_bad_frame rose 10 times, expected 9",
+     "signals": [
+      "tb.dut.rx_error_bad_frame"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    }
+   }
+  }
+ }
+}

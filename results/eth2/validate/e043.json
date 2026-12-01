@@ -1,0 +1,112 @@
+{
+ "id": "e043",
+ "file": "axis_xgmii_tx_64.v",
+ "line": 630,
+ "op": "neg_if",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_xgmii_tx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 869897,
+     "runs": 1586375,
+     "verdict": "pass",
+     "seconds": 247.1
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 909251,
+     "runs": 1599599,
+     "verdict": "pass",
+     "seconds": 280.9
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 902065,
+     "runs": 1617751,
+     "verdict": "pass",
+     "seconds": 249.1
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 749813,
+     "runs": 1621096,
+     "verdict": "pass",
+     "seconds": 189.8
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 970.5,
+   "edit": "if (rst) begin",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_xgmii_tx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 512,
+     "patched_units": 1,
+     "changed_values": 503,
+     "runs": 265,
+     "verdict": "fail",
+     "failure": {
+      "edge": 490,
+      "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+      "signals": [
+       "tb.dut.rx_axis_tvalid"
+      ],
+      "expected": [
+       "1'b1"
+      ]
+     },
+     "seconds": 3.2
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 3.2,
+   "edit": "line 633: frame_start_reg <= 1'b1;"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_xgmii_tx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 0.8,
+     "verdict": "fail",
+     "failure": {
+      "edge": 490,
+      "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+      "signals": [
+       "tb.dut.rx_axis_tvalid"
+      ],
+      "expected": [
+       "1'b1"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.8,
+   "edit": ""
+  }
+ }
+}

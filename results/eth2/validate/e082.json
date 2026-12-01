@@ -1,0 +1,112 @@
+{
+ "id": "e082",
+ "file": "axis_xgmii_rx_64.v",
+ "line": 158,
+ "op": "eq_ne",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 532995,
+     "runs": 41380,
+     "verdict": "pass",
+     "seconds": 21.8
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 559883,
+     "runs": 52464,
+     "verdict": "pass",
+     "seconds": 30.2
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 565503,
+     "runs": 63292,
+     "verdict": "pass",
+     "seconds": 28.5
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 385849,
+     "runs": 34333,
+     "verdict": "pass",
+     "seconds": 20.4
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 101.2,
+   "edit": "assign crc_valid[4] = crc_next == ~32'h9d6cdf7e;",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 256,
+     "patched_units": 1,
+     "changed_values": 515,
+     "runs": 649,
+     "verdict": "fail",
+     "failure": {
+      "edge": 205,
+      "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.rx_error_bad_fcs"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     },
+     "seconds": 1.1
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 1.1,
+   "edit": "line 159: assign crc_valid[3] = crc_next != ~32'h6522df69;"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 1.6,
+     "verdict": "fail",
+     "failure": {
+      "edge": 205,
+      "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.rx_error_bad_fcs"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 1.6,
+   "edit": ""
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "id": "e048",
+ "file": "axis_async_fifo.v",
+ "line": 636,
+ "op": "const",
+ "failing_test": "sim",
+ "design_tokens": 38952,
+ "oracle_file": 9566,
+ "fix_drivers": 2,
+ "checker_symptom": {
+  "edge": 1,
+  "msg": "tb.dut.rx_fifo_bad_frame rose 1 times, expected 0",
+  "signals": [
+   "tb.dut.rx_fifo_bad_frame"
+  ],
+  "expected": [
+   "1'b0"
+  ]
+ },
+ "checker": {
+  "repair": {
+   "tree_tokens_until_fix": null,
+   "tree_steps": 3,
+   "drivers": 7,
+   "tokens_until_fix": 184,
+   "seconds": 0.5
+  },
+  "why": {
+   "tokens_until_fix": 184,
+   "drivers": 8
+  },
+  "static": {
+   "k1": 203,
+   "k2": 203,
+   "k3": 203,
+   "k4": 203
+  }
+ },
+ "golden_symptom": {
+  "edge": 1,
+  "msg": "differs from the reference run: tb.dut.rx_fifo_bad_frame",
+  "signals": [
+   "tb.dut.rx_fifo_bad_frame"
+  ],
+  "expected": [
+   "1'b0"
+  ]
+ },
+ "golden": {
+  "repair": {
+   "tree_tokens_until_fix": null,
+   "tree_steps": 3,
+   "drivers": 7,
+   "tokens_until_fix": 184,
+   "seconds": 0.0
+  },
+  "why": {
+   "tokens_until_fix": 184,
+   "drivers": 8
+  },
+  "static": {
+   "k1": 203,
+   "k2": 203,
+   "k3": 203,
+   "k4": 203
+  }
+ }
+}

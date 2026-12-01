@@ -1,0 +1,77 @@
+{
+ "id": "e012",
+ "patches": {
+  "true": {
+   "replay": "CERTIFIED",
+   "resim": "pass",
+   "agree": true,
+   "resim_seconds": 64.7,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  },
+  "wrong": {
+   "replay": "REJECTED",
+   "resim": "fail",
+   "agree": true,
+   "resim_seconds": 78.1,
+   "tests": {
+    "sim": {
+     "edge": 23,
+     "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.rx_error_bad_frame"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed2": {
+     "edge": 23,
+     "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.rx_error_bad_frame"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed3": {
+     "edge": 23,
+     "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.rx_error_bad_frame"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "inj": {
+     "edge": 980,
+     "msg": "tb.dut.rx_error_bad_frame rose 10 times, expected 9",
+     "signals": [
+      "tb.dut.rx_error_bad_frame"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    }
+   }
+  },
+  "overfit_nonin": {
+   "replay": "CERTIFIED",
+   "resim": "pass",
+   "agree": true,
+   "resim_seconds": 89.6,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  }
+ }
+}

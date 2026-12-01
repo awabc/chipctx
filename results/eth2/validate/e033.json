@@ -1,0 +1,112 @@
+{
+ "id": "e033",
+ "file": "axis_xgmii_rx_64.v",
+ "line": 351,
+ "op": "const",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 583821,
+     "runs": 78105,
+     "verdict": "pass",
+     "seconds": 33.7
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 361564,
+     "runs": 68553,
+     "verdict": "pass",
+     "seconds": 24.5
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 414252,
+     "runs": 58583,
+     "verdict": "pass",
+     "seconds": 27.7
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 164656,
+     "runs": 35152,
+     "verdict": "pass",
+     "seconds": 24.6
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 110.8,
+   "edit": "term_present_reg <= 1'b1;",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 192,
+     "patched_units": 1,
+     "changed_values": 276,
+     "runs": 518,
+     "verdict": "fail",
+     "failure": {
+      "edge": 164,
+      "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.rx_error_bad_frame"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     },
+     "seconds": 2.9
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 2.9,
+   "edit": "line 352: framing_error_reg <= ({xgmii_rxc[3:0], swap_rxc} | ({CTRL_WIDTH{1'b1}} >> (CTRL_WIDTH-i))) != 0;"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 1.1,
+     "verdict": "fail",
+     "failure": {
+      "edge": 166,
+      "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.rx_error_bad_frame"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 1.1,
+   "edit": ""
+  }
+ }
+}

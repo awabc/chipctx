@@ -1,0 +1,162 @@
+{
+ "id": "e080",
+ "file": "axis_xgmii_rx_64.v",
+ "line": 215,
+ "op": "const",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 19379,
+     "runs": 18480,
+     "verdict": "pass",
+     "seconds": 21.1
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 19478,
+     "runs": 18576,
+     "verdict": "pass",
+     "seconds": 20.0
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 19706,
+     "runs": 18789,
+     "verdict": "pass",
+     "seconds": 14.7
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 18838,
+     "runs": 17979,
+     "verdict": "pass",
+     "seconds": 17.5
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 73.6,
+   "edit": "error_bad_frame_next = 1'b0;",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 64,
+     "patched_units": 1,
+     "changed_values": 464,
+     "runs": 444,
+     "verdict": "fail",
+     "failure": {
+      "edge": 23,
+      "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.rx_error_bad_fcs"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     },
+     "seconds": 3.2
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 3.2,
+   "edit": "line 216: error_bad_fcs_next = 1'b1;"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 1.1,
+     "verdict": "fail",
+     "failure": {
+      "edge": 23,
+      "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.rx_error_bad_frame"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 1.1,
+   "edit": ""
+  },
+  "overfit_nonin": {
+   "patch": "overfit_nonin__eth_mac_10g_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 4012,
+     "runs": 4174,
+     "verdict": "pass",
+     "seconds": 5.9
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 4030,
+     "runs": 4194,
+     "verdict": "pass",
+     "seconds": 3.6
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 4080,
+     "runs": 4244,
+     "verdict": "pass",
+     "seconds": 3.2
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 4012,
+     "runs": 4174,
+     "verdict": "fail",
+     "failure": {
+      "edge": 2166,
+      "msg": "tb.dut.rx_error_bad_frame rose 0 times, expected 9",
+      "signals": [],
+      "expected": []
+     },
+     "seconds": 3.1
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 15.8,
+   "edit": "eth_mac_10g_fifo.v:198: assign rx_error_bad_frame = (rx_sync_reg_3[0] ^ rx_sync_reg_4[0]) & ~rx_error_bad_frame_int;"
+  }
+ }
+}

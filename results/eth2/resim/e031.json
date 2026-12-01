@@ -1,0 +1,34 @@
+{
+ "id": "e031",
+ "patches": {
+  "true": {
+   "replay": "CERTIFIED",
+   "resim": "pass",
+   "agree": true,
+   "resim_seconds": 135.7,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  },
+  "wrong": {
+   "replay": "REJECTED",
+   "resim": "fail",
+   "agree": true,
+   "resim_seconds": 113.9,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": {
+     "edge": 2166,
+     "msg": "tb.dut.rx_fifo_bad_frame rose 0 times, expected 9",
+     "signals": [],
+     "expected": []
+    }
+   }
+  }
+ }
+}

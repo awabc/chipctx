@@ -1,0 +1,70 @@
+{
+ "id": "e034",
+ "file": "axis_async_fifo.v",
+ "line": 693,
+ "op": "neg_if",
+ "failing_test": "sim",
+ "design_tokens": 38952,
+ "oracle_file": 9566,
+ "fix_drivers": 4,
+ "checker_symptom": {
+  "edge": 490,
+  "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+  "signals": [
+   "tb.dut.rx_axis_tvalid"
+  ],
+  "expected": [
+   "1'b1"
+  ]
+ },
+ "checker": {
+  "repair": {
+   "tree_tokens_until_fix": 331,
+   "tree_steps": 4885,
+   "drivers": 36,
+   "tokens_until_fix": 320,
+   "seconds": 14.4
+  },
+  "why": {
+   "tokens_until_fix": 320,
+   "drivers": 92
+  },
+  "static": {
+   "k1": 703,
+   "k2": 703,
+   "k3": 703,
+   "k4": 703
+  }
+ },
+ "golden_symptom": {
+  "edge": 101,
+  "msg": "differs from the reference run: tb.dut.xgmii_txd, tb.dut.xgmii_txc",
+  "signals": [
+   "tb.dut.xgmii_txd",
+   "tb.dut.xgmii_txc"
+  ],
+  "expected": [
+   "64'hd5555555555555fb",
+   "8'd1"
+  ]
+ },
+ "golden": {
+  "repair": {
+   "tree_tokens_until_fix": 556,
+   "tree_steps": 1521,
+   "drivers": 117,
+   "tokens_until_fix": 839,
+   "seconds": 2.0
+  },
+  "why": {
+   "tokens_until_fix": 1253,
+   "drivers": 106
+  },
+  "static": {
+   "k1": 8804,
+   "k2": 12452,
+   "k3": 12684,
+   "k4": 12684
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "id": "e002",
+ "patches": {
+  "true": {
+   "replay": "CERTIFIED",
+   "resim": "pass",
+   "agree": true,
+   "resim_seconds": 130.9,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  },
+  "wrong": {
+   "replay": "REJECTED",
+   "resim": "fail",
+   "agree": true,
+   "resim_seconds": 76.4,
+   "tests": {
+    "sim": {
+     "edge": 23,
+     "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.rx_error_bad_fcs"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed2": {
+     "edge": 23,
+     "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.rx_error_bad_fcs"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed3": {
+     "edge": 23,
+     "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.rx_error_bad_fcs"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "inj": {
+     "edge": 284,
+     "msg": "tb.dut.rx_error_bad_fcs rose 10 times, expected 9",
+     "signals": [
+      "tb.dut.rx_error_bad_fcs"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    }
+   }
+  },
+  "overfit_nonin": {
+   "replay": "REJECTED",
+   "resim": "fail",
+   "agree": true,
+   "resim_seconds": 88.6,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": {
+     "edge": 2166,
+     "msg": "tb.dut.rx_error_bad_fcs rose 0 times, expected 9",
+     "signals": [],
+     "expected": []
+    }
+   }
+  }
+ }
+}

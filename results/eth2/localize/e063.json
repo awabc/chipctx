@@ -1,0 +1,70 @@
+{
+ "id": "e063",
+ "file": "axis_xgmii_rx_64.v",
+ "line": 378,
+ "op": "const",
+ "failing_test": "sim",
+ "design_tokens": 38952,
+ "oracle_file": 4178,
+ "fix_drivers": 1,
+ "checker_symptom": {
+  "edge": 171,
+  "msg": "output beat 0 (input frame 0) differs: tb.dut.rx_axis_tdata",
+  "signals": [
+   "tb.dut.rx_axis_tdata"
+  ],
+  "expected": [
+   "64'h731e3ae8a87007dd/mask 0xffffffffffffffff"
+  ]
+ },
+ "checker": {
+  "repair": {
+   "tree_tokens_until_fix": 7721,
+   "tree_steps": 592,
+   "drivers": 92,
+   "tokens_until_fix": 3656,
+   "seconds": 14.9
+  },
+  "why": {
+   "tokens_until_fix": 12244,
+   "drivers": 709
+  },
+  "static": {
+   "k1": null,
+   "k2": null,
+   "k3": null,
+   "k4": 13944
+  }
+ },
+ "golden_symptom": {
+  "edge": 114,
+  "msg": "differs from the reference run: tb.dut.rx_axis_tdata, tb.dut.rx_axis_tkeep",
+  "signals": [
+   "tb.dut.rx_axis_tdata",
+   "tb.dut.rx_axis_tkeep"
+  ],
+  "expected": [
+   "64'h731e3ae8a87007dd",
+   "8'd255"
+  ]
+ },
+ "golden": {
+  "repair": {
+   "tree_tokens_until_fix": null,
+   "tree_steps": 4,
+   "drivers": 15,
+   "tokens_until_fix": null,
+   "seconds": 0.2
+  },
+  "why": {
+   "tokens_until_fix": null,
+   "drivers": 156
+  },
+  "static": {
+   "k1": null,
+   "k2": null,
+   "k3": null,
+   "k4": 14155
+  }
+ }
+}

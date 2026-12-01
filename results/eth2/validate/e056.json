@@ -1,0 +1,98 @@
+{
+ "id": "e056",
+ "file": "axis_xgmii_rx_64.v",
+ "line": 328,
+ "op": "const",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 685002,
+     "runs": 212939,
+     "verdict": "pass",
+     "seconds": 46.9
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 727383,
+     "runs": 230217,
+     "verdict": "pass",
+     "seconds": 38.7
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 726946,
+     "runs": 253761,
+     "verdict": "pass",
+     "seconds": 43.5
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 506401,
+     "runs": 203050,
+     "verdict": "pass",
+     "seconds": 34.9
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 164.4,
+   "edit": "xgmii_start_swap <= 1'b0;",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "verdict": "invalid",
+     "reason": "the patched design does not elaborate: ../../../../private/var/folders/m4/k2mzh_x14_l57lnc7rh5x_vw0000gn/T/chipctx_patches/21d7f6bd5dc834e6/wrong__axis_xgmii_rx_64.v:331:22: error: expected ')'\n    if (PTP_TS_ENABLE begin\n                     ^\n../../../../private/var/folders/m4/k2mzh_x14_l57lnc7rh5x_vw0000gn/T/chipctx_patches/21d7f6bd5d",
+     "seconds": 0.2
+    }
+   },
+   "verdict": "INVALID",
+   "seconds": 0.2,
+   "edit": "line 331: if (PTP_TS_ENABLE begin"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 0.5,
+     "verdict": "fail",
+     "failure": {
+      "edge": 23,
+      "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.rx_error_bad_frame"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.5,
+   "edit": ""
+  }
+ }
+}

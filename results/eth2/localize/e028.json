@@ -1,0 +1,70 @@
+{
+ "id": "e028",
+ "file": "axis_async_fifo.v",
+ "line": 550,
+ "op": "const",
+ "failing_test": "sim",
+ "design_tokens": 38952,
+ "oracle_file": 9566,
+ "fix_drivers": 2,
+ "checker_symptom": {
+  "edge": 141,
+  "msg": "tb.dut.rx_fifo_overflow rose 1 times, expected 0",
+  "signals": [
+   "tb.dut.rx_fifo_overflow"
+  ],
+  "expected": [
+   "1'b0"
+  ]
+ },
+ "checker": {
+  "repair": {
+   "tree_tokens_until_fix": null,
+   "tree_steps": 1899,
+   "drivers": 117,
+   "tokens_until_fix": null,
+   "seconds": 4.6
+  },
+  "why": {
+   "tokens_until_fix": 10428,
+   "drivers": 432
+  },
+  "static": {
+   "k1": null,
+   "k2": null,
+   "k3": null,
+   "k4": null
+  }
+ },
+ "golden_symptom": {
+  "edge": 114,
+  "msg": "differs from the reference run: tb.dut.rx_axis_tdata, tb.dut.rx_axis_tkeep",
+  "signals": [
+   "tb.dut.rx_axis_tdata",
+   "tb.dut.rx_axis_tkeep"
+  ],
+  "expected": [
+   "64'h731e3ae8a87007dd",
+   "8'd255"
+  ]
+ },
+ "golden": {
+  "repair": {
+   "tree_tokens_until_fix": null,
+   "tree_steps": 4,
+   "drivers": 15,
+   "tokens_until_fix": null,
+   "seconds": 0.2
+  },
+  "why": {
+   "tokens_until_fix": null,
+   "drivers": 156
+  },
+  "static": {
+   "k1": null,
+   "k2": null,
+   "k3": 5737,
+   "k4": 5737
+  }
+ }
+}

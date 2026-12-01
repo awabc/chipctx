@@ -1,0 +1,45 @@
+{
+ "id": "e006",
+ "file": "axis_async_fifo.v",
+ "line": 357,
+ "op": "neg_if",
+ "failing_test": "inj",
+ "design_tokens": 38952,
+ "oracle_file": 9566,
+ "fix_drivers": 4,
+ "checker_symptom": {
+  "edge": 19374,
+  "msg": "tb.dut.rx_error_bad_fcs rose 0 times, expected 9",
+  "signals": [],
+  "expected": []
+ },
+ "golden_symptom": {
+  "edge": 3,
+  "msg": "differs from the reference run: tb.dut.tx_axis_tready",
+  "signals": [
+   "tb.dut.tx_axis_tready"
+  ],
+  "expected": [
+   "1'b0"
+  ]
+ },
+ "golden": {
+  "repair": {
+   "tree_tokens_until_fix": null,
+   "tree_steps": 19,
+   "drivers": 17,
+   "tokens_until_fix": null,
+   "seconds": 0.3
+  },
+  "why": {
+   "tokens_until_fix": null,
+   "drivers": 19
+  },
+  "static": {
+   "k1": null,
+   "k2": 3242,
+   "k3": 3242,
+   "k4": 3242
+  }
+ }
+}

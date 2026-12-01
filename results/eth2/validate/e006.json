@@ -1,0 +1,144 @@
+{
+ "id": "e006",
+ "file": "axis_async_fifo.v",
+ "line": 357,
+ "op": "neg_if",
+ "failing_test": "inj.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 19375,
+     "replayed_through": 2,
+     "patched_units": 2,
+     "changed_values": 18,
+     "runs": 12,
+     "verdict": "open",
+     "horizon": 3,
+     "reason": "the patch changes tb.tx_tready at edge 3, which a non-replayable process reads",
+     "seconds": 0.9
+    },
+    "sim": {
+     "edges": 19375,
+     "replayed_through": 2,
+     "patched_units": 2,
+     "changed_values": 18,
+     "runs": 12,
+     "verdict": "open",
+     "horizon": 3,
+     "reason": "the patch changes tb.tx_tready at edge 3, which a non-replayable process reads",
+     "seconds": 0.4
+    },
+    "seed2": {
+     "edges": 19375,
+     "replayed_through": 2,
+     "patched_units": 2,
+     "changed_values": 18,
+     "runs": 12,
+     "verdict": "open",
+     "horizon": 3,
+     "reason": "the patch changes tb.tx_tready at edge 3, which a non-replayable process reads",
+     "seconds": 0.4
+    },
+    "seed3": {
+     "edges": 19375,
+     "replayed_through": 2,
+     "patched_units": 2,
+     "changed_values": 18,
+     "runs": 12,
+     "verdict": "open",
+     "horizon": 3,
+     "reason": "the patch changes tb.tx_tready at edge 3, which a non-replayable process reads",
+     "seconds": 0.4
+    }
+   },
+   "verdict": "OPEN",
+   "seconds": 2.2,
+   "edit": "if (m_rst) begin",
+   "exactness": {
+    "edges": 3,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": [
+     3,
+     "tb.tx_tready"
+    ]
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 19375,
+     "replayed_through": 12,
+     "patched_units": 2,
+     "changed_values": 13,
+     "runs": 21,
+     "verdict": "open",
+     "horizon": 13,
+     "reason": "the patch changes tb.tx_tready at edge 13, which a non-replayable process reads",
+     "seconds": 0.8
+    },
+    "sim": {
+     "edges": 19375,
+     "replayed_through": 12,
+     "patched_units": 2,
+     "changed_values": 13,
+     "runs": 21,
+     "verdict": "open",
+     "horizon": 13,
+     "reason": "the patch changes tb.tx_tready at edge 13, which a non-replayable process reads",
+     "seconds": 0.4
+    },
+    "seed2": {
+     "edges": 19375,
+     "replayed_through": 12,
+     "patched_units": 2,
+     "changed_values": 13,
+     "runs": 21,
+     "verdict": "open",
+     "horizon": 13,
+     "reason": "the patch changes tb.tx_tready at edge 13, which a non-replayable process reads",
+     "seconds": 0.5
+    },
+    "seed3": {
+     "edges": 19375,
+     "replayed_through": 12,
+     "patched_units": 2,
+     "changed_values": 13,
+     "runs": 21,
+     "verdict": "open",
+     "horizon": 13,
+     "reason": "the patch changes tb.tx_tready at edge 13, which a non-replayable process reads",
+     "seconds": 0.6
+    }
+   },
+   "verdict": "OPEN",
+   "seconds": 2.2,
+   "edit": "line 358: s_rst_sync1_reg <= 1'b0;"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 19375,
+     "replayed_through": 19374,
+     "reason": "identical to the recorded design",
+     "seconds": 1.3,
+     "verdict": "fail",
+     "failure": {
+      "edge": 19374,
+      "msg": "tb.dut.rx_error_bad_fcs rose 0 times, expected 9",
+      "signals": [],
+      "expected": []
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 1.4,
+   "edit": ""
+  }
+ }
+}

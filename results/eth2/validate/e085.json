@@ -1,0 +1,129 @@
+{
+ "id": "e085",
+ "file": "axis_xgmii_tx_64.v",
+ "line": 505,
+ "op": "neg_if",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_xgmii_tx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 830282,
+     "runs": 1554991,
+     "verdict": "pass",
+     "seconds": 242.6
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 798346,
+     "runs": 1500929,
+     "verdict": "pass",
+     "seconds": 226.0
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 899483,
+     "runs": 1613701,
+     "verdict": "pass",
+     "seconds": 176.4
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 693317,
+     "runs": 1564909,
+     "verdict": "pass",
+     "seconds": 159.2
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 807.4,
+   "edit": "if (ifg_count_next > 8'd7 || frame_reg) begin",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_xgmii_tx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 829987,
+     "runs": 1555344,
+     "verdict": "pass",
+     "seconds": 163.2
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 797059,
+     "runs": 1500173,
+     "verdict": "pass",
+     "seconds": 151.0
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 899876,
+     "runs": 1614841,
+     "verdict": "pass",
+     "seconds": 129.8
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 693171,
+     "runs": 1565288,
+     "verdict": "pass",
+     "seconds": 103.8
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 549.1,
+   "edit": "line 504: if (!(ENABLE_DIC)) begin"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_xgmii_tx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 0.4,
+     "verdict": "fail",
+     "failure": {
+      "edge": 557,
+      "msg": "input frame 2 not delivered within 400 edges (output beat 24 missing)",
+      "signals": [
+       "tb.dut.rx_axis_tvalid"
+      ],
+      "expected": [
+       "1'b1"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.5,
+   "edit": ""
+  }
+ }
+}

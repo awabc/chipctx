@@ -96,7 +96,8 @@ class Run:
         if self.seq and self.e.is_clock(key):
             # a clocked process reads its clock (or another clock) as data: at the edge it sees the
             # post-edge value, not the state before the edge
-            cv = self.e.value(key, self.k + 1, sym)
+            raw = self.e.vcd.at_edge(key, self.k + 1)
+            cv = pyslang.ConstantValue(pyslang.SVInt(f"{len(raw)}'b{raw}")) if raw else None
             if cv is not None:
                 try:
                     self.ctx.createLocal(sym, cv)

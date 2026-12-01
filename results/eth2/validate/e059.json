@@ -1,0 +1,85 @@
+{
+ "id": "e059",
+ "file": "axis_xgmii_rx_64.v",
+ "line": 414,
+ "op": "neg_if",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 631082,
+     "runs": 310519,
+     "verdict": "pass",
+     "seconds": 44.8
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 665497,
+     "runs": 311713,
+     "verdict": "pass",
+     "seconds": 38.0
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 658541,
+     "runs": 315991,
+     "verdict": "pass",
+     "seconds": 46.1
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 463427,
+     "runs": 290656,
+     "verdict": "pass",
+     "seconds": 39.5
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 168.6,
+   "edit": "if (reset_crc) begin",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 0.7,
+     "verdict": "fail",
+     "failure": {
+      "edge": 139,
+      "msg": "tb.dut.rx_error_bad_fcs rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.rx_error_bad_fcs"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.7,
+   "edit": ""
+  }
+ }
+}

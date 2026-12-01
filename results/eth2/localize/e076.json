@@ -1,0 +1,70 @@
+{
+ "id": "e076",
+ "file": "axis_async_fifo.v",
+ "line": 701,
+ "op": "land_lor",
+ "failing_test": "sim",
+ "design_tokens": 38952,
+ "oracle_file": 9566,
+ "fix_drivers": 2,
+ "checker_symptom": {
+  "edge": 23,
+  "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+  "signals": [
+   "tb.dut.tx_error_underflow"
+  ],
+  "expected": [
+   "1'b0"
+  ]
+ },
+ "checker": {
+  "repair": {
+   "tree_tokens_until_fix": 2409,
+   "tree_steps": 132,
+   "drivers": 73,
+   "tokens_until_fix": 1683,
+   "seconds": 0.9
+  },
+  "why": {
+   "tokens_until_fix": 2413,
+   "drivers": 79
+  },
+  "static": {
+   "k1": null,
+   "k2": null,
+   "k3": null,
+   "k4": null
+  }
+ },
+ "golden_symptom": {
+  "edge": 14,
+  "msg": "differs from the reference run: tb.dut.xgmii_txd, tb.dut.xgmii_txc",
+  "signals": [
+   "tb.dut.xgmii_txd",
+   "tb.dut.xgmii_txc"
+  ],
+  "expected": [
+   "64'h707070707070707",
+   "8'd255"
+  ]
+ },
+ "golden": {
+  "repair": {
+   "tree_tokens_until_fix": 1052,
+   "tree_steps": 66,
+   "drivers": 57,
+   "tokens_until_fix": 1294,
+   "seconds": 0.5
+  },
+  "why": {
+   "tokens_until_fix": 1747,
+   "drivers": 67
+  },
+  "static": {
+   "k1": null,
+   "k2": 13767,
+   "k3": 13999,
+   "k4": 13999
+  }
+ }
+}

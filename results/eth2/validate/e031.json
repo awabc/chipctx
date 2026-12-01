@@ -1,0 +1,104 @@
+{
+ "id": "e031",
+ "file": "axis_async_fifo.v",
+ "line": 631,
+ "op": "neg_if",
+ "failing_test": "inj.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 2,
+     "changed_values": 11672,
+     "runs": 9945,
+     "verdict": "pass",
+     "seconds": 4.4
+    },
+    "sim": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 2,
+     "changed_values": 2904,
+     "runs": 4103,
+     "verdict": "pass",
+     "seconds": 4.1
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 2,
+     "changed_values": 2771,
+     "runs": 4026,
+     "verdict": "pass",
+     "seconds": 5.2
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 2,
+     "changed_values": 2999,
+     "runs": 4203,
+     "verdict": "pass",
+     "seconds": 3.8
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 17.6,
+   "edit": "if (m_rst) begin",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 2,
+     "changed_values": 4303,
+     "runs": 2167,
+     "verdict": "fail",
+     "failure": {
+      "edge": 2166,
+      "msg": "tb.dut.rx_fifo_bad_frame rose 0 times, expected 9",
+      "signals": [],
+      "expected": []
+     },
+     "seconds": 6.5
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 6.5,
+   "edit": "line 632: overflow_sync2_reg <= 1'b1;"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 0.5,
+     "verdict": "fail",
+     "failure": {
+      "edge": 2166,
+      "msg": "tb.dut.rx_fifo_bad_frame rose 0 times, expected 9",
+      "signals": [],
+      "expected": []
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.5,
+   "edit": ""
+  }
+ }
+}

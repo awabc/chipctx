@@ -1,0 +1,70 @@
+{
+ "id": "e089",
+ "file": "axis_xgmii_tx_64.v",
+ "line": 388,
+ "op": "neg_if",
+ "failing_test": "sim",
+ "design_tokens": 38952,
+ "oracle_file": 6217,
+ "fix_drivers": 2,
+ "checker_symptom": {
+  "edge": 255,
+  "msg": "tb.dut.rx_error_bad_frame rose 1 times, expected 0",
+  "signals": [
+   "tb.dut.rx_error_bad_frame"
+  ],
+  "expected": [
+   "1'b0"
+  ]
+ },
+ "checker": {
+  "repair": {
+   "tree_tokens_until_fix": null,
+   "tree_steps": 4863,
+   "drivers": 143,
+   "tokens_until_fix": null,
+   "seconds": 80.2
+  },
+  "why": {
+   "tokens_until_fix": 2786,
+   "drivers": 695
+  },
+  "static": {
+   "k1": null,
+   "k2": null,
+   "k3": null,
+   "k4": null
+  }
+ },
+ "golden_symptom": {
+  "edge": 247,
+  "msg": "differs from the reference run: tb.dut.xgmii_txd, tb.dut.xgmii_txc",
+  "signals": [
+   "tb.dut.xgmii_txd",
+   "tb.dut.xgmii_txc"
+  ],
+  "expected": [
+   "64'h511606b0667fd266",
+   "8'd0"
+  ]
+ },
+ "golden": {
+  "repair": {
+   "tree_tokens_until_fix": 416,
+   "tree_steps": 3858,
+   "drivers": 175,
+   "tokens_until_fix": null,
+   "seconds": 31.7
+  },
+  "why": {
+   "tokens_until_fix": 911,
+   "drivers": 206
+  },
+  "static": {
+   "k1": null,
+   "k2": 5546,
+   "k3": 5546,
+   "k4": 5546
+  }
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "id": "e009",
+ "file": "axis_xgmii_rx_64.v",
+ "line": 283,
+ "op": "const",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 534869,
+     "runs": 44741,
+     "verdict": "pass",
+     "seconds": 17.4
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 550689,
+     "runs": 45960,
+     "verdict": "pass",
+     "seconds": 18.4
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 617090,
+     "runs": 50359,
+     "verdict": "pass",
+     "seconds": 20.6
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 381750,
+     "runs": 32526,
+     "verdict": "pass",
+     "seconds": 14.7
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 71.2,
+   "edit": "m_axis_tuser_next[0] = 1'b0;",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 320,
+     "patched_units": 1,
+     "changed_values": 7377,
+     "runs": 4043,
+     "verdict": "fail",
+     "failure": {
+      "edge": 287,
+      "msg": "output beat 36 (input frame 2) differs: tb.dut.rx_axis_tlast",
+      "signals": [
+       "tb.dut.rx_axis_tlast"
+      ],
+      "expected": [
+       "1'b1"
+      ]
+     },
+     "seconds": 1.3
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 1.3,
+   "edit": "line 282: m_axis_tlast_next = 1'b0;"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 0.9,
+     "verdict": "fail",
+     "failure": {
+      "edge": 207,
+      "msg": "tb.dut.rx_fifo_bad_frame rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.rx_fifo_bad_frame"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.9,
+   "edit": ""
+  }
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "id": "e027",
+ "file": "axis_xgmii_rx_64.v",
+ "line": 281,
+ "op": "const",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 512845,
+     "runs": 47071,
+     "verdict": "pass",
+     "seconds": 24.9
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 1,
+     "changed_values": 513288,
+     "runs": 45518,
+     "verdict": "pass",
+     "seconds": 20.7
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 1,
+     "changed_values": 593240,
+     "runs": 50562,
+     "verdict": "pass",
+     "seconds": 19.1
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 1,
+     "changed_values": 367112,
+     "runs": 39651,
+     "verdict": "pass",
+     "seconds": 16.5
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 81.4,
+   "edit": "m_axis_tvalid_next = 1'b1;",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 320,
+     "patched_units": 1,
+     "changed_values": 40,
+     "runs": 360,
+     "verdict": "fail",
+     "failure": {
+      "edge": 287,
+      "msg": "output beat 36 (input frame 2) differs: tb.dut.rx_axis_tkeep, tb.dut.rx_axis_tdata, tb.dut.rx_axis_tlast",
+      "signals": [
+       "tb.dut.rx_axis_tkeep",
+       "tb.dut.rx_axis_tdata",
+       "tb.dut.rx_axis_tlast"
+      ],
+      "expected": [
+       "8'd1",
+       "64'h54/mask 0xff",
+       "1'b1"
+      ]
+     },
+     "seconds": 1.4
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 1.4,
+   "edit": "line 282: m_axis_tlast_next = 1'b0;"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_xgmii_rx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 0.5,
+     "verdict": "fail",
+     "failure": {
+      "edge": 287,
+      "msg": "output beat 36 (input frame 2) differs: tb.dut.rx_axis_tkeep, tb.dut.rx_axis_tdata, tb.dut.rx_axis_tlast",
+      "signals": [
+       "tb.dut.rx_axis_tkeep",
+       "tb.dut.rx_axis_tdata",
+       "tb.dut.rx_axis_tlast"
+      ],
+      "expected": [
+       "8'd1",
+       "64'h54/mask 0xff",
+       "1'b1"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.5,
+   "edit": ""
+  }
+ }
+}

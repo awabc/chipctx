@@ -1,0 +1,65 @@
+{
+ "id": "e043",
+ "patches": {
+  "true": {
+   "replay": "CERTIFIED",
+   "resim": "pass",
+   "agree": true,
+   "resim_seconds": 110.0,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  },
+  "wrong": {
+   "replay": "REJECTED",
+   "resim": "fail",
+   "agree": true,
+   "resim_seconds": 95.6,
+   "tests": {
+    "sim": {
+     "edge": 490,
+     "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+     "signals": [
+      "tb.dut.rx_axis_tvalid"
+     ],
+     "expected": [
+      "1'b1"
+     ]
+    },
+    "seed2": {
+     "edge": 493,
+     "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+     "signals": [
+      "tb.dut.rx_axis_tvalid"
+     ],
+     "expected": [
+      "1'b1"
+     ]
+    },
+    "seed3": {
+     "edge": 486,
+     "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+     "signals": [
+      "tb.dut.rx_axis_tvalid"
+     ],
+     "expected": [
+      "1'b1"
+     ]
+    },
+    "inj": {
+     "edge": 490,
+     "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+     "signals": [
+      "tb.dut.rx_axis_tvalid"
+     ],
+     "expected": [
+      "1'b1"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "id": "e085",
+ "file": "axis_xgmii_tx_64.v",
+ "line": 505,
+ "op": "neg_if",
+ "failing_test": "sim",
+ "design_tokens": 38952,
+ "oracle_file": 6217,
+ "fix_drivers": 8,
+ "checker_symptom": {
+  "edge": 557,
+  "msg": "input frame 2 not delivered within 400 edges (output beat 24 missing)",
+  "signals": [
+   "tb.dut.rx_axis_tvalid"
+  ],
+  "expected": [
+   "1'b1"
+  ]
+ },
+ "checker": {
+  "repair": {
+   "tree_tokens_until_fix": null,
+   "tree_steps": 33,
+   "drivers": 23,
+   "tokens_until_fix": null,
+   "seconds": 4.9
+  },
+  "why": {
+   "tokens_until_fix": 3442,
+   "drivers": 258
+  },
+  "static": {
+   "k1": null,
+   "k2": null,
+   "k3": null,
+   "k4": null
+  }
+ },
+ "golden_symptom": {
+  "edge": 169,
+  "msg": "differs from the reference run: tb.dut.xgmii_txd, tb.dut.xgmii_txc",
+  "signals": [
+   "tb.dut.xgmii_txd",
+   "tb.dut.xgmii_txc"
+  ],
+  "expected": [
+   "64'hd5555555555555fb",
+   "8'd1"
+  ]
+ },
+ "golden": {
+  "repair": {
+   "tree_tokens_until_fix": 565,
+   "tree_steps": 2591,
+   "drivers": 202,
+   "tokens_until_fix": 951,
+   "seconds": 2.4
+  },
+  "why": {
+   "tokens_until_fix": 996,
+   "drivers": 206
+  },
+  "static": {
+   "k1": null,
+   "k2": 3743,
+   "k3": 3743,
+   "k4": 3743
+  }
+ }
+}

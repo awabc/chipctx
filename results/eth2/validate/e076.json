@@ -1,0 +1,156 @@
+{
+ "id": "e076",
+ "file": "axis_async_fifo.v",
+ "line": 701,
+ "op": "land_lor",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 2,
+     "changed_values": 17338,
+     "runs": 41303,
+     "verdict": "pass",
+     "seconds": 16.7
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 2,
+     "changed_values": 17463,
+     "runs": 41426,
+     "verdict": "pass",
+     "seconds": 16.1
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 2,
+     "changed_values": 17446,
+     "runs": 41440,
+     "verdict": "pass",
+     "seconds": 16.9
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 2,
+     "changed_values": 451032,
+     "runs": 136724,
+     "verdict": "pass",
+     "seconds": 51.3
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 101.2,
+   "edit": "if (m_frame_reg && (!m_axis_tvalid_pipe || (m_axis_tvalid_pipe && !m_axis_tlast_pipe)) &&",
+   "exactness": {
+    "edges": 2166,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 2,
+     "changed_values": 17338,
+     "runs": 41305,
+     "verdict": "pass",
+     "seconds": 11.7
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 2,
+     "changed_values": 17463,
+     "runs": 41428,
+     "verdict": "pass",
+     "seconds": 15.7
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 2,
+     "changed_values": 17446,
+     "runs": 41442,
+     "verdict": "pass",
+     "seconds": 16.9
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 2,
+     "changed_values": 451032,
+     "runs": 136726,
+     "verdict": "pass",
+     "seconds": 46.8
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 91.2,
+   "edit": "line 701: if (m_frame_reg || (!m_axis_tvalid_pipe && (m_axis_tvalid_pipe && !m_axis_tlast_pipe)) &&"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 1.1,
+     "verdict": "fail",
+     "failure": {
+      "edge": 23,
+      "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.tx_error_underflow"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 1.1,
+   "edit": ""
+  },
+  "overfit_nonin": {
+   "patch": "overfit_nonin__axis_xgmii_tx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 64,
+     "patched_units": 1,
+     "changed_values": 649,
+     "runs": 2593,
+     "verdict": "fail",
+     "failure": {
+      "edge": 23,
+      "msg": "tb.dut.tx_error_underflow rose 1 times, expected 0",
+      "signals": [
+       "tb.dut.tx_error_underflow"
+      ],
+      "expected": [
+       "1'b0"
+      ]
+     },
+     "seconds": 1.2
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 1.2,
+   "edit": "axis_xgmii_tx_64.v:619: if ((swap_lanes_reg) && !clk) begin"
+  }
+ }
+}

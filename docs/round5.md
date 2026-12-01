@@ -105,7 +105,56 @@ was possible for patches in round 4.
 
 ## Results
 
-RESULTS_PLACEHOLDER
+Raw output of `experiments/eth/eth2_summary.py` and `experiments/ibex/ibex2_summary.py` (Ibex was still re-running when this was written; re-run the summary for final numbers):
+
+```
+mutants: 90  killed by the spec: 46  survived: 43  build fail: 1
+  failing test: {'sim': 42, 'inj': 4}
+
+patch validation (n = 46 killed mutants)
+  true           n= 46  CERTIFIED=45  OPEN=1   median 99.0s
+      CERTIFIED median 101.2s  max 1020.8s
+  wrong          n= 43  CERTIFIED=3  INVALID=4  OPEN=1  REJECTED=35   median 1.4s
+      REJECTED  median 1.4s  max 36.4s
+      CERTIFIED median 111.5s  max 549.1s
+  unpatched      n= 46  REJECTED=46   median 0.6s
+      REJECTED  median 0.6s  max 3.7s
+  overfit_nonin  n= 14  CERTIFIED=4  REJECTED=10   median 1.4s
+      REJECTED  median 1.4s  max 15.8s
+      CERTIFIED median 14.6s  max 20.5s
+  exactness (true fix replay vs the reference design's own recording, signals in the spec's cone): 45/46 with 0 mismatches over 97516 edges x signals checked; mismatching: [('e030', 48)]
+  true-fix OPEN: 1 (horizon edge median 3); reasons: {'the patch changes tb.tx_tready at edge 3': 1}
+
+ground truth by re-simulation (Verilator rebuild + 4 tests), 39 mutants, 83 patches:
+  REJECTED/CERTIFIED verdicts that agree with re-simulation: 81/81
+  OPEN verdicts decided by re-simulation: 2: e006 true -> pass, e006 wrong -> pass
+  re-simulation time: median 90s (build + 4 runs)
+
+localization: tokens until the mutated line is visible (n = 46); hits = reached the line
+  checker (no reference)   counterfactual tree  hits 25/46  geomean of hits    4010
+  checker (no reference)   why-slice            hits 41/46  geomean of hits    1659
+  checker (no reference)   static cone k=2      hits 10/46  geomean of hits    1037
+  golden diff              counterfactual tree  hits 29/46  geomean of hits    1713
+  golden diff              why-slice            hits 41/46  geomean of hits    1217
+  golden diff              static cone k=2      hits 17/46  geomean of hits    1307
+  no signal-level checker symptom: ['e005', 'e006', 'e031']
+  fix-file oracle geomean: 5565  design: 38952
+
+Ibex mutants validated: 11 (spec = ISA model on replayed RVFI; whole simple system replayed)
+  true   n= 11  CERTIFIED=8  OPEN=3
+      CERTIFIED median   36.8s  max   44.0s
+      OPEN      median    5.2s  max   28.9s
+      OPEN reasons: {'the patch changes no executable statement (declarations, por': 1, 'the recording ends with $finish, which the patched design no': 2}
+  wrong  n=  7  INVALID=1  OPEN=1  REJECTED=5
+      INVALID   median    0.4s  max    0.4s
+      OPEN      median    5.8s  max    5.8s
+      REJECTED  median    4.9s  max   10.3s
+      OPEN reasons: {'the recording ends with $finish, which the patched design no': 1}
+  exactness vs real recordings of the reference design (random programs): 2/2 with 0 mismatches in the spec's cone, 1388 edges
+  true fixes rejected (must be none): []
+```
+
+e030's 48 cross-check mismatches are all in one combinational intermediate (`m_axis_tvalid_next`) one edge before its clock ticks: Verilator's trace shows the value early; the register it feeds matches at every edge.
 
 ## Limits
 

@@ -1,0 +1,139 @@
+{
+ "id": "e081",
+ "file": "axis_async_fifo.v",
+ "line": 373,
+ "op": "const",
+ "failing_test": "sim.vcd",
+ "patches": {
+  "true": {
+   "patch": "true__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 2,
+     "changed_values": 858156,
+     "runs": 1565322,
+     "verdict": "pass",
+     "seconds": 146.0
+    },
+    "seed2": {
+     "edges": 2178,
+     "replayed_through": 2177,
+     "patched_units": 2,
+     "changed_values": 898920,
+     "runs": 1579707,
+     "verdict": "pass",
+     "seconds": 120.7
+    },
+    "seed3": {
+     "edges": 2203,
+     "replayed_through": 2202,
+     "patched_units": 2,
+     "changed_values": 890313,
+     "runs": 1596499,
+     "verdict": "pass",
+     "seconds": 104.3
+    },
+    "inj": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "patched_units": 2,
+     "changed_values": 738072,
+     "runs": 1600128,
+     "verdict": "pass",
+     "seconds": 90.2
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 462.4,
+   "edit": "m_rst_sync1_reg <= 1'b0;",
+   "exactness": {
+    "edges": 2167,
+    "signals": 1925,
+    "mismatches": 0,
+    "first": null,
+    "horizon": null
+   }
+  },
+  "wrong": {
+   "patch": "wrong__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 512,
+     "patched_units": 2,
+     "changed_values": 90,
+     "runs": 562,
+     "verdict": "fail",
+     "failure": {
+      "edge": 490,
+      "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+      "signals": [
+       "tb.dut.rx_axis_tvalid"
+      ],
+      "expected": [
+       "1'b1"
+      ]
+     },
+     "seconds": 0.5
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.5,
+   "edit": "line 371: m_rst_sync1_reg <= 1'b0;"
+  },
+  "unpatched": {
+   "patch": "unpatched__axis_async_fifo.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 2166,
+     "reason": "identical to the recorded design",
+     "seconds": 0.3,
+     "verdict": "fail",
+     "failure": {
+      "edge": 490,
+      "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+      "signals": [
+       "tb.dut.rx_axis_tvalid"
+      ],
+      "expected": [
+       "1'b1"
+      ]
+     }
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 0.3,
+   "edit": ""
+  },
+  "overfit_nonin": {
+   "patch": "overfit_nonin__axis_xgmii_tx_64.v",
+   "tests": {
+    "failing": {
+     "edges": 2167,
+     "replayed_through": 512,
+     "patched_units": 1,
+     "changed_values": 0,
+     "runs": 265,
+     "verdict": "fail",
+     "failure": {
+      "edge": 490,
+      "msg": "input frame 0 not delivered within 400 edges (output beat 0 missing)",
+      "signals": [
+       "tb.dut.rx_axis_tvalid"
+      ],
+      "expected": [
+       "1'b1"
+      ]
+     },
+     "seconds": 1.4
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 1.4,
+   "edit": "axis_xgmii_tx_64.v:619: if ((swap_lanes_reg) && !clk) begin"
+  }
+ }
+}
