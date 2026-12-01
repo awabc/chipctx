@@ -1,9 +1,8 @@
 """chipctx MCP server (stdio, JSON-RPC 2.0, no dependencies): lets an LLM agent debug a failing
 simulation through the replay engine instead of reading the whole design.
 
-Case file (JSON): {"filelist": "...", "top": "...", "vcd_prefix": "tb.dut",
-                   "golden_vcd": "...", "failing_vcd": "...", "reference_filelist": "..." (optional),
-                   "defines": []}
+Case file (JSON): see chipctx/reference.py; relative paths resolve against the case file.
+  Example: tests/limits/case.json
 
 Tools
   chipctx_explain(case, budget)            counterfactual explanation of the first failure
@@ -28,9 +27,9 @@ def _load(case_path):
     from chipctx.graph import build_graph
     from chipctx.vcd import VCD
     from chipctx.dyn import Engine
-    from dyn_generic import first_output_divergence
-    c = json.load(open(case_path))
-    files = [l.strip() for l in open(c["filelist"]) if l.strip()]
+    from chipctx.reference import first_output_divergence, load_case, read_filelist
+    c = load_case(case_path)
+    files = read_filelist(c["filelist"])
     g = build_graph(c["top"], files, [], c.get("defines", []), {}, field_sensitive=False)
     gold, fail = VCD(c["golden_vcd"], clock=None), VCD(c["failing_vcd"], clock=None)
     for v in (gold, fail):
@@ -130,7 +129,8 @@ def tool_check_patch(case, patched_file):
                     patched_file, target, defines=c.get("defines", []))
     out = dict(failing_run=a)
     if c.get("reference_filelist"):
-        ref = [l.strip() for l in open(c["reference_filelist"]) if l.strip()]
+        from chipctx.reference import read_filelist
+        ref = read_filelist(c["reference_filelist"])
         rt = next((f for f in ref if os.path.basename(f) == os.path.basename(patched_file)), None)
         if rt:
             out["reference_run"] = check_on_reference(ref, c["top"], c.get("vcd_prefix", "tb.dut"), c["golden_vcd"],

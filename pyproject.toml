@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chipctx"
+version = "0.4.0"
+description = "Context for LLM agents verifying chip designs: replay-based explanation and patch validation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyslang>=7", "numpy"]
+
+[project.optional-dependencies]
+experiments = ["scipy", "scikit-learn"]
+
+[project.scripts]
+chipctx-mcp = "chipctx.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["chipctx*"]
+
+[tool.setuptools.package-data]
+"chipctx.targets" = ["stubs/*.sv"]

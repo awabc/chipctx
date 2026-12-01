@@ -106,7 +106,8 @@ def main():
     ap.add_argument("--patch-for"); ap.add_argument("--horizon", type=int, default=40)
     ap.add_argument("--define", action="append", default=[])
     a = ap.parse_args()
-    files = [l.strip() for l in open(a.filelist) if l.strip()]
+    from chipctx.reference import read_filelist
+    files = read_filelist(a.filelist)
     pf = a.patch_for or next(f for f in files if os.path.basename(f) == os.path.basename(a.patch))
     print(json.dumps(check_patch(files, a.top, a.vcd_prefix, a.golden, a.vcd, a.patch, pf, a.horizon, a.define), indent=1))
 

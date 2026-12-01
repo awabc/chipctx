@@ -9,12 +9,12 @@ Template families
 """
 import json, os, re, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bisect"))
 from chipctx.graph import build_graph
 from chipctx.vcd import VCD
 from chipctx.dyn import Engine
 from chipctx.patchcheck import check_patch, check_on_reference
-from mutate import ops_for
+from chipctx.edits import ops_for
+from chipctx.reference import first_output_divergence, load_case, read_filelist
 
 
 def ternary_edits(line):
@@ -56,7 +56,6 @@ def search(files, top, prefix, golden, failing, ref_files, families=("ops", "non
     for v in (gold, fail):
         v.set_clocks(e.clocks())
     e.mark_inputs_early(others=[gold])
-    from dyn_generic import first_output_divergence
     k0, targets = first_output_divergence(g, top, gold, fail)
     order, _ = e.why([t for t, _ in targets], k0)
     # statement lines in causal order (the assignment / condition / binding itself)
@@ -106,9 +105,9 @@ def search(files, top, prefix, golden, failing, ref_files, families=("ops", "non
 
 
 if __name__ == "__main__":
-    c = json.load(open(sys.argv[1]))
-    files = [l.strip() for l in open(c["filelist"]) if l.strip()]
-    ref = [l.strip() for l in open(c.get("reference_filelist", c["filelist"])) if l.strip()]
+    c = load_case(sys.argv[1])
+    files = read_filelist(c["filelist"])
+    ref = read_filelist(c.get("reference_filelist", c["filelist"]))
     fam = tuple(sys.argv[2].split(",")) if len(sys.argv) > 2 else ("ops", "nonin")
     print(json.dumps(search(files, c["top"], c.get("vcd_prefix", "tb.dut"), c["golden_vcd"], c["failing_vcd"], ref, fam,
                             defines=c.get("defines", [])), indent=1))

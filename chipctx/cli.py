@@ -6,7 +6,7 @@ import argparse, sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from chipctx.graph import build_graph
 from chipctx.slice import Cone, render_lines, ntok, file_tokens, line_tokens
-from ibex_target import ibex
+from chipctx.targets.ibex import ibex
 
 def main():
     ap = argparse.ArgumentParser()

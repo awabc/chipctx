@@ -21,10 +21,9 @@ def build(v, bug):
 def main():
     g, b = build("golden", False), build("bug", True)
     assert "mem[" not in open(g).read(), "RAM must not be traced (that is the point)"
-    fl = os.path.join(D, "files.f")
-    open(fl, "w").write(os.path.join(D, "limits.sv") + "\n")
+    fl = os.path.join(D, "files.f")          # relative entries resolve against the filelist's dir
     out = os.path.join(D, "result.json")
-    subprocess.run([sys.executable, os.path.join(ROOT, "dyn_generic.py"), "--filelist", fl, "--top", "dut",
+    subprocess.run([sys.executable, os.path.join(ROOT, "experiments", "dyn", "dyn_generic.py"), "--filelist", fl, "--top", "dut",
                     "--vcd-prefix", "tb.d", "--golden", g, "--vcd", b, "--define", "BUG", "--fix", "limits.sv:16",
                     "--out", out], check=True, capture_output=True)
     r = json.load(open(out))
