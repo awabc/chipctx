@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 872,
+ "op": "neg_if",
+ "start": 26,
+ "end": 72,
+ "new": "!(RV32B == RV32BOTEarlGrey || RV32B == RV32BFull)",
+ "before": "                      if (RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) begin",
+ "id": "m134",
+ "after": "                      if (!(RV32B == RV32BOTEarlGrey || RV32B == RV32BFull)) begin",
+ "status": "survived"
+}

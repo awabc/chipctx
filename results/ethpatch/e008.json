@@ -1,0 +1,37 @@
+{
+ "id": "e008",
+ "op": "neg_if",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 200,
+  "input_divergence_edge": 200,
+  "checked_through": 199,
+  "patched_units": 1,
+  "changed_values": 14,
+  "runs": 205,
+  "seconds": 2.5
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.4
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "xgmii_txd",
+    200
+   ],
+   [
+    "xgmii_txc",
+    200
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 55,
+  "seconds": 2.6
+ }
+}

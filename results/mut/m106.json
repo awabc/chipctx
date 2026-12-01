@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 946,
+ "op": "drop_or",
+ "start": 34,
+ "end": 48,
+ "new": "",
+ "before": "          clmul_op_a = clmul_rmode | clmul_hmode ? operand_a_rev : operand_a_i;",
+ "id": "m106",
+ "after": "          clmul_op_a = clmul_rmode ? operand_a_rev : operand_a_i;",
+ "status": "survived"
+}

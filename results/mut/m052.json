@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_fetch_fifo.sv",
+ "line": 129,
+ "op": "const",
+ "start": 24,
+ "end": 28,
+ "new": "1'b1",
+ "before": "      out_err_plus2_o = 1'b0;",
+ "id": "m052",
+ "after": "      out_err_plus2_o = 1'b1;",
+ "status": "survived"
+}

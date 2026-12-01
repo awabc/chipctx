@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 544,
+ "op": "eq_ne",
+ "start": 45,
+ "end": 47,
+ "new": "!=",
+ "before": "              illegal_insn          = (RV32M == RV32MNone) ? 1'b1 : 1'b0;",
+ "id": "m154",
+ "after": "              illegal_insn          = (RV32M != RV32MNone) ? 1'b1 : 1'b0;",
+ "status": "killed",
+ "prog": "p1.elf",
+ "divergence": {
+  "index": 66,
+  "cycle": 89,
+  "expected": [
+   "x",
+   7,
+   1
+  ],
+  "got": [
+   "x",
+   31,
+   88
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/rand/p1.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

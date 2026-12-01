@@ -1,0 +1,59 @@
+{
+ "top": "eth_mac_10g_fifo",
+ "design_tokens": 38952,
+ "clocks": [
+  "eth_mac_10g_fifo.eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.clk",
+  "eth_mac_10g_fifo.eth_mac_10g_inst.genblk1.axis_xgmii_tx_inst.clk",
+  "eth_mac_10g_fifo.logic_clk",
+  "eth_mac_10g_fifo.rx_clk",
+  "eth_mac_10g_fifo.rx_fifo.fifo_inst.m_clk",
+  "eth_mac_10g_fifo.rx_fifo.fifo_inst.s_clk",
+  "eth_mac_10g_fifo.tx_clk",
+  "eth_mac_10g_fifo.tx_fifo.fifo_inst.m_clk",
+  "eth_mac_10g_fifo.tx_fifo.fifo_inst.s_clk"
+ ],
+ "edges": 12917,
+ "fix_drivers": 4,
+ "symptom": {
+  "edge": 3,
+  "signals": [
+   "eth_mac_10g_fifo.tx_axis_tready"
+  ],
+  "expected": [
+   "1'b0"
+  ]
+ },
+ "repair": {
+  "tokens_until_fix": null,
+  "tree_tokens_until_fix": null,
+  "tree_steps": 19,
+  "drivers": 17,
+  "search_tokens_until_fix": null,
+  "search_steps": 24,
+  "seconds": 0.5,
+  "runs": 27,
+  "fallback": 0,
+  "scan_steps": 0,
+  "values_computed": 0
+ },
+ "why": {
+  "tokens_until_fix": null,
+  "drivers": 17,
+  "novel_tokens_until_fix": null,
+  "novel_drivers": 6
+ },
+ "certify": {
+  "n": 0,
+  "tests": 27,
+  "seconds": 0.1,
+  "decisions": []
+ },
+ "static": {
+  "k1": null,
+  "k2": 3187,
+  "k3": 3187,
+  "k4": 3187
+ },
+ "oracle_file": 9566,
+ "seconds": 2.1
+}

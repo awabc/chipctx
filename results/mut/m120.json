@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 253,
+ "op": "const",
+ "start": 25,
+ "end": 29,
+ "new": "1'b0",
+ "before": "        store_err_prio = 1'b1;",
+ "id": "m120",
+ "after": "        store_err_prio = 1'b0;",
+ "status": "survived"
+}

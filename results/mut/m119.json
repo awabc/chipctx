@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_fetch_fifo.sv",
+ "line": 249,
+ "op": "neg_if",
+ "start": 12,
+ "end": 23,
+ "new": "!(entry_en[i])",
+ "before": "        if (entry_en[i]) begin",
+ "id": "m119",
+ "after": "        if (!(entry_en[i])) begin",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": 12,
+  "expected": [
+   "x",
+   2,
+   1277952
+  ],
+  "got": [
+   "x",
+   8,
+   780
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

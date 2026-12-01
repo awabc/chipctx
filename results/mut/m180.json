@@ -1,0 +1,19 @@
+{
+ "file": "rtl/ibex_wb_stage.sv",
+ "line": 141,
+ "op": "and_or",
+ "start": 36,
+ "end": 37,
+ "new": "&",
+ "before": "    assign ready_wb_o = ~wb_valid_q | wb_done;",
+ "id": "m180",
+ "after": "    assign ready_wb_o = ~wb_valid_q & wb_done;",
+ "status": "killed_nosymptom",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": null,
+  "expected": null,
+  "got": null
+ }
+}

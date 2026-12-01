@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_multdiv_fast.sv",
+ "line": 449,
+ "op": "const",
+ "start": 37,
+ "end": 41,
+ "new": "1'b0",
+ "before": "        alu_operand_b_o  = {~op_b_i, 1'b1};",
+ "id": "m050",
+ "after": "        alu_operand_b_o  = {~op_b_i, 1'b0};",
+ "status": "killed",
+ "prog": "p4.elf",
+ "divergence": {
+  "index": 324,
+  "cycle": 697,
+  "expected": [
+   "x",
+   5,
+   1
+  ],
+  "got": [
+   "x",
+   5,
+   4294967295
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/rand/p4.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

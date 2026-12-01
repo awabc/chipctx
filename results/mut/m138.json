@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 1166,
+ "op": "and_or",
+ "start": 42,
+ "end": 43,
+ "new": "|",
+ "before": "        invbutterfly_result = operand_a_i & operand_b_i;",
+ "id": "m138",
+ "after": "        invbutterfly_result = operand_a_i | operand_b_i;",
+ "status": "survived"
+}

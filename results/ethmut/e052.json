@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/axis_xgmii_tx_64.v",
+ "line": 184,
+ "op": "const",
+ "start": 89,
+ "end": 93,
+ "new": "1'b1",
+ "before": "assign m_axis_ptp_ts_valid = PTP_TS_ENABLE || PTP_TAG_ENABLE ? m_axis_ptp_ts_valid_reg : 1'b0;",
+ "id": "e052",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e052/src/axis_xgmii_tx_64.v",
+ "status": "survived"
+}

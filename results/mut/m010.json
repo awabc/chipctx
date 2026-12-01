@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 323,
+ "op": "eq_ne",
+ "start": 59,
+ "end": 61,
+ "new": "!=",
+ "before": "  assign shift_ones   = (RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) ?",
+ "id": "m010",
+ "after": "  assign shift_ones   = (RV32B == RV32BOTEarlGrey || RV32B != RV32BFull) ?",
+ "status": "survived"
+}

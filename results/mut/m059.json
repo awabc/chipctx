@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 606,
+ "op": "const",
+ "start": 28,
+ "end": 32,
+ "new": "1'b0",
+ "before": "              mret_insn_o = 1'b1;",
+ "id": "m059",
+ "after": "              mret_insn_o = 1'b0;",
+ "status": "survived"
+}

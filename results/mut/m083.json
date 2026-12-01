@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_fetch_fifo.sv",
+ "line": 107,
+ "op": "and_or",
+ "start": 59,
+ "end": 60,
+ "new": "|",
+ "before": "  assign aligned_is_compressed   = (rdata[ 1: 0] != 2'b11) & ~err;",
+ "id": "m083",
+ "after": "  assign aligned_is_compressed   = (rdata[ 1: 0] != 2'b11) | ~err;",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 3,
+  "cycle": 17,
+  "expected": [
+   "x",
+   8,
+   286331153
+  ],
+  "got": [
+   "x",
+   2,
+   1277924
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

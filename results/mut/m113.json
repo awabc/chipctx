@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 901,
+ "op": "eq_ne",
+ "start": 38,
+ "end": 40,
+ "new": "!=",
+ "before": "      assign clmul_hmode = operator_i == ALU_CLMULH;",
+ "id": "m113",
+ "after": "      assign clmul_hmode = operator_i != ALU_CLMULH;",
+ "status": "survived"
+}

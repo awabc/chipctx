@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/lib/axis/rtl/axis_async_fifo.v",
+ "line": 413,
+ "op": "neg_if",
+ "start": 8,
+ "end": 18,
+ "new": "!(FRAME_FIFO)",
+ "before": "    if (FRAME_FIFO) begin",
+ "id": "e038",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e038/src/axis_async_fifo.v",
+ "status": "killed"
+}

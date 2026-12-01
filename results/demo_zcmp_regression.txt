@@ -1,0 +1,443 @@
+# chipctx slice of ibex_top.rvfi_insn  cycles<=2  order=hops
+# provenance: every line below is AST_EXACT (verbatim source selected from the elaborated design)
+# drivers shown 82/12105 in cone; frontier nodes 465
+# change window c42aab7a^..c42aab7a: 82 of 12105 cone drivers changed; they are shown first (sound if the bug was introduced in this window)
+== rtl/ibex_compressed_decoder.sv
+   20|   input  logic        id_in_ready_i,
+   21|   input  logic [31:0] instr_i,
+   22|   output logic [31:0] instr_o,
+   23|   output logic        is_compressed_o,
+   24|   output logic        gets_expanded_o,
+   25|   output logic        illegal_instr_o
+   ...
+   34|   function automatic logic [6:0] cm_stack_adj_base(input logic [3:0] rlist);
+   35|     unique case (rlist)
+   36|       // Deliberately not written as `case .. inside` because that is not supported by all tools.
+   37|       4'd4, 4'd5, 4'd6, 4'd7:   return 7'd16;
+   38|       4'd8, 4'd9, 4'd10, 4'd11: return 7'd32;
+   39|       4'd12, 4'd13, 4'd14:      return 7'd48;
+   40|       4'd15:                    return 7'd64;
+   41|       default:                  return 7'd0; // illegal
+   42|     endcase
+   43|   endfunction
+   44| 
+   45|   function automatic logic [6:0] cm_stack_adj(input logic [3:0] rlist, input logic [1:0] spimm);
+   46|     return cm_stack_adj_base(rlist) + spimm * 16;
+   47|   endfunction
+   48| 
+   49|   function automatic logic [4:0] cm_stack_adj_word(input logic [3:0] rlist,
+   50|                                                    input logic [1:0] spimm);
+   51|     logic [6:0] tmp;
+   52|     logic [1:0] _unused;
+   53|     tmp = cm_stack_adj(.rlist(rlist), .spimm(spimm));
+   54|     _unused = tmp[1:0];
+   55|     return tmp[6:2];
+   56|   endfunction
+   57| 
+   58|   function automatic logic [4:0] cm_rlist_top_reg(input logic [4:0] rlist);
+   59|     unique case (rlist)
+   60|       // Deliberately not written as `case .. inside` because that is not supported by all tools.
+   61|       5'd16, // `rlist` can be 16 after instruction decoding, to handle `x26`+`x27`.
+   62|       5'd15, 5'd14, 5'd13,
+   63|       5'd12, 5'd11, 5'd10,
+   64|       5'd9, 5'd8, 5'd7:     return 5'd11 + rlist;
+   65|       5'd6, 5'd5:           return 5'd3 + rlist;
+   66|       5'd4:                 return 5'd1;
+   67|       default:              return 5'd0; // illegal
+   68|     endcase
+   69|   endfunction
+   70| 
+   71|   function automatic logic [31:0] cm_push_store_reg(input logic [4:0] rlist,
+   72|                                                     input logic [4:0] sp_offset);
+   73|     logic [11:0] neg_offset;
+   74|     logic [31:0] instr;
+   75|     neg_offset = ~{5'b00000, sp_offset, 2'b00} + 12'd1;
+   76|     instr[ 6: 0] /* opcode       */ = OPCODE_STORE;
+   77|     instr[11: 7] /* offset[4:0]  */ = neg_offset[4:0];
+   78|     instr[14:12] /* width        */ = 3'b010; // 32 bit
+   79|     instr[19:15] /* base reg     */ = 5'd2; // x2 (sp / stack pointer)
+   80|     instr[24:20] /* src reg      */ = cm_rlist_top_reg(rlist);
+   81|     instr[31:25] /* offset[11:5] */ = neg_offset[11:5];
+   82|     return instr;
+   83|   endfunction
+   84| 
+   85|   function automatic logic [31:0] cm_pop_load_reg(input logic [4:0] rlist,
+   86|                                                   input logic [4:0] sp_offset);
+   87|     logic [31:0] instr;
+   88|     instr[ 6: 0] /* opcode       */ = OPCODE_LOAD;
+   89|     instr[11: 7] /* dest reg     */ = cm_rlist_top_reg(rlist);
+   90|     instr[14:12] /* width        */ = 3'b010; // 32 bit
+   91|     instr[19:15] /* base reg     */ = 5'd2; // x2 (sp / stack pointer)
+   92|     instr[31:20] /* offset[11:0] */ = {5'b00000, sp_offset, 2'b00};
+   93|     return instr;
+   94|   endfunction
+   95| 
+   96|   function automatic logic [31:0] cm_sp_addi(input logic [3:0] rlist,
+   97|                                              input logic [1:0] spimm,
+   98|                                              input logic decr = 1'b0);
+   99|     logic [11:0] imm;
+  100|     logic [31:0] instr;
+  101|     imm[11:7] = '0;
+  102|     imm[ 6:0] = cm_stack_adj(.rlist(rlist), .spimm(spimm));
+  103|     if (decr) imm = ~imm + 12'd1;
+  104|     instr[ 6: 0] /* opcode    */ = OPCODE_OP_IMM;
+  105|     instr[11: 7] /* dest reg  */ = 5'd2; // x2 (sp / stack pointer)
+  106|     instr[14:12] /* funct3    */ = 3'b000; // addi
+  107|     instr[19:15] /* src reg   */ = 5'd2; // x2
+  108|     instr[31:20] /* imm[11:0] */ = imm;
+  109|     return instr;
+  110|   endfunction
+  111| 
+  112|   function automatic logic [31:0] cm_mv_reg(input logic [4:0] src, input logic [4:0] dst);
+  113|     logic [31:0] instr;
+  114|     instr[ 6: 0] /* opcode    */ = OPCODE_OP_IMM;
+  115|     instr[11: 7] /* dest reg  */ = dst;
+  116|     instr[14:12] /* funct3    */ = 3'b000; // addi
+  117|     instr[19:15] /* src reg   */ = src;
+  118|     instr[31:20] /* imm[11:0] */ = 12'd0; // 0
+  119|     return instr;
+  120|   endfunction
+  121| 
+  122|   function automatic logic [31:0] cm_zero_a0();
+  123|     return cm_mv_reg(.src(5'd0 /* x0 */), .dst(5'd10 /* a0 */));
+  124|   endfunction
+  125| 
+  126|   function automatic logic [31:0] cm_ret_ra();
+  127|     logic [31:0] instr;
+  128|     instr[ 6: 0] /* opcode       */ = OPCODE_JALR;
+  129|     instr[11: 7] /* dest reg     */ = 5'd0; // x0
+  130|     instr[14:12] /* funct3       */ = 3'b000; // jalr
+  131|     instr[19:15] /* base reg     */ = 5'd1; // x1 (ra)
+  132|     instr[31:20] /* offset[11:0] */ = 12'd0; // 0
+  133|     return instr;
+  134|   endfunction
+  135| 
+  136|   function automatic logic [31:0] cm_mvsa01(input logic a01, input logic [2:0] rs);
+  137|     logic [4:0] src, dst;
+  138|     src = 5'd10 + {4'd0, a01};
+  139|     dst = {(rs[2:1] > 2'd0), (rs[2:1] == 2'd0), rs[2:0]};
+  140|     return cm_mv_reg(.src(src), .dst(dst));
+  141|   endfunction
+  142| 
+  143|   function automatic logic [31:0] cm_mva01s(input logic [2:0] rs, input logic a01);
+  144|     logic [4:0] src, dst;
+  145|     src = {(rs[2:1] > 2'd0), (rs[2:1] == 2'd0), rs[2:0]};
+  146|     dst = 5'd10 + {4'd0, a01};
+  147|     return cm_mv_reg(.src(src), .dst(dst));
+  148|   endfunction
+  149| 
+  150|   function automatic logic [4:0] cm_rlist_init(input logic [3:0] instr_rlist);
+  151|     logic [4:0] rlist;
+  152|     rlist = {1'b0, instr_rlist};
+  153|     if (rlist == 5'd15) begin
+  154|       // An `rlist` value of 15 means that x26 and x27 have to be stored.
+  155|       // Handle this by initializing `rlist` internally to 16.
+  156|       rlist = 5'd16;
+  157|     end
+  158|     return rlist;
+  159|   endfunction
+  160| 
+  161|   typedef enum logic [3:0] {
+  162|     CmIdle,
+  163|     CmPushStoreReg,
+  164|     CmPushDecrSp,
+  165|     CmPopLoadReg,
+  166|     CmPopIncrSp,
+  167|     CmPopZeroA0,
+  168|     CmPopRetRa,
+  169|     CmMvSA1,
+  170|     CmMvA1S
+  171|   } cm_state_e;
+  172|   logic [4:0] cm_rlist_d, cm_rlist_q;
+  173|   logic [4:0] cm_sp_offset_d, cm_sp_offset_q;
+  174|   cm_state_e  cm_state_d, cm_state_q;
+   ...
+  180|   always_comb begin
+   ...
+  184|     gets_expanded_o = 1'b0;
+  185| 
+  186|     // Maintain state of CM FSM.
+  187|     cm_rlist_d     = cm_rlist_q;
+  188|     cm_sp_offset_d = cm_sp_offset_q;
+   ...
+  192|     unique case (instr_i[1:0])
+  193|       // C0
+  194|       2'b00: begin
+   ...
+  290|       2'b01: begin
+   ...
+  460|       2'b10: begin
+  461|         unique case (instr_i[15:13])
+  462|           3'b000: begin
+  463|             // c.slli -> slli rd, rd, shamt
+  464|             // (c.ssli hints are translated into a slli hint)
+  465|             instr_o = {7'b0, instr_i[6:2], instr_i[11:7], 3'b001, instr_i[11:7], {OPCODE_OP_IMM}};
+  466|             if (instr_i[12] == 1'b1)  illegal_instr_o = 1'b1; // reserved for custom extensions
+  467|           end
+  468| 
+  469|           3'b010: begin
+  470|             // c.lwsp -> lw rd, imm(x2)
+  471|             instr_o = {4'b0, instr_i[3:2], instr_i[12], instr_i[6:4], 2'b00, 5'h02,
+  472|                        3'b010, instr_i[11:7], OPCODE_LOAD};
+  473|             if (instr_i[11:7] == 5'b0)  illegal_instr_o = 1'b1;
+  474|           end
+  475| 
+  476|           3'b100: begin
+  477|             if (instr_i[12] == 1'b0) begin
+  478|               if (instr_i[6:2] != 5'b0) begin
+  479|                 // c.mv -> add rd/rs1, x0, rs2
+  480|                 // (c.mv hints are translated into an add hint)
+  481|                 instr_o = {7'b0, instr_i[6:2], 5'b0, 3'b0, instr_i[11:7], {OPCODE_OP}};
+  482|               end else begin
+  483|                 // c.jr -> jalr x0, rd/rs1, 0
+  484|                 instr_o = {12'b0, instr_i[11:7], 3'b0, 5'b0, {OPCODE_JALR}};
+  485|                 if (instr_i[11:7] == 5'b0) illegal_instr_o = 1'b1;
+  486|               end
+  487|             end else begin
+  488|               if (instr_i[6:2] != 5'b0) begin
+  489|                 // c.add -> add rd, rd, rs2
+  490|                 // (c.add hints are translated into an add hint)
+  491|                 instr_o = {7'b0, instr_i[6:2], instr_i[11:7], 3'b0, instr_i[11:7], {OPCODE_OP}};
+  492|               end else begin
+  493|                 if (instr_i[11:7] == 5'b0) begin
+  494|                   // c.ebreak -> ebreak
+  495|                   instr_o = {32'h00_10_00_73};
+  496|                 end else begin
+  497|                   // c.jalr -> jalr x1, rs1, 0
+  498|                   instr_o = {12'b0, instr_i[11:7], 3'b000, 5'b00001, {OPCODE_JALR}};
+  499|                 end
+  500|               end
+  501|             end
+  502|           end
+  503| 
+  504|           3'b101: begin
+  505|             unique casez (instr_i[12:8])
+  506|               // cm.push
+  507|               5'b11000: begin
+  508|                 // This compressed instruction gets expanded into multiple instructions.
+  509|                 gets_expanded_o = 1'b1;
+  510|                 unique case (cm_state_q)
+  511|                   CmIdle: begin
+  512|                     // No cm.push instruction is active yet; start a new one.
+  513|                     // Initialize `rlist` to the value provided by the instruction.
+  514|                     cm_rlist_d = cm_rlist_init(instr_i[7:4]);
+  515|                     // Store the register at the top of `rlist`.
+  516|                     instr_o = cm_push_store_reg(.rlist(cm_rlist_d), .sp_offset(5'd1));
+  517|                     if (cm_rlist_d <= 5'd3) begin
+  518|                       // Reserved --> illegal instruction.
+  519|                       illegal_instr_o = 1'b1;
+  520|                     end else if (cm_rlist_d == 5'd4) begin
+   ...
+  526|                     end else begin
+  527|                       // More registers have to be stored.
+  528|                       // Remove the current register from `rlist`.
+  529|                       cm_rlist_d -= 5'd1;
+  530|                       // Initialize SP offset to 2.
+  531|                       cm_sp_offset_d = 5'd2;
+   ...
+  536|                     end
+  537|                   end
+  538|                   CmPushStoreReg: begin
+  539|                     // Store register at the top of current `rlist`.
+  540|                     instr_o = cm_push_store_reg(.rlist(cm_rlist_q), .sp_offset(cm_sp_offset_q));
+  541|                     if (id_in_ready_i) begin
+  542|                       // Remove top register from `rlist`.
+  543|                       cm_rlist_d = cm_rlist_q - 5'd1;
+  544|                       // Increment the SP offset.
+  545|                       cm_sp_offset_d = cm_sp_offset_q + 5'd1;
+   ...
+  551|                     end
+  552|                   end
+  553|                   CmPushDecrSp: begin
+  554|                     // Decrement stack pointer.
+  555|                     instr_o = cm_sp_addi(.rlist(instr_i[7:4]),
+  556|                                          .spimm(instr_i[3:2]),
+  557|                                          .decr(1'b1));
+  558|                     if (id_in_ready_i) begin
+  559|                       // This is the final operation, so stop expanding and return to idle.
+  560|                       gets_expanded_o = 1'b0;
+  561|                       cm_state_d = CmIdle;
+  562|                     end
+  563|                   end
+  564|                   default: cm_state_d = CmIdle;
+  565|                 endcase
+  566|               end
+  567| 
+  568|               // cm.pop, cm.popretz, cm.popret
+  569|               5'b11010,
+  570|               5'b11100,
+  571|               5'b11110: begin
+  572|                 // This compressed instruction gets expanded into multiple instructions.
+  573|                 gets_expanded_o = 1'b1;
+  574|                 unique case (cm_state_q)
+  575|                   CmIdle: begin
+  576|                     // No cm.pop instruction is active yet; start a new one.
+  577|                     // Initialize `rlist` to the value provided by the instruction.
+  578|                     cm_rlist_d = cm_rlist_init(instr_i[7:4]);
+  579|                     // Initialize SP offset.
+  580|                     cm_sp_offset_d = cm_stack_adj_word(.rlist(instr_i[7:4]),
+  581|                                                        .spimm(instr_i[3:2])) - 5'd1;
+  582|                     // Load the register at the top of `rlist`.
+  583|                     instr_o = cm_pop_load_reg(.rlist(cm_rlist_d), .sp_offset(cm_sp_offset_d));
+  584|                     if (cm_rlist_d <= 5'd3) begin
+  585|                       // Reserved --> illegal instruction.
+  586|                       illegal_instr_o = 1'b1;
+  587|                     end else if (cm_rlist_d == 5'd4) begin
+   ...
+  593|                     end else begin
+  594|                       // More registers have to be loaded.
+  595|                       // Remove the current register from `rlist` and decrement the SP offset.
+  596|                       cm_rlist_d -= 5'd1;
+  597|                       cm_sp_offset_d -= 5'd1;
+   ...
+  602|                     end
+  603|                   end
+  604|                   CmPopLoadReg: begin
+  605|                     // Load register at the top of current `rlist`.
+  606|                     instr_o = cm_pop_load_reg(.rlist(cm_rlist_q), .sp_offset(cm_sp_offset_q));
+  607|                     if (id_in_ready_i) begin
+  608|                       // Remove top register from `rlist`.
+  609|                       cm_rlist_d = cm_rlist_q - 5'd1;
+  610|                       // Decrement the SP offset.
+  611|                       cm_sp_offset_d = cm_sp_offset_q - 5'd1;
+   ...
+  617|                     end
+  618|                   end
+  619|                   CmPopIncrSp: begin
+  620|                     // Increment stack pointer.
+  621|                     instr_o = cm_sp_addi(.rlist(instr_i[7:4]),
+  622|                                          .spimm(instr_i[3:2]),
+  623|                                          .decr(1'b0));
+  624|                     if (id_in_ready_i) begin
+  625|                       unique case (instr_i[12:8])
+  626|                         5'b11100: cm_state_d = CmPopZeroA0; // cm.popretz
+  627|                         5'b11110: cm_state_d = CmPopRetRa;  // cm.popret
+  628|                         default: begin // cm.pop
+  629|                           // This is the final operation, so stop expanding and return to idle.
+  630|                           gets_expanded_o = 1'b0;
+  631|                           cm_state_d = CmIdle;
+  632|                         end
+  633|                       endcase
+  634|                     end
+  635|                   end
+  636|                   CmPopZeroA0: begin
+  637|                     instr_o = cm_zero_a0();
+   ...
+  641|                   end
+  642|                   CmPopRetRa: begin
+  643|                     instr_o = cm_ret_ra();
+  644|                     if (id_in_ready_i) begin
+  645|                       // This is the final operation, so stop expanding and return to idle.
+  646|                       gets_expanded_o = 1'b0;
+  647|                       cm_state_d = CmIdle;
+  648|                     end
+  649|                   end
+  650|                   default: cm_state_d = CmIdle;
+  651|                 endcase
+  652|               end
+  653| 
+  654|               // cm.mvsa01, cm.mva01s
+  655|               5'b011??: begin
+  656|                 unique case (instr_i[6:5])
+  657|                   // cm.mvsa01
+  658|                   2'b01: begin
+  659|                     // This compressed instruction gets expanded into multiple instructions.
+  660|                     gets_expanded_o = 1'b1;
+  661|                     unique case (cm_state_q)
+  662|                       CmIdle: begin
+  663|                         // No cm.mvsa01 instruction is active yet; start a new one.
+  664|                         // Move a0 to register indicated by r1s'.
+  665|                         instr_o = cm_mvsa01(.a01(1'b0), .rs(instr_i[9:7]));
+   ...
+  669|                       end
+  670|                       CmMvSA1: begin
+  671|                         // Move a1 to register indicated by r2s'.
+  672|                         instr_o = cm_mvsa01(.a01(1'b1), .rs(instr_i[4:2]));
+  673|                         if (id_in_ready_i) begin
+  674|                           // This is the final operation, so stop expanding and return to idle.
+  675|                           gets_expanded_o = 1'b0;
+  676|                           cm_state_d = CmIdle;
+  677|                         end
+  678|                       end
+  679|                       default: cm_state_d = CmIdle;
+  680|                     endcase
+  681|                   end
+  682| 
+  683|                   // cm.mva01s
+  684|                   2'b11: begin
+  685|                     // This compressed instruction gets expanded into multiple instructions.
+  686|                     gets_expanded_o = 1'b1;
+  687|                     unique case (cm_state_q)
+  688|                       CmIdle: begin
+  689|                         // No cm.mva01s instruction is active yet; start a new one.
+  690|                         // Move register indicated by r1s' into a0.
+  691|                         instr_o = cm_mva01s(.rs(instr_i[9:7]), .a01(1'b0));
+   ...
+  695|                       end
+  696|                       CmMvA1S: begin
+  697|                         // Move register indicated by r2s' into a1.
+  698|                         instr_o = cm_mva01s(.rs(instr_i[4:2]), .a01(1'b1));
+  699|                         if (id_in_ready_i) begin
+  700|                           // This is the final operation, so stop expanding and return to idle.
+  701|                           gets_expanded_o = 1'b0;
+  702|                           cm_state_d = CmIdle;
+  703|                         end
+  704|                       end
+  705|                       default: cm_state_d = CmIdle;
+  706|                     endcase
+  707|                   end
+  708|                   default: illegal_instr_o = 1'b1;
+  709|                 endcase
+  710|               end
+  711| 
+  712|               default: illegal_instr_o = 1'b1;
+  713|             endcase
+  714|           end
+  715| 
+  716|           3'b110: begin
+  717|             // c.swsp -> sw rs2, imm(x2)
+  718|             instr_o = {4'b0, instr_i[8:7], instr_i[12], instr_i[6:2], 5'h02, 3'b010,
+  719|                        instr_i[11:9], 2'b00, {OPCODE_STORE}};
+  720|           end
+  721| 
+  722|           3'b001,
+  723|           3'b011,
+  724|           3'b111: begin
+  725|             illegal_instr_o = 1'b1;
+   ...
+  729|             illegal_instr_o = 1'b1;
+  730|           end
+  731|         endcase
+   ...
+  735|       2'b11:;
+   ...
+  741|   end
+   ...
+  745|   always_ff @(posedge clk_i, negedge rst_ni) begin
+  746|     if (!rst_ni) begin
+  747|       cm_state_q <= CmIdle;
+  748|       // The following regs don't need to be reset as they get assigned before first usage:
+  749|       // cm_rlist_q, cm_sp_offset_q
+  750|     end else begin
+  751|       cm_rlist_q     <= cm_rlist_d;
+  752|       cm_sp_offset_q <= cm_sp_offset_d;
+  753|       cm_state_q     <= cm_state_d;
+  754|     end
+== rtl/ibex_if_stage.sv
+  138|   logic              fetch_ready;
+   ...
+  147|   logic              instr_gets_expanded;
+   ...
+  405|   ibex_compressed_decoder compressed_decoder_i (
+  406|     .clk_i          (clk_i),
+  407|     .rst_ni         (rst_ni),
+  408|     .valid_i        (fetch_valid & ~fetch_err),
+  409|     .id_in_ready_i  (id_in_ready_i),
+  410|     .instr_i        (if_instr_rdata),
+  411|     .instr_o        (instr_decompressed),
+  412|     .is_compressed_o(instr_is_compressed),
+  413|     .gets_expanded_o(instr_gets_expanded),
+  414|     .illegal_instr_o(illegal_c_insn)
+  415|   );
+   ...
+  686|     assign fetch_ready = id_in_ready_i & ~stall_dummy_instr & ~instr_gets_expanded;

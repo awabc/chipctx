@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 928,
+ "op": "const",
+ "start": 43,
+ "end": 47,
+ "new": "1'b1",
+ "before": "                      if (instr_alu[26] == 1'b0) alu_operator_o = ALU_UNSHFL;",
+ "id": "m048",
+ "after": "                      if (instr_alu[26] == 1'b1) alu_operator_o = ALU_UNSHFL;",
+ "status": "survived"
+}

@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 920,
+ "op": "and_or",
+ "start": 51,
+ "end": 52,
+ "new": "&",
+ "before": "                      (operator_i == ALU_CRC32C_B) | (operator_i == ALU_CRC32_B);",
+ "id": "m149",
+ "after": "                      (operator_i == ALU_CRC32C_B) & (operator_i == ALU_CRC32_B);",
+ "status": "survived"
+}

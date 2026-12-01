@@ -1,0 +1,1 @@
+CERTIFIED (forward replay): if eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.framing_error_reg at edge -7 had been 0x0 instead of 0x1, every output matches the reference through edge +6.

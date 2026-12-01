@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_fetch_fifo.sv",
+ "line": 120,
+ "op": "neg_if",
+ "start": 10,
+ "end": 33,
+ "new": "!(unaligned_is_compressed)",
+ "before": "      if (unaligned_is_compressed) begin",
+ "id": "m130",
+ "after": "      if (!(unaligned_is_compressed)) begin",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": 11,
+  "expected": [
+   "x",
+   2,
+   1277952
+  ],
+  "got": [
+   "x",
+   2,
+   2933489664
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

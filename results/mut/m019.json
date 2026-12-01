@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 147,
+ "op": "eq_ne",
+ "start": 12,
+ "end": 14,
+ "new": "==",
+ "before": "  if (RV32B != RV32BNone) begin : gen_rs3_flop",
+ "id": "m019",
+ "after": "  if (RV32B == RV32BNone) begin : gen_rs3_flop",
+ "status": "survived"
+}

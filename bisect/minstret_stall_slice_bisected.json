@@ -1,0 +1,35 @@
+{
+ "rev": "b58952d7f7",
+ "window": "62405f931f^..62405f931f",
+ "design_tokens": 225371,
+ "fix_drivers": 2,
+ "window_lines": 24,
+ "rows": [
+  {
+   "target": "ibex_top.rvfi_rd_wdata",
+   "order": "hops",
+   "k": 2,
+   "cone_drivers": 6451,
+   "fix_in_cone": true,
+   "window_drivers": 1,
+   "fix_in_window": false,
+   "window_tokens": 32,
+   "tokens_until_fix_no_window": 98679,
+   "tokens_until_fix_window_first": 98679,
+   "fix_rank": 4577
+  },
+  {
+   "target": "ibex_top.rvfi_rd_wdata",
+   "order": "learned",
+   "k": 2,
+   "cone_drivers": 6451,
+   "fix_in_cone": true,
+   "window_drivers": 1,
+   "fix_in_window": false,
+   "window_tokens": 32,
+   "tokens_until_fix_no_window": 1671,
+   "tokens_until_fix_window_first": 1703,
+   "fix_rank": 63
+  }
+ ]
+}

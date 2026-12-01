@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_if_stage.sv",
+ "line": 699,
+ "op": "const",
+ "start": 34,
+ "end": 38,
+ "new": "1'b1",
+ "before": "    assign instr_bp_taken_o     = 1'b0;",
+ "id": "m099",
+ "after": "    assign instr_bp_taken_o     = 1'b1;",
+ "status": "survived"
+}

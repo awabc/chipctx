@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 606,
+ "op": "eq_ne",
+ "start": 15,
+ "end": 17,
+ "new": "!=",
+ "before": "        (RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) ? shift_amt[4:3] : {2{shift_amt[3]}};",
+ "id": "m047",
+ "after": "        (RV32B != RV32BOTEarlGrey || RV32B == RV32BFull) ? shift_amt[4:3] : {2{shift_amt[3]}};",
+ "status": "survived"
+}

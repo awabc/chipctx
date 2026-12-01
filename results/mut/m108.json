@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 100,
+ "op": "const",
+ "start": 52,
+ "end": 56,
+ "new": "1'b1",
+ "before": "      default:           adder_in_b = {operand_b_i, 1'b0};",
+ "id": "m108",
+ "after": "      default:           adder_in_b = {operand_b_i, 1'b1};",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": 12,
+  "expected": [
+   "x",
+   2,
+   1277952
+  ],
+  "got": [
+   "x",
+   2,
+   1277953
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

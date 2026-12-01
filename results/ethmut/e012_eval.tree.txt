@@ -1,0 +1,93 @@
+[+0] rx_error_bad_frame is 0x1, should be 0x0
+      eth_mac_10g_fifo.v:198: assign rx_error_bad_frame = rx_sync_reg_3[0] ^ rx_sync_reg_4[0];
+  [+0..-3] rx_sync_reg_3 = rx_sync_reg_2 = rx_sync_reg_1 is 0x1, should be 0x0/0x1
+      eth_mac_10g_fifo.v:216: rx_sync_reg_3 <= rx_sync_reg_2;
+      eth_mac_10g_fifo.v:215: rx_sync_reg_2 <= rx_sync_reg_1;
+      eth_mac_10g_fifo.v:205: rx_sync_reg_1 <= rx_sync_reg_1 ^ {rx_error_bad_fcs_int, rx_error_bad_frame_int};
+    [-4..-6] rx_error_bad_frame_int = eth_mac_10g_inst.rx_error_bad_frame = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.error_bad_frame = ... is 0x0, should be 0x1
+      eth_mac_10g_fifo.v:374: .rx_error_bad_frame(rx_error_bad_frame_int),
+      eth_mac_10g.v:241: .error_bad_frame(rx_error_bad_frame),
+      axis_xgmii_rx_64.v:174: assign error_bad_frame = error_bad_frame_reg;
+      axis_xgmii_rx_64.v:321: error_bad_frame_reg <= error_bad_frame_next;
+      axis_xgmii_rx_64.v:218: case (state_reg)
+      axis_xgmii_rx_64.v:219: STATE_IDLE: begin
+      [-7..-8] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x0, should be 0x1
+      axis_xgmii_rx_64.v:312: state_reg <= state_next;
+      axis_xgmii_rx_64.v:223: if (xgmii_start_d1 && cfg_rx_enable) begin
+        [-9..-11] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d1 = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d0 is 0x0, should be 0x1
+      axis_xgmii_rx_64.v:423: xgmii_start_d1 <= xgmii_start_d0;
+      axis_xgmii_rx_64.v:329: xgmii_start_d0 <= xgmii_start_swap;
+      axis_xgmii_rx_64.v:375: if (xgmii_rxc[0] && xgmii_rxd[7:0] == XGMII_START) begin
+      axis_xgmii_rx_64.v:428: if (rst) begin
+          [-13] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_swap is 0x0, should be 0x1   <== nothing upstream explains it
+      axis_xgmii_rx_64.v:328: xgmii_start_swap <= 1'b0;
+            [-14] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x0  (influences the above; expected value unknown)
+      eth_mac_10g.v:230: .rst(rx_rst),
+      eth_mac_10g_fifo.v:347: .rx_rst(rx_rst),
+            [-14] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxd = eth_mac_10g_inst.xgmii_rxd is 0x707070707070707  (influences the above; expected value unknown)
+      eth_mac_10g.v:231: .xgmii_rxd(xgmii_rxd),
+      eth_mac_10g_fifo.v:362: .xgmii_rxd(xgmii_rxd),
+            [-14] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxc = eth_mac_10g_inst.xgmii_rxc is 0xff  (influences the above; expected value unknown)
+      eth_mac_10g.v:232: .xgmii_rxc(xgmii_rxc),
+      eth_mac_10g_fifo.v:363: .xgmii_rxc(xgmii_rxc),
+    [-5] rx_sync_reg_1 is 0x1, should be 0x0/0x1
+      [-6..-8] rx_error_bad_frame_int = eth_mac_10g_inst.rx_error_bad_frame = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.error_bad_frame = ... is 0x0, should be 0x1
+        [-9] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg is 0x0, should be 0x1
+          [-10] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x0, should be 0x1   <== nothing upstream explains it
+      axis_xgmii_rx_64.v:232: STATE_PAYLOAD: begin
+      axis_xgmii_rx_64.v:244: if (framing_error_reg || framing_error_d0_reg) begin
+      axis_xgmii_rx_64.v:250: state_next = STATE_IDLE;
+            [-11..-13] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.framing_error_d0_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.framing_error_reg is 0x1  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:412: framing_error_d0_reg <= framing_error_reg;
+      axis_xgmii_rx_64.v:340: if (lanes_swapped) begin
+      axis_xgmii_rx_64.v:362: framing_error_reg <= xgmii_rxc != 0;
+      axis_xgmii_rx_64.v:364: for (i = CTRL_WIDTH-1; i >= 0; i = i - 1) begin
+      axis_xgmii_rx_64.v:365: if (xgmii_rxc[i] && (xgmii_rxd[i*8 +: 8] == XGMII_TERM)) begin
+      axis_xgmii_rx_64.v:383: end else if (xgmii_rxc[4] && xgmii_rxd[39:32] == XGMII_START) begin
+            [-11] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg is 0x1  (influences the above; expected value unknown)
+              [-12] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x1  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:227: state_next = STATE_PAYLOAD;
+                [-12] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.cfg_rx_enable = eth_mac_10g_inst.cfg_rx_enable is 0x1  (influences the above; expected value unknown)
+      eth_mac_10g.v:239: .cfg_rx_enable(cfg_rx_enable),
+      eth_mac_10g_fifo.v:379: .cfg_rx_enable(cfg_rx_enable)
+                [-13..-14] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:229: state_next = STATE_IDLE;
+                  [-14] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.cfg_rx_enable = eth_mac_10g_inst.cfg_rx_enable is 0x1  (influences the above; expected value unknown)
+                  [-15] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:429: state_reg <= STATE_IDLE;
+                  [-15] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d1 is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:441: xgmii_start_d1 <= 1'b0;
+                [-13..-15] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d1 = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d0 is 0x1  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:440: xgmii_start_d0 <= 1'b1;
+              [-12] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x0  (influences the above; expected value unknown)
+            [-11] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.framing_error_reg is 0x1  (influences the above; expected value unknown)
+              [-12] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxd = eth_mac_10g_inst.xgmii_rxd is 0x707070707070707  (influences the above; expected value unknown)
+              [-12] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxc = eth_mac_10g_inst.xgmii_rxc is 0xff  (influences the above; expected value unknown)
+              [-13..-15] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.lanes_swapped is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:443: lanes_swapped <= 1'b0;
+                [-16] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxd = eth_mac_10g_inst.xgmii_rxd is 0x707070707070707  (influences the above; expected value unknown)
+                [-16] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxc = eth_mac_10g_inst.xgmii_rxc is 0xff  (influences the above; expected value unknown)
+      [-7] rx_sync_reg_1 is 0x1, should be 0x0/0x1
+        [-8..-10] rx_error_bad_frame_int = eth_mac_10g_inst.rx_error_bad_frame = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.error_bad_frame = ... is 0x1, should be 0x0
+          [-11..-12] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x1, should be 0x0
+            [-13..-14] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x0, should be 0x1/0x1
+        [-9] rx_sync_reg_1 is 0x0, should be 0x1/0x1
+          [-10..-12] rx_error_bad_frame_int = eth_mac_10g_inst.rx_error_bad_frame = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.error_bad_frame = ... is 0x0, should be 0x1
+            [-13..-14] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x0, should be 0x1
+              [-15] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d1 is 0x0, should be 0x1
+          [-11] rx_sync_reg_1 is 0x0, should be 0x1/0x1
+            [-12..-14] rx_error_bad_frame_int = eth_mac_10g_inst.rx_error_bad_frame = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.error_bad_frame = ... is 0x0, should be 0x1
+              [-15] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg is 0x0, should be 0x1   <== nothing upstream explains it
+            [-13] rx_sync_reg_1 is 0x0, should be 0x1/0x1
+              [-14] rx_error_bad_frame_int = eth_mac_10g_inst.rx_error_bad_frame = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.error_bad_frame is 0x0, should be 0x1
+                [-15] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.error_bad_frame_reg is 0x0, should be 0x1   <== nothing upstream explains it
+      axis_xgmii_rx_64.v:434: error_bad_frame_reg <= 1'b0;
+                  [-16] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x1  (influences the above; expected value unknown)
+              [-15] rx_sync_reg_1 is 0x0, should be 0x1/0x1   <== nothing upstream explains it
+      eth_mac_10g_fifo.v:202: if (rx_rst) begin
+      eth_mac_10g_fifo.v:203: rx_sync_reg_1 <= 2'd0;
+  [+0..-2] rx_sync_reg_4 = rx_sync_reg_3 is 0x0, should be 0x1/0x1
+      eth_mac_10g_fifo.v:217: rx_sync_reg_4 <= rx_sync_reg_3;
+    [-4] rx_sync_reg_2 is 0x0, should be 0x1/0x1   <== nothing upstream explains it
+      eth_mac_10g_fifo.v:210: if (logic_rst) begin
+      eth_mac_10g_fifo.v:211: rx_sync_reg_2 <= 2'd0;

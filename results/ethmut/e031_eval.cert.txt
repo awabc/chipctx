@@ -1,0 +1,7 @@
+CERTIFIED (forward replay): if rx_fifo.fifo_inst.good_frame_sync3_reg at edge +0 had been 0x1 instead of 0x0, every output matches the reference through edge +6.
+[+0] rx_fifo.fifo_inst.good_frame_sync3_reg is 0x0, should be 0x1   <== nothing upstream explains it
+      axis_async_fifo.v:631: if (!(m_rst)) begin
+      axis_async_fifo.v:639: good_frame_sync3_reg <= 1'b0;
+  [-1] rx_fifo.fifo_inst.m_rst = rx_fifo.m_rst is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo_adapter.v:293: .m_rst(m_rst),
+      eth_mac_10g_fifo.v:468: .m_rst(logic_rst),

@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_load_store_unit.sv",
+ "line": 381,
+ "op": "const",
+ "start": 26,
+ "end": 30,
+ "new": "1'b1",
+ "before": "    perf_store_o        = 1'b0;",
+ "id": "m178",
+ "after": "    perf_store_o        = 1'b1;",
+ "status": "survived"
+}

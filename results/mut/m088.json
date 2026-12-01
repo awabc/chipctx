@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_prefetch_buffer.sv",
+ "line": 144,
+ "op": "drop_and",
+ "start": 39,
+ "end": 54,
+ "new": "",
+ "before": "  assign stored_addr_en = valid_new_req & ~valid_req_q & ~instr_gnt_i;",
+ "id": "m088",
+ "after": "  assign stored_addr_en = valid_new_req & ~instr_gnt_i;",
+ "status": "survived"
+}

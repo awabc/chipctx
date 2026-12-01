@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 1208,
+ "op": "eq_ne",
+ "start": 43,
+ "end": 45,
+ "new": "!=",
+ "before": "          multicycle_result = (operand_b_i == 32'h0) ? operand_a_i : imd_val_q_i[0];",
+ "id": "m035",
+ "after": "          multicycle_result = (operand_b_i != 32'h0) ? operand_a_i : imd_val_q_i[0];",
+ "status": "survived"
+}

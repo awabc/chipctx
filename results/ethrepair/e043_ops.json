@@ -1,0 +1,16 @@
+{
+ "found": true,
+ "file": "axis_xgmii_tx_64.v",
+ "line": 630,
+ "rank": 7,
+ "edit": "if (!(!(rst))) begin",
+ "original": "if (!(rst)) begin",
+ "checks": 1,
+ "seconds": 16.3,
+ "symptom_edge": 128,
+ "id": "e043",
+ "op": "neg_if",
+ "true_line": 630,
+ "true_file": "axis_xgmii_tx_64.v",
+ "at_true_line": true
+}

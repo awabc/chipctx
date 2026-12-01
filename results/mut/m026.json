@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_cs_registers.sv",
+ "line": 1467,
+ "op": "eq_ne",
+ "start": 48,
+ "end": 50,
+ "new": "!=",
+ "before": "                                    (csr_addr_i == CSR_TDATA2);",
+ "id": "m026",
+ "after": "                                    (csr_addr_i != CSR_TDATA2);",
+ "status": "survived"
+}

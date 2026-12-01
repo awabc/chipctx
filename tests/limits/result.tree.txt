@@ -1,0 +1,8 @@
+[+0..-356] out_q = lat = rd_q = ... is 0x0, should be 0x4
+      limits.sv:30: if (rst) out_q <= '0; else out_q <= lat;
+      limits.sv:27: always_latch if (en) lat = rd_q;
+      limits.sv:24: always_ff @(posedge clk_b) rd_q <= mem[raddr];
+      limits.sv:21: always_ff @(posedge clk_a) if (we) mem[waddr] <= wdata;
+  [-357] wdata is 0x0, should be 0x4   <== nothing upstream explains it
+      limits.sv:14: scramble = din + 8'h11;
+      limits.sv:16: wdata = din[7] ? (scramble ^ 8'h04) : scramble;   // BUG: corrupts words whose din[7] is set

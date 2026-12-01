@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_compressed_decoder.sv",
+ "line": 635,
+ "op": "const",
+ "start": 42,
+ "end": 46,
+ "new": "1'b0",
+ "before": "                        illegal_instr_o = 1'b1;",
+ "id": "m073",
+ "after": "                        illegal_instr_o = 1'b0;",
+ "status": "survived"
+}

@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 585,
+ "op": "and_or",
+ "start": 49,
+ "end": 50,
+ "new": "|",
+ "before": "        ALU_BCLR: singlebit_result = operand_a_i & ~shift_result;",
+ "id": "m182",
+ "after": "        ALU_BCLR: singlebit_result = operand_a_i | ~shift_result;",
+ "status": "survived"
+}

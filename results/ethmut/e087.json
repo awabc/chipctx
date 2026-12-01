@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/lib/axis/rtl/axis_async_fifo.v",
+ "line": 697,
+ "op": "neg_if",
+ "start": 12,
+ "end": 28,
+ "new": "!(RAM_PIPELINE > 0)",
+ "before": "        if (RAM_PIPELINE > 0) begin",
+ "id": "e087",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e087/src/axis_async_fifo.v",
+ "status": "survived"
+}

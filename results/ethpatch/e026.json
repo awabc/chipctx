@@ -1,0 +1,79 @@
+{
+ "id": "e026",
+ "op": "eq_ne",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 1092,
+  "input_divergence_edge": 3130,
+  "checked_through": 1132,
+  "patched_units": 1,
+  "changed_values": 4736,
+  "runs": 3948,
+  "seconds": 19.6
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.6
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    1092
+   ],
+   [
+    "rx_error_bad_fcs",
+    1092
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 2300,
+  "seconds": 17.4
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    513
+   ],
+   [
+    "rx_error_bad_frame",
+    514
+   ],
+   [
+    "rx_fifo_bad_frame",
+    515
+   ]
+  ],
+  "symptom_edge": 1092,
+  "input_divergence_edge": 3130,
+  "checked_through": 1132,
+  "patched_units": 1,
+  "changed_values": 146832,
+  "runs": 29119,
+  "seconds": 32.4
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    513
+   ],
+   [
+    "rx_error_bad_fcs",
+    513
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 2,
+  "changed_values": 1142,
+  "seconds": 8.7
+ },
+ "wrong_edit": "line 158: assign crc_valid[4] = crc_next != ~32'h9d6cdf7e;"
+}

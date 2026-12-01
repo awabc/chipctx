@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 59,
+ "op": "const",
+ "start": 24,
+ "end": 28,
+ "new": "1'b1",
+ "before": "    adder_op_b_negate = 1'b0;",
+ "id": "m065",
+ "after": "    adder_op_b_negate = 1'b1;",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": 11,
+  "expected": [
+   "x",
+   2,
+   1277952
+  ],
+  "got": [
+   "x",
+   8,
+   4294966460
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

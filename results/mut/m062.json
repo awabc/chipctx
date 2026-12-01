@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_wb_stage.sv",
+ "line": 210,
+ "op": "const",
+ "start": 49,
+ "end": 53,
+ "new": "1'b1",
+ "before": "    assign perf_instr_ret_compressed_wb_spec_o = 1'b0;",
+ "id": "m062",
+ "after": "    assign perf_instr_ret_compressed_wb_spec_o = 1'b1;",
+ "status": "survived"
+}

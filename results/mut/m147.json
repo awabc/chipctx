@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 363,
+ "op": "const",
+ "start": 33,
+ "end": 37,
+ "new": "1'b1",
+ "before": "          3'b111: illegal_insn = 1'b0;",
+ "id": "m147",
+ "after": "          3'b111: illegal_insn = 1'b1;",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 1,
+  "cycle": 18,
+  "expected": [
+   "x",
+   27,
+   0
+  ],
+  "got": [
+   "x",
+   5,
+   2
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

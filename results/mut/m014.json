@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 151,
+ "op": "const",
+ "start": 21,
+ "end": 25,
+ "new": "1'b1",
+ "before": "        use_rs3_q <= 1'b0;",
+ "id": "m014",
+ "after": "        use_rs3_q <= 1'b1;",
+ "status": "survived"
+}

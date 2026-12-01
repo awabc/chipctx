@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/lib/axis/rtl/axis_async_fifo.v",
+ "line": 579,
+ "op": "const",
+ "start": 39,
+ "end": 43,
+ "new": "1'b1",
+ "before": "        wr_ptr_update_ack_sync2_reg <= 1'b0;",
+ "id": "e084",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e084/src/axis_async_fifo.v",
+ "status": "survived"
+}

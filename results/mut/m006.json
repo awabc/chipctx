@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_fetch_fifo.sv",
+ "line": 154,
+ "op": "neg_if",
+ "start": 10,
+ "end": 17,
+ "new": "!(!rst_ni)",
+ "before": "      if (!rst_ni) begin",
+ "id": "m006",
+ "after": "      if (!(!rst_ni)) begin",
+ "status": "survived"
+}

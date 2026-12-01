@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 302,
+ "op": "eq_ne",
+ "start": 26,
+ "end": 28,
+ "new": "!=",
+ "before": "             (ctrl_fsm_cs == FLUSH) & exc_req_q)",
+ "id": "m167",
+ "after": "             (ctrl_fsm_cs != FLUSH) & exc_req_q)",
+ "status": "survived"
+}

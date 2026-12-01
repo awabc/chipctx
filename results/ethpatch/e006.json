@@ -1,0 +1,80 @@
+{
+ "id": "e006",
+ "op": "neg_if",
+ "true": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "tx_axis_tready",
+    3
+   ],
+   [
+    "tx_axis_tready",
+    4
+   ]
+  ],
+  "symptom_edge": 3,
+  "input_divergence_edge": 67,
+  "checked_through": 43,
+  "patched_units": 2,
+  "changed_values": 523,
+  "runs": 399,
+  "seconds": 1.6
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.3
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "tx_axis_tready",
+    5
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 2,
+  "changed_values": 29,
+  "seconds": 1.4
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "tx_axis_tready",
+    3
+   ],
+   [
+    "tx_axis_tready",
+    4
+   ],
+   [
+    "tx_axis_tready",
+    5
+   ]
+  ],
+  "symptom_edge": 3,
+  "input_divergence_edge": 67,
+  "checked_through": 43,
+  "patched_units": 2,
+  "changed_values": 347,
+  "runs": 279,
+  "seconds": 1.5
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "tx_axis_tready",
+    5
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 2,
+  "changed_values": 29,
+  "seconds": 1.3
+ },
+ "wrong_edit": "line 358: s_rst_sync1_reg <= 1'b0;"
+}

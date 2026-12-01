@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_cs_registers.sv",
+ "line": 1393,
+ "op": "eq_ne",
+ "start": 14,
+ "end": 16,
+ "new": "!=",
+ "before": "      if (Cnt == 10) begin : gen_compressed_instr_cnt",
+ "id": "m025",
+ "after": "      if (Cnt != 10) begin : gen_compressed_instr_cnt",
+ "status": "survived"
+}

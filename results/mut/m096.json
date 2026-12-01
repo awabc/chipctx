@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 776,
+ "op": "const",
+ "start": 35,
+ "end": 39,
+ "new": "1'b1",
+ "before": "                csr_save_id_o    = 1'b0;",
+ "id": "m096",
+ "after": "                csr_save_id_o    = 1'b1;",
+ "status": "survived"
+}

@@ -1,0 +1,16 @@
+{
+ "found": true,
+ "file": "axis_async_fifo.v",
+ "line": 386,
+ "rank": 4,
+ "edit": "good_frame_reg <= 1'b0;",
+ "original": "good_frame_reg <= 1'b1;",
+ "checks": 1,
+ "seconds": 4.0,
+ "symptom_edge": 21,
+ "id": "e022",
+ "op": "const",
+ "true_line": 386,
+ "true_file": "axis_async_fifo.v",
+ "at_true_line": true
+}

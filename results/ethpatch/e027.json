@@ -1,0 +1,71 @@
+{
+ "id": "e027",
+ "op": "const",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 311,
+  "input_divergence_edge": 3130,
+  "checked_through": 351,
+  "patched_units": 1,
+  "changed_values": 2571,
+  "runs": 1958,
+  "seconds": 4.0
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.3
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_fifo_good_frame",
+    311
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 147,
+  "seconds": 2.9
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_fifo_good_frame",
+    311
+   ],
+   [
+    "rx_fifo_good_frame",
+    312
+   ],
+   [
+    "rx_axis_tvalid",
+    315
+   ]
+  ],
+  "symptom_edge": 311,
+  "input_divergence_edge": 3130,
+  "checked_through": 351,
+  "patched_units": 1,
+  "changed_values": 20,
+  "runs": 371,
+  "seconds": 2.6
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_fifo_good_frame",
+    311
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 167,
+  "seconds": 2.8
+ },
+ "wrong_edit": "line 282: m_axis_tlast_next = 1'b0;"
+}

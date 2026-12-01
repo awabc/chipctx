@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_load_store_unit.sv",
+ "line": 141,
+ "op": "neg_if",
+ "start": 12,
+ "end": 32,
+ "new": "!(!handle_misaligned_q)",
+ "before": "        if (!handle_misaligned_q) begin // first part of potentially misaligned transaction",
+ "id": "m091",
+ "after": "        if (!(!handle_misaligned_q)) begin // first part of potentially misaligned transaction",
+ "status": "survived"
+}

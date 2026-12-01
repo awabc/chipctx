@@ -1,0 +1,16 @@
+{
+ "found": true,
+ "file": "eth_mac_10g_fifo.v",
+ "line": 198,
+ "rank": 0,
+ "edit": "assign rx_error_bad_frame = (rx_sync_reg_3[0] ^ rx_sync_reg_4[0]) & ~rx_error_bad_frame_int;",
+ "original": "assign rx_error_bad_frame = rx_sync_reg_3[0] ^ rx_sync_reg_4[0];",
+ "checks": 5,
+ "seconds": 10.5,
+ "symptom_edge": 23,
+ "id": "e080",
+ "op": "const",
+ "true_line": 215,
+ "true_file": "axis_xgmii_rx_64.v",
+ "at_true_line": false
+}

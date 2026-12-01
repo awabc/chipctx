@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 616,
+ "op": "neg_if",
+ "start": 12,
+ "end": 52,
+ "new": "!(!stall && !special_req && !id_wb_pending)",
+ "before": "        if (!stall && !special_req && !id_wb_pending) begin",
+ "id": "m197",
+ "after": "        if (!(!stall && !special_req && !id_wb_pending)) begin",
+ "status": "survived"
+}

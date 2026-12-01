@@ -1,0 +1,19 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 594,
+ "op": "neg_if",
+ "start": 12,
+ "end": 38,
+ "new": "!(branch_set_i || jump_set_i)",
+ "before": "        if (branch_set_i || jump_set_i) begin",
+ "id": "m125",
+ "after": "        if (!(branch_set_i || jump_set_i)) begin",
+ "status": "killed_nosymptom",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": null,
+  "expected": null,
+  "got": null
+ }
+}

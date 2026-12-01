@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 455,
+ "op": "eq_ne",
+ "start": 38,
+ "end": 40,
+ "new": "!=",
+ "before": "        if ({instr[26], instr[13:12]} == {1'b1, 2'b01}) begin",
+ "id": "m173",
+ "after": "        if ({instr[26], instr[13:12]} != {1'b1, 2'b01}) begin",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 8,
+  "cycle": 27,
+  "expected": [
+   "x",
+   15,
+   1277952
+  ],
+  "got": [
+   "x",
+   5,
+   2
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

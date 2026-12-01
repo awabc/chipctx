@@ -1,0 +1,383 @@
+[+0] rx_axis_tkeep = rx_fifo.m_axis_tkeep = rx_fifo.post_fifo_axis_tkeep = ... is 0xff, should be 0x0
+      eth_mac_10g_fifo.v:470: .m_axis_tkeep(rx_axis_tkeep),
+      axis_async_fifo_adapter.v:364: assign m_axis_tkeep = post_fifo_axis_tkeep;
+      axis_async_fifo_adapter.v:295: .m_axis_tkeep(post_fifo_axis_tkeep),
+      axis_async_fifo.v:895: assign m_axis_tkeep = m_axis_tkeep_out;
+      axis_async_fifo.v:740: assign m_axis_tkeep_out = m_axis_tkeep_pipe;
+      axis_async_fifo.v:325: wire [KEEP_WIDTH-1:0]  m_axis_tkeep_pipe  = KEEP_ENABLE ? m_axis[KEEP_OFFSET +: KEEP_WIDTH] : {KEEP_WIDTH{1'b1}};
+  [+0] rx_fifo.fifo_inst.m_axis = rx_fifo.fifo_inst.m_axis_pipe_reg[1] is 0xff0000000000000000, should be 0x0
+      axis_async_fifo.v:319: wire [WIDTH-1:0] m_axis = m_axis_pipe_reg[RAM_PIPELINE+1-1];
+      axis_async_fifo.v:655: if (m_axis_tready_pipe || ((~m_axis_tvalid_pipe_reg) >> j)) begin
+      axis_async_fifo.v:658: m_axis_pipe_reg[j] <= m_axis_pipe_reg[j-1];
+    [-2..-3] rx_fifo.fifo_inst.m_axis_pipe_reg[0] = rx_fifo.fifo_inst.mem[0] is 0xff0000000000000000, should be 0x0
+      axis_async_fifo.v:666: m_axis_pipe_reg[0] <= mem[rd_ptr_reg[ADDR_WIDTH-1:0]];
+      axis_async_fifo.v:430: mem[wr_ptr_reg[ADDR_WIDTH-1:0]] <= s_axis;
+      [-4] rx_fifo.fifo_inst.s_axis is 0xff0000000000000000, should be 0x0   <== nothing upstream explains it
+      axis_async_fifo.v:313: if (LAST_ENABLE) assign s_axis[LAST_OFFSET]               = s_axis_tlast | mark_frame_reg;
+        [-4..-6] rx_fifo.fifo_inst.s_axis_tlast = rx_fifo.pre_fifo_axis_tlast = rx_fifo.s_axis_tlast = ... is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo_adapter.v:287: .s_axis_tlast(pre_fifo_axis_tlast),
+      axis_async_fifo_adapter.v:248: assign pre_fifo_axis_tlast = s_axis_tlast;
+      eth_mac_10g_fifo.v:462: .s_axis_tlast(rx_fifo_axis_tlast),
+      eth_mac_10g_fifo.v:359: .rx_axis_tlast(rx_fifo_axis_tlast),
+      eth_mac_10g.v:699: assign rx_axis_tlast = rx_axis_tlast_int;
+      eth_mac_10g.v:236: .m_axis_tlast(rx_axis_tlast_int),
+      axis_xgmii_rx_64.v:170: assign m_axis_tlast = m_axis_tlast_reg;
+      axis_xgmii_rx_64.v:317: m_axis_tlast_reg <= m_axis_tlast_next;
+      axis_xgmii_rx_64.v:211: m_axis_tlast_next = 1'b0;
+      axis_xgmii_rx_64.v:218: case (state_reg)
+      axis_xgmii_rx_64.v:219: STATE_IDLE: begin
+          [-7] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:312: state_reg <= state_next;
+      axis_xgmii_rx_64.v:428: if (rst) begin
+            [-8] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x0  (influences the above; expected value unknown)
+      eth_mac_10g.v:230: .rst(rx_rst),
+      eth_mac_10g_fifo.v:347: .rx_rst(rx_rst),
+            [-8] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:223: if (xgmii_start_d1 && cfg_rx_enable) begin
+      axis_xgmii_rx_64.v:229: state_next = STATE_IDLE;
+        [-5] rx_fifo.fifo_inst.mark_frame_reg is 0x0  (influences the above; expected value unknown)
+          [-7] rx_fifo.fifo_inst.mark_frame_reg is 0x0  (influences the above; expected value unknown)
+            [-9] rx_fifo.fifo_inst.mark_frame_reg is 0x0  (influences the above; expected value unknown)
+              [-11] rx_fifo.fifo_inst.mark_frame_reg is 0x0  (influences the above; expected value unknown)
+                [-13] rx_fifo.fifo_inst.mark_frame_reg is 0x0  (influences the above; expected value unknown)
+                  [-15] rx_fifo.fifo_inst.mark_frame_reg is 0x0  (influences the above; expected value unknown)
+                    [-17] rx_fifo.fifo_inst.mark_frame_reg is 0x0  (influences the above; expected value unknown)
+                      [-19] rx_fifo.fifo_inst.mark_frame_reg is 0x0  (influences the above; expected value unknown)
+                        [-21] rx_fifo.fifo_inst.mark_frame_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:413: if (FRAME_FIFO) begin
+      axis_async_fifo.v:541: if (s_rst) begin
+      axis_async_fifo.v:553: mark_frame_reg <= 1'b0;
+                        [-22] rx_fifo.fifo_inst.s_rst = rx_fifo.s_rst is 0x1  (influences the above; expected value unknown)
+      axis_async_fifo_adapter.v:282: .s_rst(s_rst),
+      eth_mac_10g_fifo.v:457: .s_rst(rx_rst),
+                        [-20] rx_fifo.fifo_inst.s_rst = rx_fifo.s_rst is 0x0  (influences the above; expected value unknown)
+                      [-18] rx_fifo.fifo_inst.s_rst = rx_fifo.s_rst is 0x0  (influences the above; expected value unknown)
+                    [-16] rx_fifo.fifo_inst.s_rst = rx_fifo.s_rst is 0x0  (influences the above; expected value unknown)
+                  [-14] rx_fifo.fifo_inst.s_rst = rx_fifo.s_rst is 0x0  (influences the above; expected value unknown)
+                [-12] rx_fifo.fifo_inst.s_rst = rx_fifo.s_rst is 0x0  (influences the above; expected value unknown)
+              [-10] rx_fifo.fifo_inst.s_rst = rx_fifo.s_rst is 0x0  (influences the above; expected value unknown)
+            [-8] rx_fifo.fifo_inst.s_rst = rx_fifo.s_rst is 0x0  (influences the above; expected value unknown)
+          [-6] rx_fifo.fifo_inst.s_rst = rx_fifo.s_rst is 0x0  (influences the above; expected value unknown)
+      [-4] rx_fifo.fifo_inst.s_axis is 0xff0000000000000000, should be 0x0   <== nothing upstream explains it
+      axis_async_fifo.v:316: if (USER_ENABLE) assign s_axis[USER_OFFSET +: USER_WIDTH] = mark_frame_reg ? USER_BAD_FRAME_VALUE : s_axis_tuser;
+        [-4..-22] rx_fifo.fifo_inst.s_axis_tuser = rx_fifo.pre_fifo_axis_tuser = rx_fifo.s_axis_tuser = ... is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo_adapter.v:290: .s_axis_tuser(pre_fifo_axis_tuser),
+      axis_async_fifo_adapter.v:251: assign pre_fifo_axis_tuser = s_axis_tuser;
+      eth_mac_10g_fifo.v:465: .s_axis_tuser(rx_fifo_axis_tuser),
+      eth_mac_10g_fifo.v:360: .rx_axis_tuser(rx_fifo_axis_tuser),
+      eth_mac_10g.v:700: assign rx_axis_tuser = rx_axis_tuser_int;
+      eth_mac_10g.v:237: .m_axis_tuser(rx_axis_tuser_int),
+      axis_xgmii_rx_64.v:171: assign m_axis_tuser = m_axis_tuser_reg;
+      axis_xgmii_rx_64.v:318: m_axis_tuser_reg <= m_axis_tuser_next;
+      axis_xgmii_rx_64.v:212: m_axis_tuser_next = m_axis_tuser_reg;
+      axis_xgmii_rx_64.v:213: m_axis_tuser_next[0] = 1'b0;
+          [-23..-24] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.m_axis_tuser_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.m_axis_tuser_next is 0x0  (influences the above; expected value unknown)
+            [-25..-26] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.m_axis_tuser_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.m_axis_tuser_next is 0x0  (influences the above; expected value unknown)
+              [-27..-28] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.m_axis_tuser_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.m_axis_tuser_next is 0x0  (influences the above; expected value unknown)
+              [-27] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:429: state_reg <= STATE_IDLE;
+                [-28] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x1  (influences the above; expected value unknown)
+            [-25] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg is 0x0  (influences the above; expected value unknown)
+              [-26] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x1  (influences the above; expected value unknown)
+          [-23] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg is 0x0  (influences the above; expected value unknown)
+            [-24] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x1  (influences the above; expected value unknown)
+      [-4] rx_fifo.fifo_inst.s_axis is 0xff0000000000000000, should be 0x0
+      axis_async_fifo.v:312: if (KEEP_ENABLE) assign s_axis[KEEP_OFFSET +: KEEP_WIDTH] = s_axis_tkeep;
+        [-4..-6] rx_fifo.fifo_inst.s_axis_tkeep = rx_fifo.pre_fifo_axis_tkeep = rx_fifo.s_axis_tkeep = ... is 0xff, should be 0x0
+      axis_async_fifo_adapter.v:284: .s_axis_tkeep(pre_fifo_axis_tkeep),
+      axis_async_fifo_adapter.v:245: assign pre_fifo_axis_tkeep = s_axis_tkeep;
+      eth_mac_10g_fifo.v:459: .s_axis_tkeep(rx_fifo_axis_tkeep),
+      eth_mac_10g_fifo.v:357: .rx_axis_tkeep(rx_fifo_axis_tkeep),
+      eth_mac_10g.v:697: assign rx_axis_tkeep = rx_axis_tkeep_int;
+      eth_mac_10g.v:234: .m_axis_tkeep(rx_axis_tkeep_int),
+      axis_xgmii_rx_64.v:168: assign m_axis_tkeep = m_axis_tkeep_reg;
+      axis_xgmii_rx_64.v:315: m_axis_tkeep_reg <= m_axis_tkeep_next;
+          [-7] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg is 0x0, should be 0x2
+            [-8] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x0, should be 0x2   <== nothing upstream explains it
+              [-8] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.cfg_rx_enable = eth_mac_10g_inst.cfg_rx_enable is 0x1  (influences the above; expected value unknown)
+      eth_mac_10g.v:239: .cfg_rx_enable(cfg_rx_enable),
+      eth_mac_10g_fifo.v:379: .cfg_rx_enable(cfg_rx_enable)
+              [-9] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d1 is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:423: xgmii_start_d1 <= xgmii_start_d0;
+                [-10] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x0  (influences the above; expected value unknown)
+                [-11] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d0 is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:329: xgmii_start_d0 <= xgmii_start_swap;
+      axis_xgmii_rx_64.v:375: if (xgmii_rxc[0] && xgmii_rxd[7:0] == XGMII_START) begin
+                  [-12] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x0  (influences the above; expected value unknown)
+                  [-12] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxc = eth_mac_10g_inst.xgmii_rxc is 0xff  (influences the above; expected value unknown)
+      eth_mac_10g.v:232: .xgmii_rxc(xgmii_rxc),
+      eth_mac_10g_fifo.v:363: .xgmii_rxc(xgmii_rxc),
+                  [-12] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxd = eth_mac_10g_inst.xgmii_rxd is 0x707070707070707  (influences the above; expected value unknown)
+      eth_mac_10g.v:231: .xgmii_rxd(xgmii_rxd),
+      eth_mac_10g_fifo.v:362: .xgmii_rxd(xgmii_rxd),
+                  [-13] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_swap is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:328: xgmii_start_swap <= 1'b0;
+      axis_xgmii_rx_64.v:383: end else if (xgmii_rxc[4] && xgmii_rxd[39:32] == XGMII_START) begin
+              [-9..-10] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x0  (influences the above; expected value unknown)
+                [-10] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.cfg_rx_enable = eth_mac_10g_inst.cfg_rx_enable is 0x1  (influences the above; expected value unknown)
+                [-11..-15] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d1 = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d0 = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_swap is 0x0  (influences the above; expected value unknown)
+                [-11..-12] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x0  (influences the above; expected value unknown)
+                  [-12] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.cfg_rx_enable = eth_mac_10g_inst.cfg_rx_enable is 0x1  (influences the above; expected value unknown)
+                  [-13..-17] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d1 = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d0 = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_swap is 0x0  (influences the above; expected value unknown)
+                  [-13..-14] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x0  (influences the above; expected value unknown)
+                    [-14] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.cfg_rx_enable = eth_mac_10g_inst.cfg_rx_enable is 0x1  (influences the above; expected value unknown)
+                    [-15..-19] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d1 = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d0 = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_swap is 0x0  (influences the above; expected value unknown)
+                    [-15..-16] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x0  (influences the above; expected value unknown)
+                      [-16] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.cfg_rx_enable = eth_mac_10g_inst.cfg_rx_enable is 0x1  (influences the above; expected value unknown)
+                      [-17..-21] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d1 = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d0 = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_swap is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:439: xgmii_start_swap <= 1'b0;
+                      [-17..-18] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x0  (influences the above; expected value unknown)
+                        [-18] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.cfg_rx_enable = eth_mac_10g_inst.cfg_rx_enable is 0x1  (influences the above; expected value unknown)
+                        [-19..-21] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d1 = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d0 is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:440: xgmii_start_d0 <= 1'b0;
+                        [-19..-20] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg = eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_next is 0x0  (influences the above; expected value unknown)
+                        [-20] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.cfg_rx_enable = eth_mac_10g_inst.cfg_rx_enable is 0x1  (influences the above; expected value unknown)
+                        [-21] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_start_d1 is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:441: xgmii_start_d1 <= 1'b0;
+                        [-21] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.state_reg is 0x0  (influences the above; expected value unknown)
+      [-4] rx_fifo.fifo_inst.s_axis is 0xff0000000000000000, should be 0x0   <== nothing upstream explains it
+      axis_async_fifo.v:311: assign s_axis[DATA_WIDTH-1:0] = s_axis_tdata;
+        [-4..-9] rx_fifo.fifo_inst.s_axis_tdata = rx_fifo.pre_fifo_axis_tdata = rx_fifo.s_axis_tdata = ... is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo_adapter.v:283: .s_axis_tdata(pre_fifo_axis_tdata),
+      axis_async_fifo_adapter.v:244: assign pre_fifo_axis_tdata = s_axis_tdata;
+      eth_mac_10g_fifo.v:458: .s_axis_tdata(rx_fifo_axis_tdata),
+      eth_mac_10g_fifo.v:356: .rx_axis_tdata(rx_fifo_axis_tdata),
+      eth_mac_10g.v:696: assign rx_axis_tdata = rx_axis_tdata_int;
+      eth_mac_10g.v:233: .m_axis_tdata(rx_axis_tdata_int),
+      axis_xgmii_rx_64.v:167: assign m_axis_tdata = m_axis_tdata_reg;
+      axis_xgmii_rx_64.v:314: m_axis_tdata_reg <= m_axis_tdata_next;
+      axis_xgmii_rx_64.v:208: m_axis_tdata_next = xgmii_rxd_d1;
+      axis_xgmii_rx_64.v:422: xgmii_rxd_d1 <= xgmii_rxd_d0;
+      axis_xgmii_rx_64.v:340: if (lanes_swapped) begin
+      axis_xgmii_rx_64.v:357: xgmii_rxd_d0 <= xgmii_rxd_masked;
+          [-10] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxd_masked is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:197: for (j = 0; j < 8; j = j + 1) begin
+      axis_xgmii_rx_64.v:198: xgmii_rxd_masked[j*8 +: 8] = xgmii_rxc[j] ? 8'd0 : xgmii_rxd[j*8 +: 8];
+            [-10] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxc = eth_mac_10g_inst.xgmii_rxc is 0xff  (influences the above; expected value unknown)
+            [-10] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxd = eth_mac_10g_inst.xgmii_rxd is 0x707070707070707  (influences the above; expected value unknown)
+          [-11..-13] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.lanes_swapped is 0x0  (influences the above; expected value unknown)
+            [-15] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.lanes_swapped is 0x0  (influences the above; expected value unknown)
+              [-17] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.lanes_swapped is 0x0  (influences the above; expected value unknown)
+                [-19] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.lanes_swapped is 0x0  (influences the above; expected value unknown)
+                  [-21] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.lanes_swapped is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_rx_64.v:364: for (i = CTRL_WIDTH-1; i >= 0; i = i - 1) begin
+      axis_xgmii_rx_64.v:365: if (xgmii_rxc[i] && (xgmii_rxd[i*8 +: 8] == XGMII_TERM)) begin
+      axis_xgmii_rx_64.v:443: lanes_swapped <= 1'b0;
+                    [-22] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxd = eth_mac_10g_inst.xgmii_rxd is 0x707070707070707  (influences the above; expected value unknown)
+                    [-22] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x1  (influences the above; expected value unknown)
+                    [-22] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxc = eth_mac_10g_inst.xgmii_rxc is 0xff  (influences the above; expected value unknown)
+                  [-20] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxd = eth_mac_10g_inst.xgmii_rxd is 0x707070707070707  (influences the above; expected value unknown)
+                  [-20] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x0  (influences the above; expected value unknown)
+                  [-20] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxc = eth_mac_10g_inst.xgmii_rxc is 0xff  (influences the above; expected value unknown)
+                [-18] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxd = eth_mac_10g_inst.xgmii_rxd is 0x707070707070707  (influences the above; expected value unknown)
+                [-18] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x0  (influences the above; expected value unknown)
+                [-18] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxc = eth_mac_10g_inst.xgmii_rxc is 0xff  (influences the above; expected value unknown)
+              [-16] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxd = eth_mac_10g_inst.xgmii_rxd is 0x707070707070707  (influences the above; expected value unknown)
+              [-16] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x0  (influences the above; expected value unknown)
+              [-16] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxc = eth_mac_10g_inst.xgmii_rxc is 0xff  (influences the above; expected value unknown)
+            [-14] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxd = eth_mac_10g_inst.xgmii_rxd is 0x707070707070707  (influences the above; expected value unknown)
+            [-14] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x0  (influences the above; expected value unknown)
+            [-14] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxc = eth_mac_10g_inst.xgmii_rxc is 0xff  (influences the above; expected value unknown)
+    [-2] rx_fifo.fifo_inst.m_axis_tvalid_pipe_reg is 0x0, should be 0x2/0x2
+      axis_async_fifo.v:663: if (m_axis_tready_pipe || ~m_axis_tvalid_pipe_reg) begin
+      axis_async_fifo.v:665: m_axis_tvalid_pipe_reg[0] <= 1'b0;
+      axis_async_fifo.v:667: if (!empty && !m_rst_sync3_reg && !m_drop_frame_reg && pipe_ready) begin
+      axis_async_fifo.v:685: if (m_drop_frame_reg && (OUTPUT_FIFO_ENABLE ? pipe_ready : m_axis_tready_pipe || !m_axis_tvalid_pipe) && LAST_ENABLE) begin
+      [-4] rx_fifo.fifo_inst.m_axis_tvalid_pipe_reg is 0x0, should be 0x1/0x1
+        [-5] rx_fifo.fifo_inst.empty is 0x1, should be 0x0
+      axis_async_fifo.v:266: wire empty = FRAME_FIFO ? (rd_ptr_reg == wr_ptr_commit_sync_reg) : (rd_ptr_gray_reg == wr_ptr_gray_sync2_reg);
+          [-6..-8] rx_fifo.fifo_inst.rd_ptr_reg is 0x0, should be 0x3ff
+            [-10] rx_fifo.fifo_inst.rd_ptr_reg is 0x0, should be 0x3ff   <== nothing upstream explains it
+      axis_async_fifo.v:713: if (m_rst) begin
+      axis_async_fifo.v:714: rd_ptr_reg <= {ADDR_WIDTH+1{1'b0}};
+              [-11] rx_fifo.fifo_inst.empty is 0x1  (influences the above; expected value unknown)
+                [-12] rx_fifo.fifo_inst.rd_ptr_gray_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:708: if (m_rst_sync3_reg) begin
+      axis_async_fifo.v:715: rd_ptr_gray_reg <= {ADDR_WIDTH+1{1'b0}};
+                [-12] rx_fifo.fifo_inst.wr_ptr_gray_sync2_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:597: if (m_rst) begin
+      axis_async_fifo.v:599: wr_ptr_gray_sync2_reg <= {ADDR_WIDTH+1{1'b0}};
+                [-12] rx_fifo.fifo_inst.rd_ptr_reg is 0x0  (influences the above; expected value unknown)
+                [-12] rx_fifo.fifo_inst.wr_ptr_commit_sync_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:586: if (FRAME_FIFO && wr_ptr_update_sync2_reg ^ wr_ptr_update_sync3_reg) begin
+      axis_async_fifo.v:600: wr_ptr_commit_sync_reg <= {ADDR_WIDTH+1{1'b0}};
+                  [-14] rx_fifo.fifo_inst.wr_ptr_update_sync2_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:602: wr_ptr_update_sync2_reg <= 1'b0;
+                  [-14] rx_fifo.fifo_inst.wr_ptr_update_sync3_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:603: wr_ptr_update_sync3_reg <= 1'b0;
+              [-12] rx_fifo.fifo_inst.m_drop_frame_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:693: if (m_rst_sync3_reg && LAST_ENABLE) begin
+      axis_async_fifo.v:718: m_drop_frame_reg <= 1'b0;
+                [-13] rx_fifo.fifo_inst.m_axis_tvalid_pipe is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:322: wire                   m_axis_tvalid_pipe = m_axis_tvalid_pipe_reg[RAM_PIPELINE+1-1];
+                  [-14] rx_fifo.fifo_inst.m_axis_tvalid_pipe_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:648: if (m_axis_tready_pipe) begin
+      axis_async_fifo.v:716: m_axis_tvalid_pipe_reg <= 0;
+                    [-15] rx_fifo.fifo_inst.empty is 0x1  (influences the above; expected value unknown)
+                      [-16] rx_fifo.fifo_inst.rd_ptr_gray_reg is 0x0  (influences the above; expected value unknown)
+                      [-16] rx_fifo.fifo_inst.wr_ptr_gray_sync2_reg is 0x0  (influences the above; expected value unknown)
+                      [-16] rx_fifo.fifo_inst.rd_ptr_reg is 0x0  (influences the above; expected value unknown)
+                      [-16] rx_fifo.fifo_inst.wr_ptr_commit_sync_reg is 0x0  (influences the above; expected value unknown)
+                        [-18] rx_fifo.fifo_inst.wr_ptr_update_sync2_reg is 0x0  (influences the above; expected value unknown)
+                        [-18] rx_fifo.fifo_inst.wr_ptr_update_sync3_reg is 0x0  (influences the above; expected value unknown)
+                    [-16] rx_fifo.fifo_inst.m_drop_frame_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:701: if (m_frame_reg && (!m_axis_tvalid_pipe || (m_axis_tvalid_pipe && !m_axis_tlast_pipe)) &&
+      axis_async_fifo.v:702: !(m_drop_frame_reg || m_terminate_frame_reg)) begin
+                      [-17] rx_fifo.fifo_inst.m_axis_tlast_pipe is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:326: wire                   m_axis_tlast_pipe  = LAST_ENABLE ? m_axis[LAST_OFFSET] | m_terminate_frame_reg : 1'b1;
+                        [-17..-20] rx_fifo.fifo_inst.m_axis = rx_fifo.fifo_inst.m_axis_pipe_reg[1] = rx_fifo.fifo_inst.m_axis_pipe_reg[0] is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:654: for (j = RAM_PIPELINE+1-1; j > 0; j = j - 1) begin
+                        [-21..-27] rx_fifo.fifo_inst.mem[0] is ?  (influences the above; expected value unknown)
+                      [-18..-20] rx_fifo.fifo_inst.m_terminate_frame_reg = rx_fifo.fifo_inst.m_drop_frame_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:719: m_terminate_frame_reg <= 1'b0;
+                        [-21] rx_fifo.fifo_inst.m_axis_tlast_pipe is 0x0  (influences the above; expected value unknown)
+                        [-21..-24] rx_fifo.fifo_inst.m_axis = rx_fifo.fifo_inst.m_axis_pipe_reg[1] = rx_fifo.fifo_inst.m_axis_pipe_reg[0] is 0x0  (influences the above; expected value unknown)
+                        [-22..-24] rx_fifo.fifo_inst.m_terminate_frame_reg = rx_fifo.fifo_inst.m_drop_frame_reg is 0x0  (influences the above; expected value unknown)
+                        [-25] rx_fifo.fifo_inst.m_axis_tlast_pipe is 0x0  (influences the above; expected value unknown)
+                        [-25..-28] rx_fifo.fifo_inst.m_axis = rx_fifo.fifo_inst.m_axis_pipe_reg[1] = rx_fifo.fifo_inst.m_axis_pipe_reg[0] is 0x0  (influences the above; expected value unknown)
+                        [-26..-29] rx_fifo.fifo_inst.m_terminate_frame_reg = rx_fifo.fifo_inst.m_drop_frame_reg = rx_fifo.fifo_inst.m_axis_tlast_pipe is 0x0  (influences the above; expected value unknown)
+                        [-29] rx_fifo.fifo_inst.m_axis is 0x0  (influences the above; expected value unknown)
+                        [-26..-28] rx_fifo.fifo_inst.m_rst_sync3_reg = rx_fifo.fifo_inst.m_rst_sync2_reg is 0x1  (influences the above; expected value unknown)
+      axis_async_fifo.v:379: m_rst_sync3_reg <= m_rst_sync2_reg;
+      axis_async_fifo.v:378: m_rst_sync2_reg <= m_rst_sync1_reg;
+                        [-26] rx_fifo.fifo_inst.m_frame_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:676: if (m_axis_tvalid_pipe && LAST_ENABLE) begin
+      axis_async_fifo.v:717: m_frame_reg <= 1'b0;
+                        [-22..-26] rx_fifo.fifo_inst.m_rst_sync3_reg = rx_fifo.fifo_inst.m_rst_sync2_reg = rx_fifo.fifo_inst.m_rst_sync1_reg = ... is 0x1  (influences the above; expected value unknown)
+      axis_async_fifo.v:370: if (s_rst) begin
+      axis_async_fifo.v:371: m_rst_sync1_reg <= 1'b1;
+                        [-22] rx_fifo.fifo_inst.m_frame_reg is 0x0  (influences the above; expected value unknown)
+                      [-18] rx_fifo.fifo_inst.m_frame_reg is 0x0  (influences the above; expected value unknown)
+                [-13] rx_fifo.fifo_inst.m_axis_tready_pipe = rx_fifo.fifo_inst.m_axis_tready_out = rx_fifo.fifo_inst.m_axis_tready = ... is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:736: assign m_axis_tready_pipe = m_axis_tready_out;
+      axis_async_fifo.v:891: assign m_axis_tready_out = m_axis_tready;
+      axis_async_fifo_adapter.v:297: .m_axis_tready(post_fifo_axis_tready),
+      axis_async_fifo_adapter.v:366: assign post_fifo_axis_tready = m_axis_tready;
+      eth_mac_10g_fifo.v:472: .m_axis_tready(rx_axis_tready),
+                [-13] rx_fifo.fifo_inst.pipe_ready is 0x1  (influences the above; expected value unknown)
+      axis_async_fifo.v:734: assign pipe_ready = 1'b1;
+                [-13] rx_fifo.fifo_inst.m_rst = rx_fifo.m_rst is 0x1  (influences the above; expected value unknown)
+      axis_async_fifo_adapter.v:293: .m_rst(m_rst),
+      eth_mac_10g_fifo.v:468: .m_rst(logic_rst),
+                [-14..-17] rx_fifo.fifo_inst.m_rst_sync3_reg = rx_fifo.fifo_inst.m_rst_sync2_reg = rx_fifo.fifo_inst.m_rst_sync1_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:373: m_rst_sync1_reg <= 1'b0;
+              [-12] rx_fifo.fifo_inst.m_axis_tvalid_pipe_reg is 0x0  (influences the above; expected value unknown)
+                [-13] rx_fifo.fifo_inst.empty is 0x1  (influences the above; expected value unknown)
+                  [-14] rx_fifo.fifo_inst.rd_ptr_gray_reg is 0x0  (influences the above; expected value unknown)
+                  [-14] rx_fifo.fifo_inst.wr_ptr_gray_sync2_reg is 0x0  (influences the above; expected value unknown)
+                  [-14] rx_fifo.fifo_inst.rd_ptr_reg is 0x0  (influences the above; expected value unknown)
+                  [-14] rx_fifo.fifo_inst.wr_ptr_commit_sync_reg is 0x0  (influences the above; expected value unknown)
+                    [-16] rx_fifo.fifo_inst.wr_ptr_update_sync2_reg is 0x0  (influences the above; expected value unknown)
+                    [-16] rx_fifo.fifo_inst.wr_ptr_update_sync3_reg is 0x0  (influences the above; expected value unknown)
+                [-14] rx_fifo.fifo_inst.m_drop_frame_reg is 0x0  (influences the above; expected value unknown)
+                  [-15] rx_fifo.fifo_inst.m_axis_tvalid_pipe is 0x0  (influences the above; expected value unknown)
+                    [-16] rx_fifo.fifo_inst.m_axis_tvalid_pipe_reg is 0x0  (influences the above; expected value unknown)
+                      [-17] rx_fifo.fifo_inst.pipe_ready is 0x1  (influences the above; expected value unknown)
+                      [-17] rx_fifo.fifo_inst.m_rst = rx_fifo.m_rst is 0x1  (influences the above; expected value unknown)
+                      [-17] rx_fifo.fifo_inst.m_axis_tvalid_pipe is 0x0  (influences the above; expected value unknown)
+                        [-18] rx_fifo.fifo_inst.m_axis_tvalid_pipe_reg is 0x0  (influences the above; expected value unknown)
+                        [-19] rx_fifo.fifo_inst.empty is 0x1  (influences the above; expected value unknown)
+                        [-20] rx_fifo.fifo_inst.rd_ptr_gray_reg is 0x0  (influences the above; expected value unknown)
+                        [-20] rx_fifo.fifo_inst.wr_ptr_gray_sync2_reg is 0x0  (influences the above; expected value unknown)
+                        [-20] rx_fifo.fifo_inst.rd_ptr_reg is 0x0  (influences the above; expected value unknown)
+                        [-20] rx_fifo.fifo_inst.wr_ptr_commit_sync_reg is 0x0  (influences the above; expected value unknown)
+                        [-22] rx_fifo.fifo_inst.wr_ptr_update_sync2_reg is 0x0  (influences the above; expected value unknown)
+                        [-22] rx_fifo.fifo_inst.wr_ptr_update_sync3_reg is 0x0  (influences the above; expected value unknown)
+                      [-17] rx_fifo.fifo_inst.empty is 0x1  (influences the above; expected value unknown)
+                        [-18] rx_fifo.fifo_inst.rd_ptr_gray_reg is 0x0  (influences the above; expected value unknown)
+                        [-18] rx_fifo.fifo_inst.wr_ptr_gray_sync2_reg is 0x0  (influences the above; expected value unknown)
+                        [-18] rx_fifo.fifo_inst.rd_ptr_reg is 0x0  (influences the above; expected value unknown)
+                        [-18] rx_fifo.fifo_inst.wr_ptr_commit_sync_reg is 0x0  (influences the above; expected value unknown)
+                        [-20] rx_fifo.fifo_inst.wr_ptr_update_sync2_reg is 0x0  (influences the above; expected value unknown)
+                        [-20] rx_fifo.fifo_inst.wr_ptr_update_sync3_reg is 0x0  (influences the above; expected value unknown)
+                      [-17] rx_fifo.fifo_inst.m_axis_tready_pipe = rx_fifo.fifo_inst.m_axis_tready_out = rx_fifo.fifo_inst.m_axis_tready = ... is 0x0  (influences the above; expected value unknown)
+                      [-18] rx_fifo.fifo_inst.m_drop_frame_reg is 0x0  (influences the above; expected value unknown)
+                        [-19] rx_fifo.fifo_inst.pipe_ready is 0x1  (influences the above; expected value unknown)
+                        [-19] rx_fifo.fifo_inst.m_rst = rx_fifo.m_rst is 0x1  (influences the above; expected value unknown)
+                        [-19] rx_fifo.fifo_inst.m_axis_tvalid_pipe is 0x0  (influences the above; expected value unknown)
+                        [-20] rx_fifo.fifo_inst.m_axis_tvalid_pipe_reg is 0x0  (influences the above; expected value unknown)
+                        [-21] rx_fifo.fifo_inst.empty is 0x1  (influences the above; expected value unknown)
+                        [-22] rx_fifo.fifo_inst.rd_ptr_gray_reg is 0x0  (influences the above; expected value unknown)
+                        [-22] rx_fifo.fifo_inst.wr_ptr_gray_sync2_reg is 0x0  (influences the above; expected value unknown)
+                        [-22] rx_fifo.fifo_inst.rd_ptr_reg is 0x0  (influences the above; expected value unknown)
+                        [-22] rx_fifo.fifo_inst.wr_ptr_commit_sync_reg is 0x0  (influences the above; expected value unknown)
+                        [-24] rx_fifo.fifo_inst.wr_ptr_update_sync2_reg is 0x0  (influences the above; expected value unknown)
+                        [-24] rx_fifo.fifo_inst.wr_ptr_update_sync3_reg is 0x0  (influences the above; expected value unknown)
+                        [-19] rx_fifo.fifo_inst.m_axis_tready_pipe = rx_fifo.fifo_inst.m_axis_tready_out = rx_fifo.fifo_inst.m_axis_tready = ... is 0x1  (influences the above; expected value unknown)
+                        [-19] rx_fifo.fifo_inst.m_axis_tlast_pipe is 0x0  (influences the above; expected value unknown)
+                        [-19..-22] rx_fifo.fifo_inst.m_axis = rx_fifo.fifo_inst.m_axis_pipe_reg[1] = rx_fifo.fifo_inst.m_axis_pipe_reg[0] is 0x0  (influences the above; expected value unknown)
+                        [-20] rx_fifo.fifo_inst.m_terminate_frame_reg is 0x0  (influences the above; expected value unknown)
+                        [-21] rx_fifo.fifo_inst.m_axis_tvalid_pipe is 0x0  (influences the above; expected value unknown)
+                        [-22] rx_fifo.fifo_inst.m_axis_tvalid_pipe_reg is 0x0  (influences the above; expected value unknown)
+                        [-23] rx_fifo.fifo_inst.empty is 0x1  (influences the above; expected value unknown)
+                        [-24] rx_fifo.fifo_inst.rd_ptr_gray_reg is 0x0  (influences the above; expected value unknown)
+                        [-24] rx_fifo.fifo_inst.wr_ptr_gray_sync2_reg is 0x0  (influences the above; expected value unknown)
+                        [-24] rx_fifo.fifo_inst.rd_ptr_reg is 0x0  (influences the above; expected value unknown)
+                        [-24] rx_fifo.fifo_inst.wr_ptr_commit_sync_reg is 0x0  (influences the above; expected value unknown)
+                        [-26] rx_fifo.fifo_inst.wr_ptr_update_sync2_reg is 0x0  (influences the above; expected value unknown)
+                        [-26] rx_fifo.fifo_inst.wr_ptr_update_sync3_reg is 0x0  (influences the above; expected value unknown)
+                        [-21] rx_fifo.fifo_inst.m_axis_tready_pipe = rx_fifo.fifo_inst.m_axis_tready_out = rx_fifo.fifo_inst.m_axis_tready = ... is 0x1  (influences the above; expected value unknown)
+                        [-21] rx_fifo.fifo_inst.pipe_ready is 0x1  (influences the above; expected value unknown)
+                        [-21] rx_fifo.fifo_inst.m_rst = rx_fifo.m_rst is 0x1  (influences the above; expected value unknown)
+                        [-22] rx_fifo.fifo_inst.m_drop_frame_reg is 0x0  (influences the above; expected value unknown)
+                        [-23] rx_fifo.fifo_inst.pipe_ready is 0x1  (influences the above; expected value unknown)
+                        [-23] rx_fifo.fifo_inst.m_rst = rx_fifo.m_rst is 0x1  (influences the above; expected value unknown)
+                        [-23] rx_fifo.fifo_inst.m_axis_tvalid_pipe is 0x0  (influences the above; expected value unknown)
+                        [-24] rx_fifo.fifo_inst.m_axis_tvalid_pipe_reg is 0x0  (influences the above; expected value unknown)
+                        [-25] rx_fifo.fifo_inst.empty is 0x1  (influences the above; expected value unknown)
+                        [-26] rx_fifo.fifo_inst.rd_ptr_gray_reg is 0x0  (influences the above; expected value unknown)
+                        [-26] rx_fifo.fifo_inst.wr_ptr_gray_sync2_reg is 0x0  (influences the above; expected value unknown)
+                        [-26] rx_fifo.fifo_inst.rd_ptr_reg is 0x0  (influences the above; expected value unknown)
+                        [-26] rx_fifo.fifo_inst.wr_ptr_commit_sync_reg is 0x0  (influences the above; expected value unknown)
+                        [-28] rx_fifo.fifo_inst.wr_ptr_update_sync2_reg is 0x0  (influences the above; expected value unknown)
+                        [-28] rx_fifo.fifo_inst.wr_ptr_update_sync3_reg is 0x0  (influences the above; expected value unknown)
+                        [-23] rx_fifo.fifo_inst.m_axis_tready_pipe = rx_fifo.fifo_inst.m_axis_tready_out = rx_fifo.fifo_inst.m_axis_tready = ... is 0x1  (influences the above; expected value unknown)
+                        [-23] rx_fifo.fifo_inst.m_axis_tlast_pipe is 0x0  (influences the above; expected value unknown)
+                        [-23..-26] rx_fifo.fifo_inst.m_axis = rx_fifo.fifo_inst.m_axis_pipe_reg[1] = rx_fifo.fifo_inst.m_axis_pipe_reg[0] is 0x0  (influences the above; expected value unknown)
+                        [-24] rx_fifo.fifo_inst.m_terminate_frame_reg is 0x0  (influences the above; expected value unknown)
+                        [-25] rx_fifo.fifo_inst.m_axis_tvalid_pipe is 0x0  (influences the above; expected value unknown)
+                        [-26] rx_fifo.fifo_inst.m_axis_tvalid_pipe_reg is 0x0  (influences the above; expected value unknown)
+                        [-27] rx_fifo.fifo_inst.empty is 0x1  (influences the above; expected value unknown)
+                        [-28] rx_fifo.fifo_inst.rd_ptr_gray_reg is 0x0  (influences the above; expected value unknown)
+                        [-28] rx_fifo.fifo_inst.wr_ptr_gray_sync2_reg is 0x0  (influences the above; expected value unknown)
+                        [-28] rx_fifo.fifo_inst.rd_ptr_reg is 0x0  (influences the above; expected value unknown)
+                        [-28] rx_fifo.fifo_inst.wr_ptr_commit_sync_reg is 0x0  (influences the above; expected value unknown)
+                        [-25] rx_fifo.fifo_inst.m_axis_tready_pipe = rx_fifo.fifo_inst.m_axis_tready_out = rx_fifo.fifo_inst.m_axis_tready = ... is 0x1  (influences the above; expected value unknown)
+                        [-25] rx_fifo.fifo_inst.pipe_ready is 0x1  (influences the above; expected value unknown)
+                        [-25] rx_fifo.fifo_inst.m_rst = rx_fifo.m_rst is 0x1  (influences the above; expected value unknown)
+                        [-26] rx_fifo.fifo_inst.m_drop_frame_reg is 0x0  (influences the above; expected value unknown)
+                        [-27] rx_fifo.fifo_inst.pipe_ready is 0x1  (influences the above; expected value unknown)
+                        [-27] rx_fifo.fifo_inst.m_rst = rx_fifo.m_rst is 0x1  (influences the above; expected value unknown)
+                        [-27] rx_fifo.fifo_inst.m_axis_tvalid_pipe is 0x0  (influences the above; expected value unknown)
+                        [-28] rx_fifo.fifo_inst.m_axis_tvalid_pipe_reg is 0x0  (influences the above; expected value unknown)
+                        [-29] rx_fifo.fifo_inst.empty is 0x1  (influences the above; expected value unknown)
+                        [-27] rx_fifo.fifo_inst.m_axis_tready_pipe = rx_fifo.fifo_inst.m_axis_tready_out = rx_fifo.fifo_inst.m_axis_tready = ... is 0x0  (influences the above; expected value unknown)
+                        [-27] rx_fifo.fifo_inst.m_axis_tlast_pipe is 0x0  (influences the above; expected value unknown)
+                        [-27..-28] rx_fifo.fifo_inst.m_axis = rx_fifo.fifo_inst.m_axis_pipe_reg[1] is 0x0  (influences the above; expected value unknown)
+                        [-28] rx_fifo.fifo_inst.m_terminate_frame_reg is 0x0  (influences the above; expected value unknown)
+                        [-29] rx_fifo.fifo_inst.m_axis_tvalid_pipe is 0x0  (influences the above; expected value unknown)
+                        [-29] rx_fifo.fifo_inst.m_axis_tready_pipe = rx_fifo.fifo_inst.m_axis_tready_out = rx_fifo.fifo_inst.m_axis_tready = ... is 0x1  (influences the above; expected value unknown)
+                        [-29] rx_fifo.fifo_inst.pipe_ready is 0x1  (influences the above; expected value unknown)
+                        [-29] rx_fifo.fifo_inst.m_rst = rx_fifo.m_rst is 0x1  (influences the above; expected value unknown)
+                        [-28] rx_fifo.fifo_inst.m_rst_sync3_reg is 0x1  (influences the above; expected value unknown)
+                        [-28] rx_fifo.fifo_inst.m_frame_reg is 0x0  (influences the above; expected value unknown)
+                        [-24..-28] rx_fifo.fifo_inst.m_rst_sync3_reg = rx_fifo.fifo_inst.m_rst_sync2_reg = rx_fifo.fifo_inst.m_rst_sync1_reg = ... is 0x1  (influences the above; expected value unknown)
+                        [-24] rx_fifo.fifo_inst.m_frame_reg is 0x0  (influences the above; expected value unknown)
+                        [-20..-24] rx_fifo.fifo_inst.m_rst_sync3_reg = rx_fifo.fifo_inst.m_rst_sync2_reg = rx_fifo.fifo_inst.m_rst_sync1_reg = ... is 0x1  (influences the above; expected value unknown)
+                        [-20] rx_fifo.fifo_inst.m_frame_reg is 0x0  (influences the above; expected value unknown)
+                      [-18..-21] rx_fifo.fifo_inst.m_rst_sync3_reg = rx_fifo.fifo_inst.m_rst_sync2_reg = rx_fifo.fifo_inst.m_rst_sync1_reg is 0x1  (influences the above; expected value unknown)
+                  [-15] rx_fifo.fifo_inst.m_axis_tready_pipe = rx_fifo.fifo_inst.m_axis_tready_out = rx_fifo.fifo_inst.m_axis_tready = ... is 0x0  (influences the above; expected value unknown)
+                  [-15] rx_fifo.fifo_inst.pipe_ready is 0x1  (influences the above; expected value unknown)
+                  [-15] rx_fifo.fifo_inst.m_rst = rx_fifo.m_rst is 0x1  (influences the above; expected value unknown)
+                  [-16..-19] rx_fifo.fifo_inst.m_rst_sync3_reg = rx_fifo.fifo_inst.m_rst_sync2_reg = rx_fifo.fifo_inst.m_rst_sync1_reg is 0x0  (influences the above; expected value unknown)
+          [-6..-8] rx_fifo.fifo_inst.wr_ptr_commit_sync_reg is 0x0, should be 0x3ff
+            [-10] rx_fifo.fifo_inst.wr_ptr_commit_sync_reg is 0x0, should be 0x3ff   <== nothing upstream explains it
+              [-12] rx_fifo.fifo_inst.wr_ptr_update_sync2_reg is 0x0  (influences the above; expected value unknown)
+              [-12] rx_fifo.fifo_inst.wr_ptr_update_sync3_reg is 0x0  (influences the above; expected value unknown)
+      [-4..-8] rx_fifo.fifo_inst.m_drop_frame_reg is 0x0, should be 0x1
+        [-10] rx_fifo.fifo_inst.m_drop_frame_reg is 0x0, should be 0x1   <== nothing upstream explains it
+          [-11] rx_fifo.fifo_inst.m_axis_tvalid_pipe is 0x0  (influences the above; expected value unknown)
+          [-11] rx_fifo.fifo_inst.m_axis_tready_pipe = rx_fifo.fifo_inst.m_axis_tready_out = rx_fifo.fifo_inst.m_axis_tready = ... is 0x1  (influences the above; expected value unknown)
+          [-11] rx_fifo.fifo_inst.pipe_ready is 0x1  (influences the above; expected value unknown)
+          [-11] rx_fifo.fifo_inst.m_rst = rx_fifo.m_rst is 0x1  (influences the above; expected value unknown)
+          [-12..-15] rx_fifo.fifo_inst.m_rst_sync3_reg = rx_fifo.fifo_inst.m_rst_sync2_reg = rx_fifo.fifo_inst.m_rst_sync1_reg is 0x0  (influences the above; expected value unknown)

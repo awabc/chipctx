@@ -1,0 +1,19 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 192,
+ "op": "and_or",
+ "start": 45,
+ "end": 46,
+ "new": "|",
+ "before": "  assign ecall_insn      = ecall_insn_i      & instr_valid_i;",
+ "id": "m078",
+ "after": "  assign ecall_insn      = ecall_insn_i      | instr_valid_i;",
+ "status": "killed_nosymptom",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": null,
+  "expected": null,
+  "got": null
+ }
+}

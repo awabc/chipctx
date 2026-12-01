@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 266,
+ "op": "eq_ne",
+ "start": 25,
+ "end": 27,
+ "new": "==",
+ "before": "  assign bfp_op = (RV32B != RV32BNone) ? (operator_i == ALU_BFP) : 1'b0;",
+ "id": "m102",
+ "after": "  assign bfp_op = (RV32B == RV32BNone) ? (operator_i == ALU_BFP) : 1'b0;",
+ "status": "survived"
+}

@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/axis_xgmii_rx_64.v",
+ "line": 249,
+ "op": "const",
+ "start": 28,
+ "end": 32,
+ "new": "1'b0",
+ "before": "                reset_crc = 1'b1;",
+ "id": "e016",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e016/src/axis_xgmii_rx_64.v",
+ "status": "survived"
+}

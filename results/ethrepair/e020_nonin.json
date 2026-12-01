@@ -1,0 +1,16 @@
+{
+ "found": true,
+ "file": "axis_async_fifo.v",
+ "line": 541,
+ "rank": 4,
+ "edit": "if ((!(s_rst)) && s_clk) begin",
+ "original": "if (!(s_rst)) begin",
+ "checks": 9,
+ "seconds": 35.3,
+ "symptom_edge": 118,
+ "id": "e020",
+ "op": "neg_if",
+ "true_line": 541,
+ "true_file": "axis_async_fifo.v",
+ "at_true_line": true
+}

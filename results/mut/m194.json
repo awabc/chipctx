@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 1105,
+ "op": "eq_ne",
+ "start": 32,
+ "end": 34,
+ "new": "!=",
+ "before": "    instr_executing & (id_fsm_q == FIRST_CYCLE) & ~branch_decision_i)",
+ "id": "m194",
+ "after": "    instr_executing & (id_fsm_q != FIRST_CYCLE) & ~branch_decision_i)",
+ "status": "survived"
+}

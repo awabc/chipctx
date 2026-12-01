@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_ex_block.sv",
+ "line": 76,
+ "op": "eq_ne",
+ "start": 12,
+ "end": 14,
+ "new": "==",
+ "before": "  if (RV32M != RV32MNone) begin : gen_multdiv_m",
+ "id": "m114",
+ "after": "  if (RV32M == RV32MNone) begin : gen_multdiv_m",
+ "status": "killed",
+ "prog": "p1.elf",
+ "divergence": {
+  "index": 66,
+  "cycle": 84,
+  "expected": [
+   "x",
+   7,
+   1
+  ],
+  "got": [
+   "x",
+   7,
+   2278866639
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/rand/p1.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

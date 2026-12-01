@@ -1,0 +1,33 @@
+{
+ "file": "rtl/ibex_load_store_unit.sv",
+ "line": 395,
+ "op": "const",
+ "start": 34,
+ "end": 38,
+ "new": "1'b0",
+ "before": "            ctrl_update         = 1'b1;",
+ "id": "m143",
+ "after": "            ctrl_update         = 1'b0;",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 9,
+  "cycle": 23,
+  "expected": [
+   "st",
+   1277948,
+   [
+    572662306,
+    4
+   ]
+  ],
+  "got": [
+   "x",
+   28,
+   0
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

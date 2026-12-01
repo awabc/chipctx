@@ -1,0 +1,200 @@
+{"file": "rtl/ibex_fetch_fifo.sv", "line": 219, "op": "and_or", "start": 60, "end": 61, "new": "|", "before": "  assign valid_d [DEPTH-1]          = valid_popped[DEPTH-1] & ~clear_i;", "id": "m000"}
+{"file": "rtl/ibex_controller.sv", "line": 751, "op": "const", "start": 29, "end": 33, "new": "1'b1", "before": "            csr_save_id_o  = 1'b0;", "id": "m001"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 452, "op": "const", "start": 26, "end": 30, "new": "1'b0", "before": "        data_req_o      = 1'b1;", "id": "m002"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 394, "op": "neg_if", "start": 14, "end": 24, "new": "!(data_gnt_i)", "before": "          if (data_gnt_i) begin", "id": "m003"}
+{"file": "rtl/ibex_decoder.sv", "line": 649, "op": "neg_if", "start": 8, "end": 24, "new": "!(illegal_c_insn_i)", "before": "    if (illegal_c_insn_i) begin", "id": "m004"}
+{"file": "rtl/ibex_multdiv_fast.sv", "line": 368, "op": "neg_if", "start": 10, "end": 17, "new": "!(!rst_ni)", "before": "      if (!rst_ni) begin", "id": "m005"}
+{"file": "rtl/ibex_fetch_fifo.sv", "line": 154, "op": "neg_if", "start": 10, "end": 17, "new": "!(!rst_ni)", "before": "      if (!rst_ni) begin", "id": "m006"}
+{"file": "rtl/ibex_prefetch_buffer.sv", "line": 203, "op": "eq_ne", "start": 10, "end": 12, "new": "!=", "before": "    if (i == 0) begin : g_req0", "id": "m007"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 585, "op": "neg_if", "start": 8, "end": 15, "new": "!(!rst_ni)", "before": "    if (!rst_ni) begin", "id": "m008"}
+{"file": "rtl/ibex_controller.sv", "line": 218, "op": "and_or", "start": 35, "end": 36, "new": "&", "before": "  assign exc_req_lsu = store_err_i | load_err_i;", "id": "m009"}
+{"file": "rtl/ibex_alu.sv", "line": 323, "op": "eq_ne", "start": 59, "end": 61, "new": "!=", "before": "  assign shift_ones   = (RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) ?", "id": "m010"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 167, "op": "const", "start": 13, "end": 17, "new": "1'b1", "before": "    rlist = {1'b0, instr_rlist};", "id": "m011"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 465, "op": "const", "start": 26, "end": 30, "new": "1'b0", "before": "        addr_incr_req_o = 1'b1;", "id": "m012"}
+{"file": "rtl/ibex_decoder.sv", "line": 1056, "op": "eq_ne", "start": 52, "end": 54, "new": "!=", "before": "              if (RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) alu_operator_o = ALU_UNSHFL;", "id": "m013"}
+{"file": "rtl/ibex_decoder.sv", "line": 151, "op": "const", "start": 21, "end": 25, "new": "1'b1", "before": "        use_rs3_q <= 1'b0;", "id": "m014"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 309, "op": "neg_if", "start": 12, "end": 28, "new": "!(!data_sign_ext_q)", "before": "        if (!data_sign_ext_q) begin", "id": "m015"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 674, "op": "const", "start": 38, "end": 42, "new": "1'b0", "before": "        CSR_DSCRATCH0: dscratch0_en = 1'b1;", "id": "m016"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 587, "op": "const", "start": 30, "end": 34, "new": "1'b1", "before": "      fcov_mis_bus_err_1_q <= 1'b0;", "id": "m017"}
+{"file": "rtl/ibex_id_stage.sv", "line": 771, "op": "neg_if", "start": 17, "end": 32, "new": "!(instr_executing)", "before": "    end else if (instr_executing) begin", "id": "m018"}
+{"file": "rtl/ibex_decoder.sv", "line": 147, "op": "eq_ne", "start": 12, "end": 14, "new": "==", "before": "  if (RV32B != RV32BNone) begin : gen_rs3_flop", "id": "m019"}
+{"file": "rtl/ibex_alu.sv", "line": 575, "op": "eq_ne", "start": 37, "end": 39, "new": "!=", "before": "    assign sext_result = (operator_i == ALU_SEXTB) ?", "id": "m020"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 524, "op": "neg_if", "start": 18, "end": 38, "new": "!(instr_i[6:2] != 5'b0)", "before": "              if (instr_i[6:2] != 5'b0) begin", "id": "m021"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 755, "op": "const", "start": 27, "end": 31, "new": "1'b0", "before": "          mcause_en      = 1'b1;", "id": "m022"}
+{"file": "rtl/ibex_decoder.sv", "line": 302, "op": "const", "start": 29, "end": 33, "new": "1'b0", "before": "        data_we_o          = 1'b1;", "id": "m023"}
+{"file": "rtl/ibex_prefetch_buffer.sv", "line": 184, "op": "neg_if", "start": 10, "end": 23, "new": "!(fetch_addr_en)", "before": "      if (fetch_addr_en) begin", "id": "m024"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 1393, "op": "eq_ne", "start": 14, "end": 16, "new": "!=", "before": "      if (Cnt == 10) begin : gen_compressed_instr_cnt", "id": "m025"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 1467, "op": "eq_ne", "start": 48, "end": 50, "new": "!=", "before": "                                    (csr_addr_i == CSR_TDATA2);", "id": "m026"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 1294, "op": "const", "start": 27, "end": 31, "new": "1'b1", "before": "    mhpmcounter_incr[1]  = 1'b0;                   // reserved", "id": "m027"}
+{"file": "rtl/ibex_decoder.sv", "line": 198, "op": "eq_ne", "start": 16, "end": 18, "new": "!=", "before": "    if ((csr_op == CSR_OP_SET || csr_op == CSR_OP_CLEAR) &&", "id": "m028"}
+{"file": "rtl/ibex_controller.sv", "line": 284, "op": "neg_if", "start": 19, "end": 28, "new": "!(ebrk_insn)", "before": "      end else if (ebrk_insn) begin", "id": "m029"}
+{"file": "rtl/ibex_decoder.sv", "line": 705, "op": "neg_if", "start": 12, "end": 51, "new": "!(instr_first_cycle_i && !BranchTargetALU)", "before": "        if (instr_first_cycle_i && !BranchTargetALU) begin", "id": "m030"}
+{"file": "rtl/ibex_if_stage.sv", "line": 467, "op": "neg_if", "start": 19, "end": 36, "new": "!(if_id_pipe_reg_we)", "before": "      end else if (if_id_pipe_reg_we) begin", "id": "m031"}
+{"file": "rtl/ibex_multdiv_fast.sv", "line": 408, "op": "and_or", "start": 53, "end": 54, "new": "|", "before": "  assign div_change_sign = (div_sign_a ^ div_sign_b) & ~div_by_zero_q;", "id": "m032"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 417, "op": "neg_if", "start": 24, "end": 72, "new": "!(RV32ZC == RV32ZcaZcbZcmp || RV32ZC == RV32ZcaZcb)", "before": "                    if (RV32ZC == RV32ZcaZcbZcmp || RV32ZC == RV32ZcaZcb) begin", "id": "m033"}
+{"file": "rtl/ibex_decoder.sv", "line": 1065, "op": "eq_ne", "start": 52, "end": 54, "new": "!=", "before": "              if (RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) alu_operator_o = ALU_XPERM_H;", "id": "m034"}
+{"file": "rtl/ibex_alu.sv", "line": 1208, "op": "eq_ne", "start": 43, "end": 45, "new": "!=", "before": "          multicycle_result = (operand_b_i == 32'h0) ? operand_a_i : imd_val_q_i[0];", "id": "m035"}
+{"file": "rtl/ibex_controller.sv", "line": 195, "op": "and_or", "start": 45, "end": 46, "new": "|", "before": "  assign wfi_insn        = wfi_insn_i        & instr_valid_i;", "id": "m036"}
+{"file": "rtl/ibex_decoder.sv", "line": 1192, "op": "const", "start": 36, "end": 40, "new": "1'b1", "before": "  assign mult_en_o = illegal_insn ? 1'b0 : mult_sel_o;", "id": "m037"}
+{"file": "rtl/ibex_id_stage.sv", "line": 255, "op": "and_or", "start": 73, "end": 74, "new": "|", "before": "  assign rf_ren_a = instr_valid_i & ~instr_fetch_err_i & ~illegal_insn_o & rf_ren_a_dec;", "id": "m038"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 761, "op": "const", "start": 43, "end": 47, "new": "1'b0", "before": "                default: illegal_instr_o = 1'b1;", "id": "m039"}
+{"file": "rtl/ibex_controller.sv", "line": 596, "op": "const", "start": 65, "end": 69, "new": "1'b0", "before": "          pc_set_o       = BranchPredictor ? ~instr_bp_taken_i : 1'b1;", "id": "m040"}
+{"file": "rtl/ibex_decoder.sv", "line": 1114, "op": "const", "start": 61, "end": 65, "new": "1'b0", "before": "              mult_sel_o     = (RV32M == RV32MNone) ? 1'b0 : 1'b1;", "id": "m041"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 265, "op": "const", "start": 56, "end": 60, "new": "1'b1", "before": "                          instr_o = {10'b0, instr_i[5], 1'b0, 2'b01, instr_i[9:7],", "id": "m042"}
+{"file": "rtl/ibex_decoder.sv", "line": 423, "op": "const", "start": 35, "end": 39, "new": "1'b0", "before": "                    illegal_insn = 1'b1;", "id": "m043"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 573, "op": "const", "start": 19, "end": 23, "new": "1'b1", "before": "    mscratch_en  = 1'b0;", "id": "m044"}
+{"file": "rtl/ibex_multdiv_fast.sv", "line": 140, "op": "eq_ne", "start": 12, "end": 14, "new": "!=", "before": "  if (RV32M == RV32MSingleCycle) begin : gen_mult_single_cycle", "id": "m045"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 388, "op": "const", "start": 25, "end": 29, "new": "1'b0", "before": "          data_req_o   = 1'b1;", "id": "m046"}
+{"file": "rtl/ibex_alu.sv", "line": 606, "op": "eq_ne", "start": 15, "end": 17, "new": "!=", "before": "        (RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) ? shift_amt[4:3] : {2{shift_amt[3]}};", "id": "m047"}
+{"file": "rtl/ibex_decoder.sv", "line": 928, "op": "const", "start": 43, "end": 47, "new": "1'b1", "before": "                      if (instr_alu[26] == 1'b0) alu_operator_o = ALU_UNSHFL;", "id": "m048"}
+{"file": "rtl/ibex_prefetch_buffer.sv", "line": 235, "op": "drop_and", "start": 36, "end": 59, "new": "", "before": "  assign fifo_valid = instr_rvalid_i & ~branch_discard_q[0];", "id": "m049"}
+{"file": "rtl/ibex_multdiv_fast.sv", "line": 449, "op": "const", "start": 37, "end": 41, "new": "1'b0", "before": "        alu_operand_b_o  = {~op_b_i, 1'b1};", "id": "m050"}
+{"file": "rtl/ibex_controller.sv", "line": 470, "op": "const", "start": 29, "end": 33, "new": "1'b1", "before": "    pc_set_o               = 1'b0;", "id": "m051"}
+{"file": "rtl/ibex_fetch_fifo.sv", "line": 129, "op": "const", "start": 24, "end": 28, "new": "1'b1", "before": "      out_err_plus2_o = 1'b0;", "id": "m052"}
+{"file": "rtl/ibex_multdiv_fast.sv", "line": 179, "op": "const", "start": 26, "end": 30, "new": "1'b1", "before": "    assign mult2_sign_a = 1'b0;", "id": "m053"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 636, "op": "neg_if", "start": 35, "end": 53, "new": "!(cm_rlist_d == 5'd4)", "before": "                      end else if (cm_rlist_d == 5'd4) begin", "id": "m054"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 662, "op": "const", "start": 28, "end": 32, "new": "1'b1", "before": "          dcsr_d.stoptime = 1'b0;", "id": "m055"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 715, "op": "neg_if", "start": 30, "end": 54, "new": "!(valid_i && id_in_ready_i)", "before": "                          if (valid_i && id_in_ready_i) begin", "id": "m056"}
+{"file": "rtl/ibex_decoder.sv", "line": 346, "op": "const", "start": 27, "end": 31, "new": "1'b0", "before": "        rf_we            = 1'b1;", "id": "m057"}
+{"file": "rtl/ibex_prefetch_buffer.sv", "line": 178, "op": "neg_if", "start": 19, "end": 32, "new": "!(fetch_addr_en)", "before": "      end else if (fetch_addr_en) begin", "id": "m058"}
+{"file": "rtl/ibex_decoder.sv", "line": 606, "op": "const", "start": 28, "end": 32, "new": "1'b0", "before": "              mret_insn_o = 1'b1;", "id": "m059"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 576, "op": "const", "start": 19, "end": 23, "new": "1'b1", "before": "    mcause_en    = 1'b0;", "id": "m060"}
+{"file": "rtl/ibex_alu.sv", "line": 703, "op": "neg_if", "start": 12, "end": 27, "new": "!(shuffle_mode[2])", "before": "        if (shuffle_mode[2]) begin", "id": "m061"}
+{"file": "rtl/ibex_wb_stage.sv", "line": 210, "op": "const", "start": 49, "end": 53, "new": "1'b1", "before": "    assign perf_instr_ret_compressed_wb_spec_o = 1'b0;", "id": "m062"}
+{"file": "rtl/ibex_wb_stage.sv", "line": 245, "op": "drop_and", "start": 53, "end": 75, "new": "", "before": "  assign rf_wdata_wb_o = ({32{rf_wdata_wb_mux_we[0]}} & rf_wdata_wb_mux[0]) |", "id": "m063"}
+{"file": "rtl/ibex_controller.sv", "line": 882, "op": "const", "start": 33, "end": 37, "new": "1'b1", "before": "      store_err_q             <= 1'b0;", "id": "m064"}
+{"file": "rtl/ibex_alu.sv", "line": 59, "op": "const", "start": 24, "end": 28, "new": "1'b1", "before": "    adder_op_b_negate = 1'b0;", "id": "m065"}
+{"file": "rtl/ibex_controller.sv", "line": 642, "op": "const", "start": 29, "end": 33, "new": "1'b0", "before": "          pc_set_o         = 1'b1;", "id": "m066"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 740, "op": "const", "start": 70, "end": 74, "new": "1'b1", "before": "                          instr_o = cm_mva01s(.rs(instr_i[9:7]), .a01(1'b0));", "id": "m067"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 378, "op": "const", "start": 26, "end": 30, "new": "1'b1", "before": "    rdata_update        = 1'b0;", "id": "m068"}
+{"file": "rtl/ibex_wb_stage.sv", "line": 158, "op": "and_or", "start": 60, "end": 61, "new": "|", "before": "    assign perf_instr_ret_wb_spec_o            = wb_count_q & wb_valid_q;", "id": "m069"}
+{"file": "rtl/ibex_wb_stage.sv", "line": 145, "op": "and_or", "start": 52, "end": 53, "new": "&", "before": "    assign rf_write_wb_o = wb_valid_q & (rf_we_wb_q | (wb_instr_type_q == WB_INSTR_LOAD));", "id": "m070"}
+{"file": "rtl/ibex_decoder.sv", "line": 529, "op": "const", "start": 61, "end": 65, "new": "1'b0", "before": "              illegal_insn          = (RV32M == RV32MNone) ? 1'b1 : 1'b0;", "id": "m071"}
+{"file": "rtl/ibex_decoder.sv", "line": 232, "op": "const", "start": 28, "end": 32, "new": "1'b1", "before": "    ebrk_insn_o           = 1'b0;", "id": "m072"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 635, "op": "const", "start": 42, "end": 46, "new": "1'b0", "before": "                        illegal_instr_o = 1'b1;", "id": "m073"}
+{"file": "rtl/ibex_multdiv_fast.sv", "line": 186, "op": "and_or", "start": 42, "end": 43, "new": "|", "before": "    assign accum[33:18] = {16{signed_mult & imd_val_q_i[0][33]}};", "id": "m074"}
+{"file": "rtl/ibex_decoder.sv", "line": 977, "op": "const", "start": 30, "end": 34, "new": "1'b0", "before": "                  use_rs3_d = 1'b1;", "id": "m075"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 444, "op": "const", "start": 34, "end": 38, "new": "1'b1", "before": "            handle_misaligned_d = 1'b0;", "id": "m076"}
+{"file": "rtl/ibex_id_stage.sv", "line": 406, "op": "neg_if", "start": 10, "end": 17, "new": "!(!rst_ni)", "before": "      if (!rst_ni) begin", "id": "m077"}
+{"file": "rtl/ibex_controller.sv", "line": 192, "op": "and_or", "start": 45, "end": 46, "new": "|", "before": "  assign ecall_insn      = ecall_insn_i      & instr_valid_i;", "id": "m078"}
+{"file": "rtl/ibex_decoder.sv", "line": 884, "op": "neg_if", "start": 26, "end": 72, "new": "!(RV32B == RV32BOTEarlGrey || RV32B == RV32BFull)", "before": "                      if (RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) begin", "id": "m079"}
+{"file": "rtl/ibex_if_stage.sv", "line": 633, "op": "drop_or", "start": 74, "end": 90, "new": "", "before": "                                 !(instr_gets_expanded == INSTR_EXPANDED)) | instr_skid_en;", "id": "m080"}
+{"file": "rtl/ibex_decoder.sv", "line": 260, "op": "const", "start": 29, "end": 33, "new": "1'b0", "before": "        jump_in_dec_o      = 1'b1;", "id": "m081"}
+{"file": "rtl/ibex_controller.sv", "line": 440, "op": "neg_if", "start": 8, "end": 15, "new": "!(!rst_ni)", "before": "    if (!rst_ni) begin", "id": "m082"}
+{"file": "rtl/ibex_fetch_fifo.sv", "line": 107, "op": "and_or", "start": 59, "end": 60, "new": "|", "before": "  assign aligned_is_compressed   = (rdata[ 1: 0] != 2'b11) & ~err;", "id": "m083"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 270, "op": "const", "start": 42, "end": 46, "new": "1'b0", "before": "                        illegal_instr_o = 1'b1;", "id": "m084"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 471, "op": "const", "start": 40, "end": 44, "new": "1'b0", "before": "                      illegal_instr_o = 1'b1;", "id": "m085"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 320, "op": "and_or", "start": 97, "end": 98, "new": "&", "before": "  assign illegal_csr_insn_o = csr_access_i & (illegal_csr | illegal_csr_write | illegal_csr_priv |", "id": "m086"}
+{"file": "rtl/ibex_decoder.sv", "line": 902, "op": "const", "start": 35, "end": 39, "new": "1'b0", "before": "              if (instr_alu[26] == 1'b1) begin", "id": "m087"}
+{"file": "rtl/ibex_prefetch_buffer.sv", "line": 144, "op": "drop_and", "start": 39, "end": 54, "new": "", "before": "  assign stored_addr_en = valid_new_req & ~valid_req_q & ~instr_gnt_i;", "id": "m088"}
+{"file": "rtl/ibex_alu.sv", "line": 1176, "op": "and_or", "start": 74, "end": 75, "new": "&", "before": "        invbutterfly_result = invbutterfly_result & butterfly_mask_not[2] |", "id": "m089"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 799, "op": "neg_if", "start": 8, "end": 15, "new": "!(!rst_ni)", "before": "    if (!rst_ni) begin", "id": "m090"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 141, "op": "neg_if", "start": 12, "end": 32, "new": "!(!handle_misaligned_q)", "before": "        if (!handle_misaligned_q) begin // first part of potentially misaligned transaction", "id": "m091"}
+{"file": "rtl/ibex_wb_stage.sv", "line": 93, "op": "drop_or", "start": 56, "end": 75, "new": "", "before": "    assign wb_done = (wb_instr_type_q == WB_INSTR_OTHER) | lsu_resp_valid_i;", "id": "m092"}
+{"file": "rtl/ibex_decoder.sv", "line": 509, "op": "eq_ne", "start": 64, "end": 66, "new": "!=", "before": "              illegal_insn = (RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) ? 1'b0 : 1'b1;", "id": "m093"}
+{"file": "rtl/ibex_wb_stage.sv", "line": 88, "op": "and_or", "start": 33, "end": 34, "new": "|", "before": "    assign wb_valid_d = (en_wb_i & ready_wb_o) | (wb_valid_q & ~wb_done);", "id": "m094"}
+{"file": "rtl/ibex_prefetch_buffer.sv", "line": 116, "op": "drop_and", "start": 30, "end": 44, "new": "", "before": "  assign valid_new_req = req_i & (fifo_ready | branch_i) &", "id": "m095"}
+{"file": "rtl/ibex_controller.sv", "line": 776, "op": "const", "start": 35, "end": 39, "new": "1'b1", "before": "                csr_save_id_o    = 1'b0;", "id": "m096"}
+{"file": "rtl/ibex_decoder.sv", "line": 447, "op": "const", "start": 34, "end": 38, "new": "1'b0", "before": "          default: illegal_insn = 1'b1;", "id": "m097"}
+{"file": "rtl/ibex_decoder.sv", "line": 375, "op": "const", "start": 33, "end": 37, "new": "1'b1", "before": "                if (instr[26] == 1'b0) begin                                          // shfl", "id": "m098"}
+{"file": "rtl/ibex_if_stage.sv", "line": 699, "op": "const", "start": 34, "end": 38, "new": "1'b1", "before": "    assign instr_bp_taken_o     = 1'b0;", "id": "m099"}
+{"file": "rtl/ibex_prefetch_buffer.sv", "line": 67, "op": "drop_or", "start": 40, "end": 54, "new": "", "before": "  assign busy_o = (|rdata_outstanding_q) | instr_req_o;", "id": "m100"}
+{"file": "rtl/ibex_id_stage.sv", "line": 705, "op": "const", "start": 32, "end": 36, "new": "1'b1", "before": "      branch_jump_set_done_q <= 1'b0;", "id": "m101"}
+{"file": "rtl/ibex_alu.sv", "line": 266, "op": "eq_ne", "start": 25, "end": 27, "new": "==", "before": "  assign bfp_op = (RV32B != RV32BNone) ? (operator_i == ALU_BFP) : 1'b0;", "id": "m102"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 590, "op": "const", "start": 19, "end": 23, "new": "1'b1", "before": "    depc_en      = 1'b0;", "id": "m103"}
+{"file": "rtl/ibex_controller.sv", "line": 682, "op": "const", "start": 27, "end": 31, "new": "1'b0", "before": "        flush_id         = 1'b1;", "id": "m104"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 248, "op": "neg_if", "start": 16, "end": 64, "new": "!(RV32ZC == RV32ZcaZcbZcmp || RV32ZC == RV32ZcaZcb)", "before": "            if (RV32ZC == RV32ZcaZcbZcmp || RV32ZC == RV32ZcaZcb) begin", "id": "m105"}
+{"file": "rtl/ibex_alu.sv", "line": 946, "op": "drop_or", "start": 34, "end": 48, "new": "", "before": "          clmul_op_a = clmul_rmode | clmul_hmode ? operand_a_rev : operand_a_i;", "id": "m106"}
+{"file": "rtl/ibex_multdiv_fast.sv", "line": 332, "op": "const", "start": 27, "end": 31, "new": "1'b0", "before": "            mult_valid   = 1'b1;", "id": "m107"}
+{"file": "rtl/ibex_alu.sv", "line": 100, "op": "const", "start": 52, "end": 56, "new": "1'b1", "before": "      default:           adder_in_b = {operand_b_i, 1'b0};", "id": "m108"}
+{"file": "rtl/ibex_decoder.sv", "line": 439, "op": "const", "start": 91, "end": 95, "new": "1'b0", "before": "                  illegal_insn = (RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) ? 1'b0 : 1'b1;", "id": "m109"}
+{"file": "rtl/ibex_alu.sv", "line": 927, "op": "eq_ne", "start": 67, "end": 69, "new": "!=", "before": "      assign crc_bmode = (operator_i == ALU_CRC32_B) | (operator_i == ALU_CRC32C_B);", "id": "m110"}
+{"file": "rtl/ibex_decoder.sv", "line": 1036, "op": "eq_ne", "start": 45, "end": 47, "new": "==", "before": "            {7'b001_0000, 3'b010}: if (RV32B != RV32BNone) alu_operator_o = ALU_SH1ADD;", "id": "m111"}
+{"file": "rtl/ibex_id_stage.sv", "line": 421, "op": "drop_and", "start": 49, "end": 71, "new": "", "before": "  assign rf_we_id_o = rf_we_raw & instr_executing & ~illegal_csr_insn_i;", "id": "m112"}
+{"file": "rtl/ibex_alu.sv", "line": 901, "op": "eq_ne", "start": 38, "end": 40, "new": "!=", "before": "      assign clmul_hmode = operator_i == ALU_CLMULH;", "id": "m113"}
+{"file": "rtl/ibex_ex_block.sv", "line": 76, "op": "eq_ne", "start": 12, "end": 14, "new": "==", "before": "  if (RV32M != RV32MNone) begin : gen_multdiv_m", "id": "m114"}
+{"file": "rtl/ibex_decoder.sv", "line": 609, "op": "const", "start": 28, "end": 32, "new": "1'b0", "before": "              dret_insn_o = 1'b1;", "id": "m115"}
+{"file": "rtl/ibex_id_stage.sv", "line": 718, "op": "and_or", "start": 47, "end": 48, "new": "|", "before": "  assign jump_set        = jump_set_raw        & ~branch_jump_set_done_q;", "id": "m116"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 747, "op": "const", "start": 70, "end": 74, "new": "1'b0", "before": "                          instr_o = cm_mva01s(.rs(instr_i[4:2]), .a01(1'b1));", "id": "m117"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 1381, "op": "eq_ne", "start": 27, "end": 29, "new": "!=", "before": "        .ProvideValUpd(Cnt == 10)", "id": "m118"}
+{"file": "rtl/ibex_fetch_fifo.sv", "line": 249, "op": "neg_if", "start": 12, "end": 23, "new": "!(entry_en[i])", "before": "        if (entry_en[i]) begin", "id": "m119"}
+{"file": "rtl/ibex_controller.sv", "line": 253, "op": "const", "start": 25, "end": 29, "new": "1'b0", "before": "        store_err_prio = 1'b1;", "id": "m120"}
+{"file": "rtl/ibex_decoder.sv", "line": 880, "op": "const", "start": 43, "end": 47, "new": "1'b0", "before": "                        alu_multicycle_o = 1'b1;", "id": "m121"}
+{"file": "rtl/ibex_fetch_fifo.sv", "line": 217, "op": "and_or", "start": 69, "end": 70, "new": "|", "before": "  assign valid_pushed     [DEPTH-1] = valid_q[DEPTH-1] | (in_valid_i & lowest_free_entry[DEPTH-1]);", "id": "m122"}
+{"file": "rtl/ibex_id_stage.sv", "line": 1028, "op": "and_or", "start": 48, "end": 49, "new": "|", "before": "    assign instr_executing_spec = instr_valid_i & ~instr_fetch_err_i & controller_run;", "id": "m123"}
+{"file": "rtl/ibex_controller.sv", "line": 775, "op": "const", "start": 35, "end": 39, "new": "1'b1", "before": "                pc_set_o         = 1'b0;", "id": "m124"}
+{"file": "rtl/ibex_controller.sv", "line": 594, "op": "neg_if", "start": 12, "end": 38, "new": "!(branch_set_i || jump_set_i)", "before": "        if (branch_set_i || jump_set_i) begin", "id": "m125"}
+{"file": "rtl/ibex_controller.sv", "line": 215, "op": "eq_ne", "start": 34, "end": 36, "new": "==", "before": "                     (ctrl_fsm_cs != FLUSH);", "id": "m126"}
+{"file": "rtl/ibex_decoder.sv", "line": 628, "op": "neg_if", "start": 14, "end": 24, "new": "!(~instr[14])", "before": "          if (~instr[14]) begin", "id": "m127"}
+{"file": "rtl/ibex_controller.sv", "line": 231, "op": "drop_or", "start": 54, "end": 66, "new": "", "before": "  assign special_req_pc_change = mret_insn | dret_insn | exc_req_d | exc_req_lsu;", "id": "m128"}
+{"file": "rtl/ibex_decoder.sv", "line": 300, "op": "const", "start": 29, "end": 33, "new": "1'b0", "before": "        rf_ren_b_o         = 1'b1;", "id": "m129"}
+{"file": "rtl/ibex_fetch_fifo.sv", "line": 120, "op": "neg_if", "start": 10, "end": 33, "new": "!(unaligned_is_compressed)", "before": "      if (unaligned_is_compressed) begin", "id": "m130"}
+{"file": "rtl/ibex_multdiv_fast.sv", "line": 108, "op": "neg_if", "start": 17, "end": 32, "new": "!(div_en_internal)", "before": "    end else if (div_en_internal) begin", "id": "m131"}
+{"file": "rtl/ibex_wb_stage.sv", "line": 152, "op": "drop_and", "start": 39, "end": 49, "new": "", "before": "    assign instr_done_wb_o = wb_valid_q & wb_done;", "id": "m132"}
+{"file": "rtl/ibex_decoder.sv", "line": 1029, "op": "eq_ne", "start": 45, "end": 47, "new": "==", "before": "            {7'b000_0100, 3'b111}: if (RV32B != RV32BNone) alu_operator_o = ALU_PACKH;", "id": "m133"}
+{"file": "rtl/ibex_decoder.sv", "line": 872, "op": "neg_if", "start": 26, "end": 72, "new": "!(RV32B == RV32BOTEarlGrey || RV32B == RV32BFull)", "before": "                      if (RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) begin", "id": "m134"}
+{"file": "rtl/ibex_decoder.sv", "line": 868, "op": "const", "start": 43, "end": 47, "new": "1'b0", "before": "                        alu_multicycle_o = 1'b1;", "id": "m135"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 262, "op": "neg_if", "start": 12, "end": 28, "new": "!(!data_sign_ext_q)", "before": "        if (!data_sign_ext_q) begin", "id": "m136"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 487, "op": "drop_and", "start": 59, "end": 72, "new": "", "before": "  assign lsu_req_done_o = (lsu_req_i | (ls_fsm_cs != IDLE)) & (ls_fsm_ns == IDLE);", "id": "m137"}
+{"file": "rtl/ibex_alu.sv", "line": 1166, "op": "and_or", "start": 42, "end": 43, "new": "|", "before": "        invbutterfly_result = operand_a_i & operand_b_i;", "id": "m138"}
+{"file": "rtl/ibex_alu.sv", "line": 1180, "op": "and_or", "start": 50, "end": 51, "new": "|", "before": "        invbutterfly_result = invbutterfly_result & butterfly_mask_not[1] |", "id": "m139"}
+{"file": "rtl/ibex_controller.sv", "line": 524, "op": "const", "start": 24, "end": 28, "new": "1'b0", "before": "        flush_id      = 1'b1;", "id": "m140"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 512, "op": "const", "start": 56, "end": 60, "new": "1'b0", "before": "            if (instr_i[12] == 1'b1)  illegal_instr_o = 1'b1; // reserved for custom extensions", "id": "m141"}
+{"file": "rtl/ibex_decoder.sv", "line": 588, "op": "const", "start": 33, "end": 37, "new": "1'b0", "before": "            illegal_insn       = 1'b1;", "id": "m142"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 395, "op": "const", "start": 34, "end": 38, "new": "1'b0", "before": "            ctrl_update         = 1'b1;", "id": "m143"}
+{"file": "rtl/ibex_multdiv_fast.sv", "line": 419, "op": "const", "start": 33, "end": 37, "new": "1'b0", "before": "    alu_operand_a_o  = {32'h0  , 1'b1};", "id": "m144"}
+{"file": "rtl/ibex_if_stage.sv", "line": 688, "op": "drop_and", "start": 49, "end": 61, "new": "", "before": "    assign if_instr_bus_err = ~instr_skid_valid_q & fetch_err;", "id": "m145"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 613, "op": "const", "start": 23, "end": 27, "new": "1'b0", "before": "          mstatus_en = 1'b1;", "id": "m146"}
+{"file": "rtl/ibex_decoder.sv", "line": 363, "op": "const", "start": 33, "end": 37, "new": "1'b1", "before": "          3'b111: illegal_insn = 1'b0;", "id": "m147"}
+{"file": "rtl/ibex_prefetch_buffer.sv", "line": 245, "op": "const", "start": 30, "end": 34, "new": "1'b1", "before": "      valid_req_q          <= 1'b0;", "id": "m148"}
+{"file": "rtl/ibex_alu.sv", "line": 920, "op": "and_or", "start": 51, "end": 52, "new": "&", "before": "                      (operator_i == ALU_CRC32C_B) | (operator_i == ALU_CRC32_B);", "id": "m149"}
+{"file": "rtl/ibex_decoder.sv", "line": 1042, "op": "eq_ne", "start": 45, "end": 47, "new": "==", "before": "            {7'b001_0100, 3'b001}: if (RV32B != RV32BNone) alu_operator_o = ALU_BSET;", "id": "m150"}
+{"file": "rtl/ibex_controller.sv", "line": 577, "op": "neg_if", "start": 12, "end": 23, "new": "!(special_req)", "before": "        if (special_req) begin", "id": "m151"}
+{"file": "rtl/ibex_id_stage.sv", "line": 408, "op": "neg_if", "start": 19, "end": 37, "new": "!(imd_val_we_ex_i[i])", "before": "      end else if (imd_val_we_ex_i[i]) begin", "id": "m152"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 574, "op": "const", "start": 19, "end": 23, "new": "1'b1", "before": "    mepc_en      = 1'b0;", "id": "m153"}
+{"file": "rtl/ibex_decoder.sv", "line": 544, "op": "eq_ne", "start": 45, "end": 47, "new": "!=", "before": "              illegal_insn          = (RV32M == RV32MNone) ? 1'b1 : 1'b0;", "id": "m154"}
+{"file": "rtl/ibex_alu.sv", "line": 637, "op": "eq_ne", "start": 29, "end": 31, "new": "!=", "before": "        rev_result = ((RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) &&", "id": "m155"}
+{"file": "rtl/ibex_decoder.sv", "line": 662, "op": "const", "start": 24, "end": 28, "new": "1'b1", "before": "      jump_in_dec_o   = 1'b0;", "id": "m156"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 592, "op": "const", "start": 19, "end": 23, "new": "1'b1", "before": "    dscratch1_en = 1'b0;", "id": "m157"}
+{"file": "rtl/ibex_controller.sv", "line": 631, "op": "const", "start": 26, "end": 30, "new": "1'b0", "before": "            halt_if     = 1'b1;", "id": "m158"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 421, "op": "const", "start": 24, "end": 28, "new": "1'b0", "before": "          illegal_csr = 1'b1;", "id": "m159"}
+{"file": "rtl/ibex_wb_stage.sv", "line": 236, "op": "const", "start": 36, "end": 40, "new": "1'b1", "before": "    assign rf_write_wb_o          = 1'b0;", "id": "m160"}
+{"file": "rtl/ibex_controller.sv", "line": 252, "op": "neg_if", "start": 10, "end": 21, "new": "!(store_err_q)", "before": "      if (store_err_q) begin", "id": "m161"}
+{"file": "rtl/ibex_alu.sv", "line": 75, "op": "const", "start": 62, "end": 66, "new": "1'b0", "before": "      ALU_SH1ADD: if (RV32B != RV32BNone) adder_op_a_shift1 = 1'b1;", "id": "m162"}
+{"file": "rtl/ibex_decoder.sv", "line": 1033, "op": "eq_ne", "start": 45, "end": 47, "new": "==", "before": "            {7'b010_0000, 3'b111}: if (RV32B != RV32BNone) alu_operator_o = ALU_ANDN;", "id": "m163"}
+{"file": "rtl/ibex_decoder.sv", "line": 866, "op": "neg_if", "start": 26, "end": 72, "new": "!(RV32B == RV32BOTEarlGrey || RV32B == RV32BFull)", "before": "                      if (RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) begin", "id": "m164"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 491, "op": "neg_if", "start": 8, "end": 15, "new": "!(!rst_ni)", "before": "    if (!rst_ni) begin", "id": "m165"}
+{"file": "rtl/ibex_fetch_fifo.sv", "line": 114, "op": "neg_if", "start": 8, "end": 21, "new": "!(out_addr_o[1])", "before": "    if (out_addr_o[1]) begin", "id": "m166"}
+{"file": "rtl/ibex_controller.sv", "line": 302, "op": "eq_ne", "start": 26, "end": 28, "new": "!=", "before": "             (ctrl_fsm_cs == FLUSH) & exc_req_q)", "id": "m167"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 413, "op": "const", "start": 24, "end": 28, "new": "1'b0", "before": "          illegal_csr = 1'b1;", "id": "m168"}
+{"file": "rtl/ibex_id_stage.sv", "line": 1039, "op": "const", "start": 32, "end": 36, "new": "1'b1", "before": "    assign rf_rd_a_wb_match_o = 1'b0;", "id": "m169"}
+{"file": "rtl/ibex_id_stage.sv", "line": 398, "op": "eq_ne", "start": 43, "end": 45, "new": "!=", "before": "  assign alu_operand_b = (alu_op_b_mux_sel == OP_B_IMM) ? imm_b : rf_rdata_b_fwd;", "id": "m170"}
+{"file": "rtl/ibex_counter.sv", "line": 44, "op": "neg_if", "start": 8, "end": 10, "new": "!(we)", "before": "    if (we) begin", "id": "m171"}
+{"file": "rtl/ibex_id_stage.sv", "line": 798, "op": "neg_if", "start": 18, "end": 33, "new": "!(!WritebackStage)", "before": "              if (!WritebackStage) begin", "id": "m172"}
+{"file": "rtl/ibex_decoder.sv", "line": 455, "op": "eq_ne", "start": 38, "end": 40, "new": "!=", "before": "        if ({instr[26], instr[13:12]} == {1'b1, 2'b01}) begin", "id": "m173"}
+{"file": "rtl/ibex_decoder.sv", "line": 1050, "op": "eq_ne", "start": 45, "end": 47, "new": "==", "before": "            {7'b011_0100, 3'b101}: if (RV32B != RV32BNone) alu_operator_o = ALU_GREV;", "id": "m174"}
+{"file": "rtl/ibex_alu.sv", "line": 437, "op": "drop_or", "start": 37, "end": 50, "new": "", "before": "    assign bitcnt_cz     = bitcnt_ctz | bitcnt_clz;", "id": "m175"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 661, "op": "neg_if", "start": 28, "end": 46, "new": "!(cm_rlist_q == 5'd4)", "before": "                        if (cm_rlist_q == 5'd4) begin", "id": "m176"}
+{"file": "rtl/ibex_decoder.sv", "line": 721, "op": "neg_if", "start": 12, "end": 27, "new": "!(BranchTargetALU)", "before": "        if (BranchTargetALU) begin", "id": "m177"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 381, "op": "const", "start": 26, "end": 30, "new": "1'b1", "before": "    perf_store_o        = 1'b0;", "id": "m178"}
+{"file": "rtl/ibex_compressed_decoder.sv", "line": 648, "op": "neg_if", "start": 28, "end": 52, "new": "!(valid_i && id_in_ready_i)", "before": "                        if (valid_i && id_in_ready_i) begin", "id": "m179"}
+{"file": "rtl/ibex_wb_stage.sv", "line": 141, "op": "and_or", "start": 36, "end": 37, "new": "&", "before": "    assign ready_wb_o = ~wb_valid_q | wb_done;", "id": "m180"}
+{"file": "rtl/ibex_id_stage.sv", "line": 1025, "op": "const", "start": 27, "end": 31, "new": "1'b1", "before": "    assign stall_ld_hz   = 1'b0;", "id": "m181"}
+{"file": "rtl/ibex_alu.sv", "line": 585, "op": "and_or", "start": 49, "end": 50, "new": "|", "before": "        ALU_BCLR: singlebit_result = operand_a_i & ~shift_result;", "id": "m182"}
+{"file": "rtl/ibex_if_stage.sv", "line": 196, "op": "neg_if", "start": 8, "end": 25, "new": "!(exc_cause.irq_int)", "before": "    if (exc_cause.irq_int) begin", "id": "m183"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 796, "op": "const", "start": 27, "end": 31, "new": "1'b0", "before": "          mepc_en        = 1'b1;", "id": "m184"}
+{"file": "rtl/ibex_wb_stage.sv", "line": 178, "op": "neg_if", "start": 23, "end": 30, "new": "!(en_wb_i)", "before": "          end else if (en_wb_i) begin", "id": "m185"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 550, "op": "const", "start": 22, "end": 26, "new": "1'b0", "before": "        illegal_csr = 1'b1;", "id": "m186"}
+{"file": "rtl/ibex_decoder.sv", "line": 612, "op": "const", "start": 27, "end": 31, "new": "1'b0", "before": "              wfi_insn_o = 1'b1;", "id": "m187"}
+{"file": "rtl/ibex_alu.sv", "line": 378, "op": "const", "start": 38, "end": 42, "new": "1'b1", "before": "      default:  bwlogic_op_b_negate = 1'b0;", "id": "m188"}
+{"file": "rtl/ibex_id_stage.sv", "line": 987, "op": "and_or", "start": 41, "end": 42, "new": "|", "before": "    assign rf_rd_a_hz = rf_rd_a_wb_match & rf_ren_a;", "id": "m189"}
+{"file": "rtl/ibex_cs_registers.sv", "line": 839, "op": "drop_and", "start": 29, "end": 43, "new": "", "before": "  assign csr_we_int  = csr_wr & csr_op_en_i & ~illegal_csr_insn_o;", "id": "m190"}
+{"file": "rtl/ibex_alu.sv", "line": 315, "op": "const", "start": 28, "end": 32, "new": "1'b1", "before": "      default: shift_left = 1'b0;", "id": "m191"}
+{"file": "rtl/ibex_id_stage.sv", "line": 827, "op": "neg_if", "start": 18, "end": 33, "new": "!(BranchPredictor)", "before": "              if (BranchPredictor) begin", "id": "m192"}
+{"file": "rtl/ibex_decoder.sv", "line": 332, "op": "const", "start": 29, "end": 33, "new": "1'b0", "before": "              illegal_insn = 1'b1;    // lwu does not exist", "id": "m193"}
+{"file": "rtl/ibex_id_stage.sv", "line": 1105, "op": "eq_ne", "start": 32, "end": 34, "new": "!=", "before": "    instr_executing & (id_fsm_q == FIRST_CYCLE) & ~branch_decision_i)", "id": "m194"}
+{"file": "rtl/ibex_decoder.sv", "line": 988, "op": "const", "start": 30, "end": 34, "new": "1'b1", "before": "                  use_rs3_d = 1'b0;", "id": "m195"}
+{"file": "rtl/ibex_alu.sv", "line": 699, "op": "and_or", "start": 66, "end": 67, "new": "&", "before": "          shuffle_result = (shuffle_result & SHUFFLE_MASK_NOT[0]) |", "id": "m196"}
+{"file": "rtl/ibex_controller.sv", "line": 616, "op": "neg_if", "start": 12, "end": 52, "new": "!(!stall && !special_req && !id_wb_pending)", "before": "        if (!stall && !special_req && !id_wb_pending) begin", "id": "m197"}
+{"file": "rtl/ibex_controller.sv", "line": 461, "op": "const", "start": 28, "end": 32, "new": "1'b1", "before": "    csr_restore_dret_id_o = 1'b0;", "id": "m198"}
+{"file": "rtl/ibex_load_store_unit.sv", "line": 301, "op": "neg_if", "start": 12, "end": 28, "new": "!(!data_sign_ext_q)", "before": "        if (!data_sign_ext_q) begin", "id": "m199"}

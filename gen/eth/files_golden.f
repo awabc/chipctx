@@ -1,0 +1,15 @@
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/eth_mac_10g_fifo.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/eth_mac_10g.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/axis_xgmii_rx_64.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/axis_xgmii_tx_64.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/axis_xgmii_rx_32.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/axis_xgmii_tx_32.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/mac_ctrl_rx.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/mac_ctrl_tx.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/mac_pause_ctrl_rx.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/mac_pause_ctrl_tx.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/lfsr.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/ptp_clock_cdc.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/lib/axis/rtl/axis_async_fifo_adapter.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/lib/axis/rtl/axis_async_fifo.v
+/Users/awabchoudhury/Downloads/ext/verilog-ethernet/lib/axis/rtl/axis_adapter.v

@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 378,
+ "op": "const",
+ "start": 38,
+ "end": 42,
+ "new": "1'b1",
+ "before": "      default:  bwlogic_op_b_negate = 1'b0;",
+ "id": "m188",
+ "after": "      default:  bwlogic_op_b_negate = 1'b1;",
+ "status": "killed",
+ "prog": "p1.elf",
+ "divergence": {
+  "index": 61,
+  "cycle": 79,
+  "expected": [
+   "x",
+   20,
+   4294967004
+  ],
+  "got": [
+   "x",
+   20,
+   2278866943
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/rand/p1.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

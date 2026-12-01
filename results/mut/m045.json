@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_multdiv_fast.sv",
+ "line": 140,
+ "op": "eq_ne",
+ "start": 12,
+ "end": 14,
+ "new": "!=",
+ "before": "  if (RV32M == RV32MSingleCycle) begin : gen_mult_single_cycle",
+ "id": "m045",
+ "after": "  if (RV32M != RV32MSingleCycle) begin : gen_mult_single_cycle",
+ "status": "survived"
+}

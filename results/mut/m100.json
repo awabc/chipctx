@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_prefetch_buffer.sv",
+ "line": 67,
+ "op": "drop_or",
+ "start": 40,
+ "end": 54,
+ "new": "",
+ "before": "  assign busy_o = (|rdata_outstanding_q) | instr_req_o;",
+ "id": "m100",
+ "after": "  assign busy_o = (|rdata_outstanding_q);",
+ "status": "survived"
+}

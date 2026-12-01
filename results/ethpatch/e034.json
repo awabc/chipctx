@@ -1,0 +1,66 @@
+{
+ "id": "e034",
+ "op": "neg_if",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 128,
+  "input_divergence_edge": 128,
+  "checked_through": 127,
+  "patched_units": 2,
+  "changed_values": 32,
+  "runs": 151,
+  "seconds": 2.5
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.4
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "xgmii_txd",
+    128
+   ],
+   [
+    "xgmii_txc",
+    128
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 2,
+  "changed_values": 63,
+  "seconds": 2.7
+ },
+ "wrong": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 128,
+  "input_divergence_edge": 128,
+  "checked_through": 127,
+  "patched_units": 2,
+  "changed_values": 0,
+  "runs": 127,
+  "seconds": 2.7
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "xgmii_txd",
+    128
+   ],
+   [
+    "xgmii_txc",
+    128
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 2,
+  "changed_values": 63,
+  "seconds": 2.6
+ },
+ "wrong_edit": "line 690: m_drop_frame_reg <= 1'b1;"
+}

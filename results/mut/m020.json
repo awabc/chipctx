@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 575,
+ "op": "eq_ne",
+ "start": 37,
+ "end": 39,
+ "new": "!=",
+ "before": "    assign sext_result = (operator_i == ALU_SEXTB) ?",
+ "id": "m020",
+ "after": "    assign sext_result = (operator_i != ALU_SEXTB) ?",
+ "status": "survived"
+}

@@ -1,0 +1,71 @@
+{
+ "id": "e054",
+ "op": "const",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 193,
+  "input_divergence_edge": 3130,
+  "checked_through": 233,
+  "patched_units": 1,
+  "changed_values": 2059,
+  "runs": 1676,
+  "seconds": 3.0
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.4
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_fifo_good_frame",
+    193
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 89,
+  "seconds": 2.1
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_fifo_good_frame",
+    193
+   ],
+   [
+    "rx_fifo_good_frame",
+    194
+   ],
+   [
+    "rx_axis_tvalid",
+    197
+   ]
+  ],
+  "symptom_edge": 193,
+  "input_divergence_edge": 3130,
+  "checked_through": 233,
+  "patched_units": 1,
+  "changed_values": 0,
+  "runs": 234,
+  "seconds": 2.1
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_fifo_good_frame",
+    193
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 89,
+  "seconds": 2.1
+ },
+ "wrong_edit": "line 257: if ((term_lane_reg == 0 ||"
+}

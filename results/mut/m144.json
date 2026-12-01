@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_multdiv_fast.sv",
+ "line": 419,
+ "op": "const",
+ "start": 33,
+ "end": 37,
+ "new": "1'b0",
+ "before": "    alu_operand_a_o  = {32'h0  , 1'b1};",
+ "id": "m144",
+ "after": "    alu_operand_a_o  = {32'h0  , 1'b0};",
+ "status": "survived"
+}

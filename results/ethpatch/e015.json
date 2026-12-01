@@ -1,0 +1,71 @@
+{
+ "id": "e015",
+ "op": "land_lor",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 209,
+  "input_divergence_edge": 3130,
+  "checked_through": 249,
+  "patched_units": 1,
+  "changed_values": 816,
+  "runs": 2303,
+  "seconds": 5.7
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.3
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    209
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 650,
+  "seconds": 5.1
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    209
+   ],
+   [
+    "rx_error_bad_frame",
+    210
+   ],
+   [
+    "rx_error_bad_frame",
+    211
+   ]
+  ],
+  "symptom_edge": 209,
+  "input_divergence_edge": 3130,
+  "checked_through": 249,
+  "patched_units": 1,
+  "changed_values": 199,
+  "runs": 302,
+  "seconds": 3.9
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    209
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 778,
+  "seconds": 5.3
+ },
+ "wrong_edit": "xgmii_term[j] = xgmii_rxc[j] || (xgmii_rxd[j*8 +: 8] != XGMII_TERM);"
+}

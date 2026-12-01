@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/axis_xgmii_tx_64.v",
+ "line": 498,
+ "op": "neg_if",
+ "start": 16,
+ "end": 36,
+ "new": "!(ifg_count_reg > 8'd8)",
+ "before": "            if (ifg_count_reg > 8'd8) begin",
+ "id": "e011",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e011/src/axis_xgmii_tx_64.v",
+ "status": "killed"
+}

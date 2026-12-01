@@ -1,0 +1,67 @@
+{
+ "id": "e012",
+ "op": "const",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 23,
+  "input_divergence_edge": 3130,
+  "checked_through": 63,
+  "patched_units": 1,
+  "changed_values": 275,
+  "runs": 519,
+  "seconds": 3.1
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 2.1
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    23
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 115,
+  "seconds": 1.9
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    23
+   ],
+   [
+    "rx_error_bad_frame",
+    24
+   ]
+  ],
+  "symptom_edge": 23,
+  "input_divergence_edge": 3130,
+  "checked_through": 63,
+  "patched_units": 1,
+  "changed_values": 236,
+  "runs": 1237,
+  "seconds": 2.5
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    23
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 179,
+  "seconds": 1.9
+ },
+ "wrong_edit": "line 441: xgmii_start_d1 <= 1'b1;"
+}

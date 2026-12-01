@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_cs_registers.sv",
+ "line": 1294,
+ "op": "const",
+ "start": 27,
+ "end": 31,
+ "new": "1'b1",
+ "before": "    mhpmcounter_incr[1]  = 1'b0;                   // reserved",
+ "id": "m027",
+ "after": "    mhpmcounter_incr[1]  = 1'b1;                   // reserved",
+ "status": "survived"
+}

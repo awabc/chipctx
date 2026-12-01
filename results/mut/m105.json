@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_compressed_decoder.sv",
+ "line": 248,
+ "op": "neg_if",
+ "start": 16,
+ "end": 64,
+ "new": "!(RV32ZC == RV32ZcaZcbZcmp || RV32ZC == RV32ZcaZcb)",
+ "before": "            if (RV32ZC == RV32ZcaZcbZcmp || RV32ZC == RV32ZcaZcb) begin",
+ "id": "m105",
+ "after": "            if (!(RV32ZC == RV32ZcaZcbZcmp || RV32ZC == RV32ZcaZcb)) begin",
+ "status": "survived"
+}

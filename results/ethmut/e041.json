@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/axis_xgmii_rx_64.v",
+ "line": 383,
+ "op": "eq_ne",
+ "start": 50,
+ "end": 52,
+ "new": "!=",
+ "before": "    end else if (xgmii_rxc[4] && xgmii_rxd[39:32] == XGMII_START) begin",
+ "id": "e041",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e041/src/axis_xgmii_rx_64.v",
+ "status": "killed"
+}

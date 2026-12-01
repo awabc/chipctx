@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 440,
+ "op": "neg_if",
+ "start": 8,
+ "end": 15,
+ "new": "!(!rst_ni)",
+ "before": "    if (!rst_ni) begin",
+ "id": "m082",
+ "after": "    if (!(!rst_ni)) begin",
+ "status": "survived"
+}

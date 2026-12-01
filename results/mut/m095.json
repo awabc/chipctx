@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_prefetch_buffer.sv",
+ "line": 116,
+ "op": "drop_and",
+ "start": 30,
+ "end": 44,
+ "new": "",
+ "before": "  assign valid_new_req = req_i & (fifo_ready | branch_i) &",
+ "id": "m095",
+ "after": "  assign valid_new_req = req_i | branch_i) &",
+ "status": "build_fail"
+}

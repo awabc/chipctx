@@ -1,0 +1,19 @@
+{
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 398,
+ "op": "eq_ne",
+ "start": 43,
+ "end": 45,
+ "new": "!=",
+ "before": "  assign alu_operand_b = (alu_op_b_mux_sel == OP_B_IMM) ? imm_b : rf_rdata_b_fwd;",
+ "id": "m170",
+ "after": "  assign alu_operand_b = (alu_op_b_mux_sel != OP_B_IMM) ? imm_b : rf_rdata_b_fwd;",
+ "status": "killed_nosymptom",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": null,
+  "expected": null,
+  "got": null
+ }
+}

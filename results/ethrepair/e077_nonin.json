@@ -1,0 +1,16 @@
+{
+ "found": true,
+ "file": "axis_xgmii_tx_64.v",
+ "line": 619,
+ "rank": 7,
+ "edit": "if ((swap_lanes_reg) && !clk) begin",
+ "original": "if (swap_lanes_reg) begin",
+ "checks": 25,
+ "seconds": 65.7,
+ "symptom_edge": 128,
+ "id": "e077",
+ "op": "neg_if",
+ "true_line": 531,
+ "true_file": "axis_async_fifo.v",
+ "at_true_line": false
+}

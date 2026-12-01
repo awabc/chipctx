@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_compressed_decoder.sv",
+ "line": 265,
+ "op": "const",
+ "start": 56,
+ "end": 60,
+ "new": "1'b1",
+ "before": "                          instr_o = {10'b0, instr_i[5], 1'b0, 2'b01, instr_i[9:7],",
+ "id": "m042",
+ "after": "                          instr_o = {10'b0, instr_i[5], 1'b1, 2'b01, instr_i[9:7],",
+ "status": "survived"
+}

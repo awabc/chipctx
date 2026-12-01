@@ -1,0 +1,100 @@
+{
+ "vcd": "fail.vcd",
+ "design_tokens": 198907,
+ "fix_lines": [
+  "ibex_id_stage.sv:798"
+ ],
+ "fix_drivers": 2,
+ "symptom": {
+  "index": 10,
+  "cycle": 24,
+  "expected": [
+   "st",
+   1277944,
+   [
+    286331153,
+    4
+   ]
+  ],
+  "got": [
+   "st",
+   1277948,
+   [
+    572662306,
+    4
+   ]
+  ],
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_mem_addr",
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_mem_wdata"
+  ],
+  "n_ref": 213,
+  "n_rtl": 258,
+  "iss_error": null
+ },
+ "repair_targets": [],
+ "divergence_kind": "value",
+ "why": {
+  "drivers": 0,
+  "total_tokens": 0,
+  "tokens_until_fix": null,
+  "fix_rank": null,
+  "fix_cycle_back": null,
+  "fix_depth": null,
+  "runs": 0,
+  "fallback_runs": 0,
+  "values_vcd": 0,
+  "values_computed": 0,
+  "values_unknown": 0,
+  "nodes": 0,
+  "seconds": 0.0,
+  "novel_tokens_until_fix": null,
+  "novel_drivers": 0,
+  "prune": false,
+  "reads": 0,
+  "reads_kept": 0,
+  "trusted_cuts": 0,
+  "order": "surprise",
+  "symptom": "rvfi",
+  "trust": false,
+  "terminals": [],
+  "n_terminals": 0,
+  "repairs": 0,
+  "ov_runs": 0,
+  "narrative_tokens_until_fix": null,
+  "narrative_tokens_total": 0,
+  "narrative_steps": 0,
+  "tree_tokens_until_fix": null,
+  "tree_tokens_total": 0,
+  "tree_steps": 0,
+  "fix_is_terminal": false
+ },
+ "static": {
+  "k0": {
+   "drivers": 686,
+   "total_tokens": 26657,
+   "tokens_until_fix": null,
+   "fix_in_cone": false
+  },
+  "k1": {
+   "drivers": 2473,
+   "total_tokens": 89799,
+   "tokens_until_fix": 55951,
+   "fix_in_cone": true
+  },
+  "k2": {
+   "drivers": 3340,
+   "total_tokens": 112979,
+   "tokens_until_fix": 61369,
+   "fix_in_cone": true
+  },
+  "k3": {
+   "drivers": 3454,
+   "total_tokens": 115589,
+   "tokens_until_fix": 61369,
+   "fix_in_cone": true
+  }
+ },
+ "seconds_total": 14.6,
+ "chain_head": []
+}

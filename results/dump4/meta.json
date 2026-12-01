@@ -1,0 +1,2532 @@
+[
+ {
+  "commit": "6418433401",
+  "date": "2026-06-05",
+  "subject": "[rtl] Fix incrementing `minstret` after setting it",
+  "design_tokens": 225375,
+  "rc_file_tokens": 11716,
+  "symptoms": [
+   [
+    "ibex_top.instr_addr_shadow_o",
+    1
+   ],
+   [
+    "ibex_top.data_wdata_intg_shadow_o",
+    2
+   ],
+   [
+    "ibex_top.rvfi_ext_mhpmcountersh",
+    2
+   ],
+   [
+    "ibex_top.rvfi_ext_ic_scr_key_valid",
+    3
+   ],
+   [
+    "ibex_top.rvfi_ext_rf_wr_suppress",
+    3
+   ],
+   [
+    "ibex_top.rvfi_mem_wdata",
+    3
+   ],
+   [
+    "ibex_top.rvfi_rd_wdata",
+    3
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    3
+   ]
+  ],
+  "n_drivers": 18397
+ },
+ {
+  "commit": "b7d62a2438",
+  "date": "2026-06-05",
+  "subject": "[rtl] Fix speculative increment of `minstret`",
+  "design_tokens": 225371,
+  "rc_file_tokens": 2650,
+  "symptoms": [
+   [
+    "ibex_top.instr_addr_shadow_o",
+    0
+   ],
+   [
+    "ibex_top.data_wdata_intg_shadow_o",
+    1
+   ],
+   [
+    "ibex_top.rvfi_ext_mhpmcountersh",
+    1
+   ],
+   [
+    "ibex_top.rvfi_ext_ic_scr_key_valid",
+    2
+   ],
+   [
+    "ibex_top.rvfi_ext_rf_wr_suppress",
+    2
+   ],
+   [
+    "ibex_top.rvfi_mem_wdata",
+    2
+   ],
+   [
+    "ibex_top.rvfi_rd_wdata",
+    2
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 18397
+ },
+ {
+  "commit": "aad1b84728",
+  "date": "2025-10-09",
+  "subject": "[rtl] Fix handshake on compressed decoder",
+  "design_tokens": 228469,
+  "rc_file_tokens": 8961,
+  "symptoms": [
+   [
+    "ibex_top.data_addr_o",
+    1
+   ],
+   [
+    "ibex_top.instr_addr_o",
+    1
+   ],
+   [
+    "ibex_top.rvfi_ext_ic_scr_key_valid",
+    2
+   ],
+   [
+    "ibex_top.rvfi_ext_post_mip",
+    2
+   ],
+   [
+    "ibex_top.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_top.rvfi_pc_rdata",
+    2
+   ],
+   [
+    "ibex_top.rvfi_rs2_rdata",
+    2
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    3
+   ]
+  ],
+  "n_drivers": 25576
+ },
+ {
+  "commit": "667fd20d2e",
+  "date": "2024-11-29",
+  "subject": "[rtl] Fix non-DSP reset in ibex_counter",
+  "design_tokens": 217833,
+  "rc_file_tokens": 917,
+  "symptoms": [
+   [
+    "ibex_top.data_addr_o",
+    1
+   ],
+   [
+    "ibex_top.instr_req_o",
+    1
+   ],
+   [
+    "ibex_top.rvfi_ext_debug_req",
+    2
+   ],
+   [
+    "ibex_top.rvfi_ext_pre_mip",
+    2
+   ],
+   [
+    "ibex_top.rvfi_mem_addr",
+    2
+   ],
+   [
+    "ibex_top.rvfi_order",
+    2
+   ],
+   [
+    "ibex_top.rvfi_rs1_rdata",
+    2
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 25012
+ },
+ {
+  "commit": "54985d21b0",
+  "date": "2024-11-27",
+  "subject": "[rtl] Fix counter reset value on FPGA",
+  "design_tokens": 217833,
+  "rc_file_tokens": 917,
+  "symptoms": [
+   [
+    "ibex_top.data_addr_o",
+    1
+   ],
+   [
+    "ibex_top.instr_req_o",
+    1
+   ],
+   [
+    "ibex_top.rvfi_ext_debug_req",
+    2
+   ],
+   [
+    "ibex_top.rvfi_ext_pre_mip",
+    2
+   ],
+   [
+    "ibex_top.rvfi_mem_addr",
+    2
+   ],
+   [
+    "ibex_top.rvfi_order",
+    2
+   ],
+   [
+    "ibex_top.rvfi_rs1_rdata",
+    2
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 25012
+ },
+ {
+  "commit": "6e4352af10",
+  "date": "2022-11-09",
+  "subject": "Fixed capture info for spike cosim in case of multiple interrupts",
+  "design_tokens": 196723,
+  "rc_file_tokens": 20945,
+  "symptoms": [
+   [
+    "ibex_top.rvfi_ext_debug_req",
+    2
+   ],
+   [
+    "ibex_top.rvfi_ext_mip",
+    2
+   ],
+   [
+    "ibex_top.rvfi_ext_nmi",
+    2
+   ],
+   [
+    "ibex_top.rvfi_ext_nmi_int",
+    2
+   ]
+  ],
+  "n_drivers": 18041
+ },
+ {
+  "commit": "ad584baa9a",
+  "date": "2022-10-29",
+  "subject": "[rtl] Fix dummy instructions",
+  "design_tokens": 193346,
+  "rc_file_tokens": 42643,
+  "symptoms": [
+   [
+    "ibex_top.data_addr_o",
+    0
+   ],
+   [
+    "ibex_top.instr_addr_o",
+    0
+   ],
+   [
+    "ibex_top.rvfi_ext_mhpmcountersh",
+    0
+   ],
+   [
+    "ibex_top.rvfi_intr",
+    0
+   ],
+   [
+    "ibex_top.rvfi_mem_wdata",
+    0
+   ],
+   [
+    "ibex_top.rvfi_pc_wdata",
+    0
+   ],
+   [
+    "ibex_top.rvfi_rs2_rdata",
+    0
+   ],
+   [
+    "ibex_top.data_we_o",
+    1
+   ]
+  ],
+  "n_drivers": 17971
+ },
+ {
+  "commit": "eca86aef03",
+  "date": "2022-10-29",
+  "subject": "[rtl] Fix id_exception_o signal",
+  "design_tokens": 193341,
+  "rc_file_tokens": 10354,
+  "symptoms": [
+   [
+    "ibex_top.data_req_o",
+    0
+   ],
+   [
+    "ibex_top.data_we_o",
+    1
+   ],
+   [
+    "ibex_top.rvfi_ext_mhpmcounters",
+    1
+   ],
+   [
+    "ibex_top.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_top.rvfi_mem_rmask",
+    1
+   ],
+   [
+    "ibex_top.rvfi_pc_rdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_rs2_addr",
+    1
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 17971
+ },
+ {
+  "commit": "1851e86113",
+  "date": "2022-10-25",
+  "subject": "[rtl] Fix ebreak debug cause",
+  "design_tokens": 193308,
+  "rc_file_tokens": 10321,
+  "symptoms": [
+   [
+    "ibex_top.instr_addr_o",
+    2
+   ],
+   [
+    "ibex_top.data_wdata_intg_o",
+    3
+   ],
+   [
+    "ibex_top.rvfi_ext_mhpmcounters",
+    3
+   ],
+   [
+    "ibex_top.rvfi_insn",
+    3
+   ],
+   [
+    "ibex_top.rvfi_mem_rmask",
+    3
+   ],
+   [
+    "ibex_top.rvfi_pc_rdata",
+    3
+   ],
+   [
+    "ibex_top.rvfi_rs2_addr",
+    3
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    4
+   ]
+  ],
+  "n_drivers": 17973
+ },
+ {
+  "commit": "a0fe5ea3b7",
+  "date": "2022-09-09",
+  "subject": "[dv] Fix RVFI stage valid logic",
+  "design_tokens": 192681,
+  "rc_file_tokens": 19812,
+  "symptoms": [
+   [
+    "ibex_top.rvfi_ext_debug_req",
+    1
+   ],
+   [
+    "ibex_top.rvfi_ext_mhpmcountersh",
+    1
+   ],
+   [
+    "ibex_top.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_top.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_order",
+    1
+   ],
+   [
+    "ibex_top.rvfi_rd_wdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_rs2_rdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    1
+   ]
+  ],
+  "n_drivers": 17935
+ },
+ {
+  "commit": "19d12ee3a7",
+  "date": "2022-08-05",
+  "subject": "[rtl] Fix MISA",
+  "design_tokens": 190258,
+  "rc_file_tokens": 17433,
+  "symptoms": [
+   [
+    "ibex_top.data_addr_o",
+    1
+   ],
+   [
+    "ibex_top.instr_addr_o",
+    1
+   ],
+   [
+    "ibex_top.rvfi_ext_mhpmcounters",
+    2
+   ],
+   [
+    "ibex_top.rvfi_insn",
+    2
+   ],
+   [
+    "ibex_top.rvfi_mem_wdata",
+    2
+   ],
+   [
+    "ibex_top.rvfi_pc_wdata",
+    2
+   ],
+   [
+    "ibex_top.rvfi_rs2_addr",
+    2
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 17745
+ },
+ {
+  "commit": "23806e2ad7",
+  "date": "2022-08-03",
+  "subject": "Fix incorrect debug_cause priority against riscv-debug 1.0.0-STABLE",
+  "design_tokens": 189606,
+  "rc_file_tokens": 10148,
+  "symptoms": [
+   [
+    "ibex_top.data_req_o",
+    1
+   ],
+   [
+    "ibex_top.rvfi_ext_mhpmcounters",
+    1
+   ],
+   [
+    "ibex_top.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_top.rvfi_mem_rmask",
+    1
+   ],
+   [
+    "ibex_top.rvfi_pc_wdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_rs2_addr",
+    1
+   ],
+   [
+    "ibex_top.data_addr_o",
+    2
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 17645
+ },
+ {
+  "commit": "f89e721040",
+  "date": "2022-03-08",
+  "subject": "[icache, rtl] Fix ECC error indication",
+  "design_tokens": 181730,
+  "rc_file_tokens": 13062,
+  "symptoms": [
+   [
+    "ibex_top.data_wdata_intg_o",
+    0
+   ],
+   [
+    "ibex_top.data_req_o",
+    1
+   ],
+   [
+    "ibex_top.rvfi_ext_mip",
+    2
+   ],
+   [
+    "ibex_top.rvfi_ixl",
+    2
+   ],
+   [
+    "ibex_top.rvfi_mem_wdata",
+    2
+   ],
+   [
+    "ibex_top.rvfi_pc_wdata",
+    2
+   ],
+   [
+    "ibex_top.rvfi_rs2_addr",
+    2
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    3
+   ]
+  ],
+  "n_drivers": 18024
+ },
+ {
+  "commit": "5350c13ae3",
+  "date": "2021-12-07",
+  "subject": "[ibex_top] Use correct ECC codeword for '0 reset in regfile",
+  "design_tokens": 159415,
+  "rc_file_tokens": 7133,
+  "symptoms": [
+   [
+    "ibex_top.data_addr_o",
+    0
+   ],
+   [
+    "ibex_top.instr_addr_o",
+    0
+   ],
+   [
+    "ibex_top.rvfi_ext_mip",
+    1
+   ],
+   [
+    "ibex_top.rvfi_ixl",
+    1
+   ],
+   [
+    "ibex_top.rvfi_mem_wdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_pc_wdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_rs2_addr",
+    1
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 15596
+ },
+ {
+  "commit": "31b2f6c863",
+  "date": "2021-08-30",
+  "subject": "[rtl] Fix retired instruction counters",
+  "design_tokens": 152118,
+  "rc_file_tokens": 34521,
+  "symptoms": [
+   [
+    "ibex_top.data_addr_o",
+    0
+   ],
+   [
+    "ibex_top.data_wdata_o",
+    0
+   ],
+   [
+    "ibex_top.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_top.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_mode",
+    1
+   ],
+   [
+    "ibex_top.rvfi_rd_addr",
+    1
+   ],
+   [
+    "ibex_top.rvfi_rs2_rdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    1
+   ]
+  ],
+  "n_drivers": 15202
+ },
+ {
+  "commit": "3f9022a16d",
+  "date": "2021-08-13",
+  "subject": "[rtl] Fix mtval for unaligned accesses",
+  "design_tokens": 151636,
+  "rc_file_tokens": 5172,
+  "symptoms": [
+   [
+    "ibex_top.data_addr_o",
+    0
+   ],
+   [
+    "ibex_top.instr_addr_o",
+    0
+   ],
+   [
+    "ibex_top.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_top.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_order",
+    1
+   ],
+   [
+    "ibex_top.rvfi_rd_wdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_rs2_rdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 15070
+ },
+ {
+  "commit": "a8e17579e2",
+  "date": "2021-06-17",
+  "subject": "[rtl] Fix decode values for B Operand mux select",
+  "design_tokens": 148843,
+  "rc_file_tokens": 12627,
+  "symptoms": [
+   [
+    "ibex_top.data_addr_o",
+    0
+   ],
+   [
+    "ibex_top.instr_addr_o",
+    0
+   ],
+   [
+    "ibex_top.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_top.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_order",
+    1
+   ],
+   [
+    "ibex_top.rvfi_rd_wdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_rs2_rdata",
+    1
+   ],
+   [
+    "ibex_top.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 20030
+ },
+ {
+  "commit": "50be975226",
+  "date": "2021-03-12",
+  "subject": "[rtl] Fix hardware breakpoints and exceptions interaction",
+  "design_tokens": 136754,
+  "rc_file_tokens": 9501,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_order",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 7572
+ },
+ {
+  "commit": "6a61e0ec0c",
+  "date": "2021-01-11",
+  "subject": "[rtl] Fix PMP NAPOT matching for 0 PMPGranularity",
+  "design_tokens": 139104,
+  "rc_file_tokens": 1555,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    2
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_order",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 7351
+ },
+ {
+  "commit": "62405f931f",
+  "date": "2020-10-20",
+  "subject": "[rtl] Fix performance counter bug",
+  "design_tokens": 137730,
+  "rc_file_tokens": 27847,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    0
+   ],
+   [
+    "ibex_core.data_we_o",
+    0
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_order",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    1
+   ]
+  ],
+  "n_drivers": 7321
+ },
+ {
+  "commit": "9b0d78cf97",
+  "date": "2020-11-06",
+  "subject": "[rtl] Fix NAPOT address matching",
+  "design_tokens": 137715,
+  "rc_file_tokens": 1561,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    2
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_order",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 7320
+ },
+ {
+  "commit": "dbd92c5d4b",
+  "date": "2020-10-14",
+  "subject": "[rtl] Fix illegal write to DCSR cause field",
+  "design_tokens": 136214,
+  "rc_file_tokens": 14366,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    1
+   ],
+   [
+    "ibex_core.data_be_o",
+    2
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_order",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    3
+   ]
+  ],
+  "n_drivers": 7022
+ },
+ {
+  "commit": "adc574b8b0",
+  "date": "2020-10-13",
+  "subject": "[rtl] Fix missing else branch in decoder",
+  "design_tokens": 134395,
+  "rc_file_tokens": 12472,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_addr_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_order",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 6471
+ },
+ {
+  "commit": "2c22c1ee01",
+  "date": "2020-09-14",
+  "subject": "[rtl] Fix debug step over EBREAK issue",
+  "design_tokens": 134308,
+  "rc_file_tokens": 8581,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    1
+   ],
+   [
+    "ibex_core.data_be_o",
+    2
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_order",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    3
+   ]
+  ],
+  "n_drivers": 6471
+ },
+ {
+  "commit": "7eaf0e4a6e",
+  "date": "2020-07-28",
+  "subject": "[ibex/rtl] Fix pmpaddr write enable signal",
+  "design_tokens": 131399,
+  "rc_file_tokens": 12966,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    1
+   ],
+   [
+    "ibex_core.data_wdata_o",
+    2
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    3
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    3
+   ],
+   [
+    "ibex_core.rvfi_order",
+    3
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    3
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    3
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    3
+   ]
+  ],
+  "n_drivers": 6454
+ },
+ {
+  "commit": "71b3474781",
+  "date": "2020-06-25",
+  "subject": "[rtl] Fix icache xprop issue",
+  "design_tokens": 125313,
+  "rc_file_tokens": 11615,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    2
+   ],
+   [
+    "ibex_core.data_be_o",
+    3
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    4
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    4
+   ],
+   [
+    "ibex_core.rvfi_order",
+    4
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    4
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    4
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    4
+   ]
+  ],
+  "n_drivers": 5549
+ },
+ {
+  "commit": "5ecaa11c63",
+  "date": "2020-06-05",
+  "subject": "[rtl] Fix writeback stage interrupt issue",
+  "design_tokens": 125300,
+  "rc_file_tokens": 39658,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    0
+   ],
+   [
+    "ibex_core.data_we_o",
+    0
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_order",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    1
+   ]
+  ],
+  "n_drivers": 5458
+ },
+ {
+  "commit": "c0ae8ffb99",
+  "date": "2020-06-01",
+  "subject": "[rtl] Fix issue with ID/EX exceptions",
+  "design_tokens": 125193,
+  "rc_file_tokens": 18679,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_order",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 5504
+ },
+ {
+  "commit": "833bdefe33",
+  "date": "2020-06-01",
+  "subject": " [rtl] Fix exception priority for writeback stage",
+  "design_tokens": 124480,
+  "rc_file_tokens": 7530,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_order",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 5492
+ },
+ {
+  "commit": "f190e3abe4",
+  "date": "2020-05-27",
+  "subject": "[rtl] Fix PMP NA4 address matching",
+  "design_tokens": 124195,
+  "rc_file_tokens": 1392,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    2
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_order",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 5298
+ },
+ {
+  "commit": "344279906f",
+  "date": "2020-05-15",
+  "subject": "[rtl] Fix PMP address matching",
+  "design_tokens": 124355,
+  "rc_file_tokens": 1387,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    2
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_order",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 5288
+ },
+ {
+  "commit": "8934267c78",
+  "date": "2020-05-11",
+  "subject": "[rtl] Fix instr_valid_i exception issue",
+  "design_tokens": 112476,
+  "rc_file_tokens": 7234,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rmask",
+    2
+   ],
+   [
+    "ibex_core.rvfi_order",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 5150
+ },
+ {
+  "commit": "c862f104af",
+  "date": "2020-04-29",
+  "subject": "[rtl] icache error signalling fix",
+  "design_tokens": 107431,
+  "rc_file_tokens": 11238,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    1
+   ],
+   [
+    "ibex_core.data_we_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rmask",
+    2
+   ],
+   [
+    "ibex_core.rvfi_order",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    3
+   ]
+  ],
+  "n_drivers": 5059
+ },
+ {
+  "commit": "5bcacb876d",
+  "date": "2020-05-01",
+  "subject": "[rtl] Fix jump signal stuck high during stall",
+  "design_tokens": 107388,
+  "rc_file_tokens": 10168,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    0
+   ],
+   [
+    "ibex_core.data_we_o",
+    0
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rmask",
+    1
+   ],
+   [
+    "ibex_core.rvfi_order",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 5057
+ },
+ {
+  "commit": "eb4913c8f0",
+  "date": "2020-04-24",
+  "subject": "[rtl/icache] Fix some issues in icache",
+  "design_tokens": 105619,
+  "rc_file_tokens": 11239,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    1
+   ],
+   [
+    "ibex_core.data_we_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rmask",
+    2
+   ],
+   [
+    "ibex_core.rvfi_order",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    3
+   ]
+  ],
+  "n_drivers": 5039
+ },
+ {
+  "commit": "73155145c0",
+  "date": "2020-04-23",
+  "subject": "[rtl/lsu] Fix bug in pmp error clearing",
+  "design_tokens": 105608,
+  "rc_file_tokens": 5222,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    0
+   ],
+   [
+    "ibex_core.instr_addr_o",
+    0
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rmask",
+    1
+   ],
+   [
+    "ibex_core.rvfi_order",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 5038
+ },
+ {
+  "commit": "ea2ffe82f1",
+  "date": "2020-03-27",
+  "subject": "[rtl/pmp] Fix PMP error prioritization",
+  "design_tokens": 100102,
+  "rc_file_tokens": 1364,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    2
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs1_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 4966
+ },
+ {
+  "commit": "3c561e4106",
+  "date": "2020-03-23",
+  "subject": "[rtl/icache] Fix an inconsistency in data output",
+  "design_tokens": 95903,
+  "rc_file_tokens": 11210,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    1
+   ],
+   [
+    "ibex_core.data_we_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs1_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    3
+   ]
+  ],
+  "n_drivers": 4938
+ },
+ {
+  "commit": "0a540cffb3",
+  "date": "2020-03-19",
+  "subject": "[rtl/icache] Fix a couple of icache bugs",
+  "design_tokens": 95900,
+  "rc_file_tokens": 11220,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    1
+   ],
+   [
+    "ibex_core.data_we_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs1_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    3
+   ]
+  ],
+  "n_drivers": 4938
+ },
+ {
+  "commit": "42aa761c5d",
+  "date": "2020-03-17",
+  "subject": "[rtl] Fix mtval for unaligned instr errors",
+  "design_tokens": 80658,
+  "rc_file_tokens": 47029,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    0
+   ],
+   [
+    "ibex_core.data_we_o",
+    0
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rs1_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 4220
+ },
+ {
+  "commit": "4f31a0e6e8",
+  "date": "2020-03-10",
+  "subject": "[rtl] Fixes for single-cycle mutiply",
+  "design_tokens": 80320,
+  "rc_file_tokens": 13474,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rs1_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 4212
+ },
+ {
+  "commit": "cc94bc8d54",
+  "date": "2019-10-15",
+  "subject": "[RTL] Fix single stepping on exceptions",
+  "design_tokens": 62637,
+  "rc_file_tokens": 6207,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs1_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 3748
+ },
+ {
+  "commit": "b94961402c",
+  "date": "2019-10-15",
+  "subject": "[RTL] Fix ebreak behaviour in U-mode",
+  "design_tokens": 62454,
+  "rc_file_tokens": 29976,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    0
+   ],
+   [
+    "ibex_core.data_we_o",
+    0
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rs1_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    1
+   ]
+  ],
+  "n_drivers": 3743
+ },
+ {
+  "commit": "7aa87156d3",
+  "date": "2019-10-15",
+  "subject": "[RTL] Fix ebreak and cleanup debug",
+  "design_tokens": 62440,
+  "rc_file_tokens": 6111,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs1_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 3748
+ },
+ {
+  "commit": "f2fccaadbc",
+  "date": "2019-09-18",
+  "subject": "[Prefetch buffer] - various bug fixes",
+  "design_tokens": 61482,
+  "rc_file_tokens": 24143,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    0
+   ],
+   [
+    "ibex_core.instr_addr_o",
+    0
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rs1_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    1
+   ]
+  ],
+  "n_drivers": 3744
+ },
+ {
+  "commit": "f025236a22",
+  "date": "2019-09-09",
+  "subject": "[I-side] - Fix issues found in tracing example",
+  "design_tokens": 61409,
+  "rc_file_tokens": 7145,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs1_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    2
+   ]
+  ],
+  "n_drivers": 3497
+ },
+ {
+  "commit": "85ae06d054",
+  "date": "2019-09-11",
+  "subject": "Controller: fix `nmi_mode` default assignment",
+  "design_tokens": 61409,
+  "rc_file_tokens": 5523,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    1
+   ],
+   [
+    "ibex_core.data_be_o",
+    2
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    3
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    3
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    3
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    3
+   ],
+   [
+    "ibex_core.rvfi_rs1_rdata",
+    3
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    3
+   ]
+  ],
+  "n_drivers": 3497
+ },
+ {
+  "commit": "8d3d87ae53",
+  "date": "2019-09-09",
+  "subject": "Controller: Fix exception cause ID of fast interrupts",
+  "design_tokens": 61352,
+  "rc_file_tokens": 5466,
+  "symptoms": [
+   [
+    "ibex_core.data_req_o",
+    0
+   ],
+   [
+    "ibex_core.data_be_o",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_addr",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    2
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    3
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    3
+   ],
+   [
+    "ibex_core.rvfi_rs1_addr",
+    3
+   ],
+   [
+    "ibex_core.rvfi_trap",
+    3
+   ]
+  ],
+  "n_drivers": 3497
+ },
+ {
+  "commit": "ea0296d74a",
+  "date": "2019-08-06",
+  "subject": "Fix IF stalls preventing deassertion of regfile write enable (#222)",
+  "design_tokens": 55100,
+  "rc_file_tokens": 5897,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    0
+   ],
+   [
+    "ibex_core.instr_addr_o",
+    0
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    1
+   ],
+   [
+    "ibex_core.rvfi_insn",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs1_addr",
+    2
+   ],
+   [
+    "ibex_core.rvfi_trap",
+    2
+   ]
+  ],
+  "n_drivers": 1947
+ },
+ {
+  "commit": "6d72aebc16",
+  "date": "2019-07-26",
+  "subject": "Correct cause number for illegal instruction exception",
+  "design_tokens": 55384,
+  "rc_file_tokens": 1891,
+  "symptoms": [
+   [
+    "ibex_core.instr_addr_o",
+    0
+   ],
+   [
+    "ibex_core.data_wdata_o",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_intr",
+    3
+   ],
+   [
+    "ibex_core.rvfi_mem_rmask",
+    3
+   ],
+   [
+    "ibex_core.rvfi_order",
+    3
+   ],
+   [
+    "ibex_core.rvfi_rs1_rdata",
+    3
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    3
+   ]
+  ],
+  "n_drivers": 1947
+ },
+ {
+  "commit": "5925449848",
+  "date": "2019-07-17",
+  "subject": "Decoder: fix signaling and detection of illegal instructions",
+  "design_tokens": 54124,
+  "rc_file_tokens": 6349,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    0
+   ],
+   [
+    "ibex_core.data_we_o",
+    0
+   ],
+   [
+    "ibex_core.rvfi_mem_wmask",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    1
+   ],
+   [
+    "ibex_core.rvfi_insn_uncompressed",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_wdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_pc_wdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs2_rdata",
+    2
+   ]
+  ],
+  "n_drivers": 1893
+ },
+ {
+  "commit": "a775abd967",
+  "date": "2019-07-15",
+  "subject": "Fix dpc CSR not updated (#157)",
+  "design_tokens": 54046,
+  "rc_file_tokens": 4897,
+  "symptoms": [
+   [
+    "ibex_core.instr_addr_o",
+    0
+   ],
+   [
+    "ibex_core.data_req_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_pc_wdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_intr",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_wdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_pc_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs1_addr",
+    2
+   ],
+   [
+    "ibex_core.rvfi_trap",
+    2
+   ]
+  ],
+  "n_drivers": 1876
+ },
+ {
+  "commit": "95c0dc0556",
+  "date": "2019-07-05",
+  "subject": "Fix handling of single stepping",
+  "design_tokens": 54297,
+  "rc_file_tokens": 5010,
+  "symptoms": [
+   [
+    "ibex_core.instr_addr_o",
+    0
+   ],
+   [
+    "ibex_core.data_req_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_pc_wdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs1_addr",
+    2
+   ],
+   [
+    "ibex_core.rvfi_trap",
+    2
+   ]
+  ],
+  "n_drivers": 1904
+ },
+ {
+  "commit": "9ef3c13f87",
+  "date": "2019-07-05",
+  "subject": "Fix control for interrupts, debug request and multicycle instr",
+  "design_tokens": 54168,
+  "rc_file_tokens": 11094,
+  "symptoms": [
+   [
+    "ibex_core.instr_addr_o",
+    0
+   ],
+   [
+    "ibex_core.data_req_o",
+    1
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rs1_rdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    1
+   ]
+  ],
+  "n_drivers": 1902
+ },
+ {
+  "commit": "8b4e337118",
+  "date": "2019-07-10",
+  "subject": "Decoder: fix drive conflict, set `jump_set_o` for JALR",
+  "design_tokens": 54874,
+  "rc_file_tokens": 6336,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    0
+   ],
+   [
+    "ibex_core.instr_req_o",
+    0
+   ],
+   [
+    "ibex_core.rvfi_mem_addr",
+    1
+   ],
+   [
+    "ibex_core.rvfi_valid",
+    1
+   ],
+   [
+    "ibex_core.rvfi_mem_rdata",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mode",
+    2
+   ],
+   [
+    "ibex_core.rvfi_rs1_addr",
+    2
+   ],
+   [
+    "ibex_core.rvfi_trap",
+    2
+   ]
+  ],
+  "n_drivers": 1905
+ },
+ {
+  "commit": "0ecf71e8e1",
+  "date": "2019-06-21",
+  "subject": "Correct performance counter increment",
+  "design_tokens": 53966,
+  "rc_file_tokens": 5828,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    2
+   ],
+   [
+    "ibex_core.instr_addr_o",
+    2
+   ],
+   [
+    "ibex_core.data_we_o",
+    3
+   ],
+   [
+    "ibex_core.rvfi_rd_addr",
+    3
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    4
+   ],
+   [
+    "ibex_core.rvfi_mem_rmask",
+    4
+   ],
+   [
+    "ibex_core.rvfi_order",
+    4
+   ],
+   [
+    "ibex_core.rvfi_trap",
+    4
+   ]
+  ],
+  "n_drivers": 2181
+ },
+ {
+  "commit": "157eb5bc11",
+  "date": "2019-06-20",
+  "subject": "Fix performance counters",
+  "design_tokens": 53840,
+  "rc_file_tokens": 7501,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    0
+   ],
+   [
+    "ibex_core.instr_addr_o",
+    0
+   ],
+   [
+    "ibex_core.rvfi_mem_addr",
+    1
+   ],
+   [
+    "ibex_core.rvfi_rd_wdata",
+    1
+   ],
+   [
+    "ibex_core.rvfi_halt",
+    2
+   ],
+   [
+    "ibex_core.rvfi_mem_rmask",
+    2
+   ],
+   [
+    "ibex_core.rvfi_order",
+    2
+   ],
+   [
+    "ibex_core.rvfi_trap",
+    2
+   ]
+  ],
+  "n_drivers": 2228
+ },
+ {
+  "commit": "7a5c8ef5c6",
+  "date": "2019-05-27",
+  "subject": "Fix clear operation for performance counters in CSR.",
+  "design_tokens": 50523,
+  "rc_file_tokens": 5365,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    2
+   ],
+   [
+    "ibex_core.data_be_o",
+    2
+   ],
+   [
+    "ibex_core.data_req_o",
+    2
+   ],
+   [
+    "ibex_core.data_wdata_o",
+    2
+   ],
+   [
+    "ibex_core.instr_addr_o",
+    2
+   ],
+   [
+    "ibex_core.instr_req_o",
+    2
+   ],
+   [
+    "ibex_core.data_we_o",
+    3
+   ]
+  ],
+  "n_drivers": 2074
+ },
+ {
+  "commit": "5319734180",
+  "date": "2019-05-31",
+  "subject": "Fix decoding of C.LI, C.LUI, C.SRLI, C.SRAI, C.SSLI",
+  "design_tokens": 50547,
+  "rc_file_tokens": 2920,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    1
+   ],
+   [
+    "ibex_core.data_be_o",
+    1
+   ],
+   [
+    "ibex_core.data_req_o",
+    1
+   ],
+   [
+    "ibex_core.data_wdata_o",
+    1
+   ],
+   [
+    "ibex_core.data_we_o",
+    1
+   ],
+   [
+    "ibex_core.instr_addr_o",
+    1
+   ],
+   [
+    "ibex_core.instr_req_o",
+    1
+   ]
+  ],
+  "n_drivers": 2078
+ },
+ {
+  "commit": "409892ec8c",
+  "date": "2019-05-22",
+  "subject": "Fix handling of C.MV and C.JR",
+  "design_tokens": 50509,
+  "rc_file_tokens": 2877,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    1
+   ],
+   [
+    "ibex_core.data_be_o",
+    1
+   ],
+   [
+    "ibex_core.data_req_o",
+    1
+   ],
+   [
+    "ibex_core.data_wdata_o",
+    1
+   ],
+   [
+    "ibex_core.data_we_o",
+    1
+   ],
+   [
+    "ibex_core.instr_addr_o",
+    1
+   ],
+   [
+    "ibex_core.instr_req_o",
+    1
+   ]
+  ],
+  "n_drivers": 2074
+ },
+ {
+  "commit": "3de95df060",
+  "date": "2019-05-22",
+  "subject": "Fix decoding of C.ADD and C.EBREAK",
+  "design_tokens": 50511,
+  "rc_file_tokens": 2879,
+  "symptoms": [
+   [
+    "ibex_core.data_addr_o",
+    1
+   ],
+   [
+    "ibex_core.data_be_o",
+    1
+   ],
+   [
+    "ibex_core.data_req_o",
+    1
+   ],
+   [
+    "ibex_core.data_wdata_o",
+    1
+   ],
+   [
+    "ibex_core.data_we_o",
+    1
+   ],
+   [
+    "ibex_core.instr_addr_o",
+    1
+   ],
+   [
+    "ibex_core.instr_req_o",
+    1
+   ]
+  ],
+  "n_drivers": 2075
+ }
+]

@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 1192,
+ "op": "const",
+ "start": 36,
+ "end": 40,
+ "new": "1'b1",
+ "before": "  assign mult_en_o = illegal_insn ? 1'b0 : mult_sel_o;",
+ "id": "m037",
+ "after": "  assign mult_en_o = illegal_insn ? 1'b1 : mult_sel_o;",
+ "status": "survived"
+}

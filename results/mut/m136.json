@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_load_store_unit.sv",
+ "line": 262,
+ "op": "neg_if",
+ "start": 12,
+ "end": 28,
+ "new": "!(!data_sign_ext_q)",
+ "before": "        if (!data_sign_ext_q) begin",
+ "id": "m136",
+ "after": "        if (!(!data_sign_ext_q)) begin",
+ "status": "killed",
+ "prog": "p1.elf",
+ "divergence": {
+  "index": 347,
+  "cycle": 531,
+  "expected": [
+   "x",
+   20,
+   37843
+  ],
+  "got": [
+   "x",
+   20,
+   4294939603
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/rand/p1.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

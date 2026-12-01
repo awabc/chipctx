@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 1025,
+ "op": "const",
+ "start": 27,
+ "end": 31,
+ "new": "1'b1",
+ "before": "    assign stall_ld_hz   = 1'b0;",
+ "id": "m181",
+ "after": "    assign stall_ld_hz   = 1'b1;",
+ "status": "survived"
+}

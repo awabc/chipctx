@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_multdiv_fast.sv",
+ "line": 408,
+ "op": "and_or",
+ "start": 53,
+ "end": 54,
+ "new": "|",
+ "before": "  assign div_change_sign = (div_sign_a ^ div_sign_b) & ~div_by_zero_q;",
+ "id": "m032",
+ "after": "  assign div_change_sign = (div_sign_a ^ div_sign_b) | ~div_by_zero_q;",
+ "status": "killed",
+ "prog": "p1.elf",
+ "divergence": {
+  "index": 66,
+  "cycle": 120,
+  "expected": [
+   "x",
+   7,
+   1
+  ],
+  "got": [
+   "x",
+   7,
+   4294967295
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/rand/p1.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

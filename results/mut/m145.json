@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_if_stage.sv",
+ "line": 688,
+ "op": "drop_and",
+ "start": 49,
+ "end": 61,
+ "new": "",
+ "before": "    assign if_instr_bus_err = ~instr_skid_valid_q & fetch_err;",
+ "id": "m145",
+ "after": "    assign if_instr_bus_err = ~instr_skid_valid_q;",
+ "status": "survived"
+}

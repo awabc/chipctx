@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_compressed_decoder.sv",
+ "line": 512,
+ "op": "const",
+ "start": 56,
+ "end": 60,
+ "new": "1'b0",
+ "before": "            if (instr_i[12] == 1'b1)  illegal_instr_o = 1'b1; // reserved for custom extensions",
+ "id": "m141",
+ "after": "            if (instr_i[12] == 1'b1)  illegal_instr_o = 1'b0; // reserved for custom extensions",
+ "status": "survived"
+}

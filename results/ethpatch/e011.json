@@ -1,0 +1,75 @@
+{
+ "id": "e011",
+ "op": "neg_if",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 320,
+  "input_divergence_edge": 320,
+  "checked_through": 319,
+  "patched_units": 1,
+  "changed_values": 58,
+  "runs": 366,
+  "seconds": 3.2
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.4
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "xgmii_txd",
+    320
+   ],
+   [
+    "xgmii_txc",
+    320
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 70,
+  "seconds": 3.8
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "xgmii_txc",
+    202
+   ],
+   [
+    "xgmii_txc",
+    203
+   ],
+   [
+    "xgmii_txc",
+    299
+   ]
+  ],
+  "symptom_edge": 320,
+  "input_divergence_edge": 320,
+  "checked_through": 319,
+  "patched_units": 1,
+  "changed_values": 36,
+  "runs": 343,
+  "seconds": 3.9
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "xgmii_txc",
+    202
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 13,
+  "seconds": 3.2
+ },
+ "wrong_edit": "line 496: xgmii_txc_next = {CTRL_WIDTH{1'b0}};"
+}

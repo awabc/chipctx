@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 421,
+ "op": "drop_and",
+ "start": 49,
+ "end": 71,
+ "new": "",
+ "before": "  assign rf_we_id_o = rf_we_raw & instr_executing & ~illegal_csr_insn_i;",
+ "id": "m112",
+ "after": "  assign rf_we_id_o = rf_we_raw & instr_executing;",
+ "status": "survived"
+}

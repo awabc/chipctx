@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_load_store_unit.sv",
+ "line": 487,
+ "op": "drop_and",
+ "start": 59,
+ "end": 72,
+ "new": "",
+ "before": "  assign lsu_req_done_o = (lsu_req_i | (ls_fsm_cs != IDLE)) & (ls_fsm_ns == IDLE);",
+ "id": "m137",
+ "after": "  assign lsu_req_done_o = (lsu_req_i | (ls_fsm_cs != IDLE)) == IDLE);",
+ "status": "build_fail"
+}

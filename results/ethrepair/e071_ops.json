@@ -1,0 +1,16 @@
+{
+ "found": true,
+ "file": "axis_async_fifo.v",
+ "line": 555,
+ "rank": 5,
+ "edit": "overflow_reg <= 1'b0;",
+ "original": "overflow_reg <= 1'b1;",
+ "checks": 2,
+ "seconds": 5.6,
+ "symptom_edge": 1,
+ "id": "e071",
+ "op": "const",
+ "true_line": 555,
+ "true_file": "axis_async_fifo.v",
+ "at_true_line": true
+}

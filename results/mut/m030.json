@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 705,
+ "op": "neg_if",
+ "start": 12,
+ "end": 51,
+ "new": "!(instr_first_cycle_i && !BranchTargetALU)",
+ "before": "        if (instr_first_cycle_i && !BranchTargetALU) begin",
+ "id": "m030",
+ "after": "        if (!(instr_first_cycle_i && !BranchTargetALU)) begin",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": 11,
+  "expected": [
+   "x",
+   2,
+   1277952
+  ],
+  "got": [
+   "x",
+   5,
+   0
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

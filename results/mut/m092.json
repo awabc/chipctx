@@ -1,0 +1,19 @@
+{
+ "file": "rtl/ibex_wb_stage.sv",
+ "line": 93,
+ "op": "drop_or",
+ "start": 56,
+ "end": 75,
+ "new": "",
+ "before": "    assign wb_done = (wb_instr_type_q == WB_INSTR_OTHER) | lsu_resp_valid_i;",
+ "id": "m092",
+ "after": "    assign wb_done = (wb_instr_type_q == WB_INSTR_OTHER);",
+ "status": "killed_nosymptom",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 9,
+  "cycle": null,
+  "expected": null,
+  "got": null
+ }
+}

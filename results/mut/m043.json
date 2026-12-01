@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 423,
+ "op": "const",
+ "start": 35,
+ "end": 39,
+ "new": "1'b0",
+ "before": "                    illegal_insn = 1'b1;",
+ "id": "m043",
+ "after": "                    illegal_insn = 1'b0;",
+ "status": "survived"
+}

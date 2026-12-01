@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_compressed_decoder.sv",
+ "line": 715,
+ "op": "neg_if",
+ "start": 30,
+ "end": 54,
+ "new": "!(valid_i && id_in_ready_i)",
+ "before": "                          if (valid_i && id_in_ready_i) begin",
+ "id": "m056",
+ "after": "                          if (!(valid_i && id_in_ready_i)) begin",
+ "status": "survived"
+}

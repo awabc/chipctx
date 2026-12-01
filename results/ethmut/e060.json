@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/lib/axis/rtl/axis_async_fifo.v",
+ "line": 586,
+ "op": "drop_land",
+ "start": 18,
+ "end": 45,
+ "new": "",
+ "before": "    if (FRAME_FIFO && wr_ptr_update_sync2_reg ^ wr_ptr_update_sync3_reg) begin",
+ "id": "e060",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e060/src/axis_async_fifo.v",
+ "status": "killed"
+}

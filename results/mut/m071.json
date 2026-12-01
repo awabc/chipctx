@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 529,
+ "op": "const",
+ "start": 61,
+ "end": 65,
+ "new": "1'b0",
+ "before": "              illegal_insn          = (RV32M == RV32MNone) ? 1'b1 : 1'b0;",
+ "id": "m071",
+ "after": "              illegal_insn          = (RV32M == RV32MNone) ? 1'b0 : 1'b0;",
+ "status": "survived"
+}

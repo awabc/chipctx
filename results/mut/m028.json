@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 198,
+ "op": "eq_ne",
+ "start": 16,
+ "end": 18,
+ "new": "!=",
+ "before": "    if ((csr_op == CSR_OP_SET || csr_op == CSR_OP_CLEAR) &&",
+ "id": "m028",
+ "after": "    if ((csr_op != CSR_OP_SET || csr_op == CSR_OP_CLEAR) &&",
+ "status": "survived"
+}

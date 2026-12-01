@@ -1,0 +1,1 @@
+CERTIFIED (forward replay): if rx_fifo.fifo_inst.s_rst at edge -12 had been 0x1 instead of 0x0, every output matches the reference through edge +6.

@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_wb_stage.sv",
+ "line": 236,
+ "op": "const",
+ "start": 36,
+ "end": 40,
+ "new": "1'b1",
+ "before": "    assign rf_write_wb_o          = 1'b0;",
+ "id": "m160",
+ "after": "    assign rf_write_wb_o          = 1'b1;",
+ "status": "survived"
+}

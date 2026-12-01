@@ -1,0 +1,24 @@
+# bad: [b58952d7f72d03b083e7de6309b4492ad3f374f1] [simple_system] Fix initial assignment of `clk_sys`
+# good: [fb5d87b2bfd5dafb861d5c6dfdb1c9d8ec2fdbce] Port ICache formal core file to final Edalize design
+git bisect start 'b7d62a2438^' 'fb5d87b2bfd5'
+# bad: [e8783c711e5d39012087039a8978e916df339a20] [testplan] Align milestone/stage terminology
+git bisect bad e8783c711e5d39012087039a8978e916df339a20
+# bad: [72a892d62ce820d9519825e308df45c05cfbe867] [rtl] Move PMP checking to IF stage output
+git bisect bad 72a892d62ce820d9519825e308df45c05cfbe867
+# bad: [4b43afa53315d00784d5c3b714583276127eddcc] [doc] Fix table rendering for `mseccfg`
+git bisect bad 4b43afa53315d00784d5c3b714583276127eddcc
+# bad: [afb21c2077fa22d5f6c7c427b27d3c8e7d5979f1] [dv] Make sure the req_i interface is never asserted in reset
+git bisect bad afb21c2077fa22d5f6c7c427b27d3c8e7d5979f1
+# good: [c0add094987103f5dfa2c9297d63215d760cd972] [dv] Increase simulation timeout
+git bisect good c0add094987103f5dfa2c9297d63215d760cd972
+# good: [25fde8fcb388194d9857bcf44fb3b934a0265a85] [dv] Fixes for disabling forks, for Cadence Xcelium This makes changes to support Cadence Xcelium 20.09.001.
+git bisect good 25fde8fcb388194d9857bcf44fb3b934a0265a85
+# bad: [690f8af65ec1b355f7283f8f5f6961810a650bca] Update paths for vendored DV code
+git bisect bad 690f8af65ec1b355f7283f8f5f6961810a650bca
+# bad: [3b0cf263ae71899589b8782c91d47291bd715acb] [doc] Add bitmanip note to README
+git bisect bad 3b0cf263ae71899589b8782c91d47291bd715acb
+# bad: [c10a0505262440fa2b6bd0a841c1887544d533fa] Update google_riscv-dv to google/riscv-dv@3da32bb
+git bisect bad c10a0505262440fa2b6bd0a841c1887544d533fa
+# bad: [62405f931fe70ffe8ef8e5de70afd07ef7714c94] [rtl] Fix performance counter bug
+git bisect bad 62405f931fe70ffe8ef8e5de70afd07ef7714c94
+# first bad commit: [62405f931fe70ffe8ef8e5de70afd07ef7714c94] [rtl] Fix performance counter bug

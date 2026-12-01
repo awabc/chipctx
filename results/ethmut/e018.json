@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/axis_xgmii_tx_64.v",
+ "line": 182,
+ "op": "land_lor",
+ "start": 57,
+ "end": 59,
+ "new": "&&",
+ "before": "assign m_axis_ptp_ts = PTP_TS_ENABLE ? ((!PTP_TS_FMT_TOD || m_axis_ptp_ts_borrow_reg) ? m_axis_ptp_ts_reg : m_axis_ptp_ts_adj_reg) : 0;",
+ "id": "e018",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e018/src/axis_xgmii_tx_64.v",
+ "status": "survived"
+}

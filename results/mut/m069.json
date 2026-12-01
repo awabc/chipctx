@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_wb_stage.sv",
+ "line": 158,
+ "op": "and_or",
+ "start": 60,
+ "end": 61,
+ "new": "|",
+ "before": "    assign perf_instr_ret_wb_spec_o            = wb_count_q & wb_valid_q;",
+ "id": "m069",
+ "after": "    assign perf_instr_ret_wb_spec_o            = wb_count_q | wb_valid_q;",
+ "status": "survived"
+}

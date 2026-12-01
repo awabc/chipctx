@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 1114,
+ "op": "const",
+ "start": 61,
+ "end": 65,
+ "new": "1'b0",
+ "before": "              mult_sel_o     = (RV32M == RV32MNone) ? 1'b0 : 1'b1;",
+ "id": "m041",
+ "after": "              mult_sel_o     = (RV32M == RV32MNone) ? 1'b0 : 1'b0;",
+ "status": "killed",
+ "prog": "p2.elf",
+ "divergence": {
+  "index": 28,
+  "cycle": 43,
+  "expected": [
+   "x",
+   7,
+   228707113
+  ],
+  "got": [
+   "x",
+   7,
+   4039525351
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/rand/p2.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

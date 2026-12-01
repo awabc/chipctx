@@ -1,0 +1,67 @@
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_write.elf'
+[34341fdc67] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[34341fdc67 __WritebackStage=1] output: FFFFF FAIL 
+Bisecting: 212 revisions left to test after this (roughly 8 steps)
+[0c38b203ddc9a72349f38e364afe1e0f898edce0] Run core_ibex dv with cosim by default
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_write.elf'
+[0c38b203dd] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[0c38b203dd __WritebackStage=1] output: FFFFF FAIL 
+Bisecting: 105 revisions left to test after this (roughly 7 steps)
+[4fa6329c58efc90e8377d6f5f75bb136d24b51c8] [cosim] Fix cosim mcycle update
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_write.elf'
+[4fa6329c58] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[4fa6329c58 __WritebackStage=1] output: FFFFF FAIL 
+Bisecting: 52 revisions left to test after this (roughly 6 steps)
+[a5c55f132e7fa13c37bcaf26934117f928d52822] [dv] Add initial coverage plan
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_write.elf'
+[a5c55f132e] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[a5c55f132e __WritebackStage=1] output: FFFFF FAIL 
+Bisecting: 26 revisions left to test after this (roughly 5 steps)
+[53b1732b191b8e2aca159b40221feb8ba09d7ecd] Update lowrisc_ip to lowRISC/opentitan@3a672eb36
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_write.elf'
+[53b1732b19] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[53b1732b19 __WritebackStage=1] output: FFFFF FAIL 
+Bisecting: 12 revisions left to test after this (roughly 4 steps)
+[cfeef7e864926cf4d30e271a3e2aa5d95e0c141f] [doc] Update DIT documentation for unaligned ld/st
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_write.elf'
+[cfeef7e864] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[cfeef7e864 __WritebackStage=1] output: FFFFF FAIL 
+Bisecting: 6 revisions left to test after this (roughly 3 steps)
+[0aa02b0f3fd3a49a12e5ce9dcc9bcfeef1e61c9d] [syn] Use read_verilog -defer in yosys_run_synth.tcl
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_write.elf'
+[0aa02b0f3f] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[0aa02b0f3f __WritebackStage=1] output: FFFFF FAIL 
+Bisecting: 2 revisions left to test after this (roughly 2 steps)
+[45f727dfc6e59119347aca62e38e69175f680bf6] set verible action version to 'main'
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_write.elf'
+[45f727dfc6] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[45f727dfc6 __WritebackStage=1] output: FFFFF FAIL 
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[ac8934459b028220ce9fd20683bb018244b59756] bump verible action version
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_write.elf'
+[ac8934459b] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[ac8934459b __WritebackStage=1] output: FFFFF FAIL 
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[31b2f6c86305ff9cb1fcab2b8f2445df30293803] [rtl] Fix retired instruction counters
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_write.elf'
+[31b2f6c863 __WritebackStage=1] output: FFFFF FAIL 
+31b2f6c86305ff9cb1fcab2b8f2445df30293803 is the first bad commit
+commit 31b2f6c86305ff9cb1fcab2b8f2445df30293803
+Author: Greg Chadwick <gac@lowrisc.org>
+Date:   Mon Aug 30 11:30:48 2021 +0000
+
+    [rtl] Fix retired instruction counters
+    
+    When the writeback stage is present the retired instruction counter
+    (minstret) and the retired compressed instruction counter could see an
+    off by one error when an instruction was in the writeback stage when
+    reading the counters. With this fix the ID stage observes the
+    incremented value of the counters when an instruction that would
+    increment them is in writeback.
+
+ rtl/ibex_core.sv         | 42 +++++++++++++----------
+ rtl/ibex_counter.sv      | 37 +++++++++++++++------
+ rtl/ibex_cs_registers.sv | 86 +++++++++++++++++++++++++++++++++++-------------
+ rtl/ibex_wb_stage.sv     | 27 ++++++++++-----
+ 4 files changed, 134 insertions(+), 58 deletions(-)
+bisect found first bad commit

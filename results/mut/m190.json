@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_cs_registers.sv",
+ "line": 839,
+ "op": "drop_and",
+ "start": 29,
+ "end": 43,
+ "new": "",
+ "before": "  assign csr_we_int  = csr_wr & csr_op_en_i & ~illegal_csr_insn_o;",
+ "id": "m190",
+ "after": "  assign csr_we_int  = csr_wr & ~illegal_csr_insn_o;",
+ "status": "survived"
+}

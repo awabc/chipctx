@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_cs_registers.sv",
+ "line": 573,
+ "op": "const",
+ "start": 19,
+ "end": 23,
+ "new": "1'b1",
+ "before": "    mscratch_en  = 1'b0;",
+ "id": "m044",
+ "after": "    mscratch_en  = 1'b1;",
+ "status": "survived"
+}

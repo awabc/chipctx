@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_wb_stage.sv",
+ "line": 152,
+ "op": "drop_and",
+ "start": 39,
+ "end": 49,
+ "new": "",
+ "before": "    assign instr_done_wb_o = wb_valid_q & wb_done;",
+ "id": "m132",
+ "after": "    assign instr_done_wb_o = wb_valid_q;",
+ "status": "survived"
+}

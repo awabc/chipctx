@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_cs_registers.sv",
+ "line": 320,
+ "op": "and_or",
+ "start": 97,
+ "end": 98,
+ "new": "&",
+ "before": "  assign illegal_csr_insn_o = csr_access_i & (illegal_csr | illegal_csr_write | illegal_csr_priv |",
+ "id": "m086",
+ "after": "  assign illegal_csr_insn_o = csr_access_i & (illegal_csr | illegal_csr_write | illegal_csr_priv &",
+ "status": "survived"
+}

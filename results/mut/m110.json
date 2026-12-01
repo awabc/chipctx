@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 927,
+ "op": "eq_ne",
+ "start": 67,
+ "end": 69,
+ "new": "!=",
+ "before": "      assign crc_bmode = (operator_i == ALU_CRC32_B) | (operator_i == ALU_CRC32C_B);",
+ "id": "m110",
+ "after": "      assign crc_bmode = (operator_i == ALU_CRC32_B) | (operator_i != ALU_CRC32C_B);",
+ "status": "survived"
+}

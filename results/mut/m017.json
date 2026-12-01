@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_load_store_unit.sv",
+ "line": 587,
+ "op": "const",
+ "start": 30,
+ "end": 34,
+ "new": "1'b1",
+ "before": "      fcov_mis_bus_err_1_q <= 1'b0;",
+ "id": "m017",
+ "after": "      fcov_mis_bus_err_1_q <= 1'b1;",
+ "status": "survived"
+}

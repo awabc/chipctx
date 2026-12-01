@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_cs_registers.sv",
+ "line": 1381,
+ "op": "eq_ne",
+ "start": 27,
+ "end": 29,
+ "new": "!=",
+ "before": "        .ProvideValUpd(Cnt == 10)",
+ "id": "m118",
+ "after": "        .ProvideValUpd(Cnt != 10)",
+ "status": "survived"
+}

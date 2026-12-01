@@ -1,0 +1,18 @@
+[+0..-1] gen_regfile_ff.register_file_i.wdata_a_i = rf_wdata_wb = u_ibex_core.rf_wdata_wb_ecc_o = ... is 0xffffffff, should be 0x1
+      ibex_top.sv:481: .wdata_a_i(rf_wdata_wb),
+      ibex_top.sv:382: .rf_wdata_wb_ecc_o(rf_wdata_wb),
+      ibex_core.sv:950: assign rf_wdata_wb_ecc_o       = rf_wdata_wb;
+      ibex_core.sv:861: .rf_wdata_wb_o(rf_wdata_wb),
+      ibex_wb_stage.sv:245: assign rf_wdata_wb_o = ({32{rf_wdata_wb_mux_we[0]}} & rf_wdata_wb_mux[0]) |
+      ibex_wb_stage.sv:246: ({32{rf_wdata_wb_mux_we[1]}} & rf_wdata_wb_mux[1]);
+      ibex_wb_stage.sv:138: assign rf_wdata_wb_mux[0]    = rf_wdata_wb_q;
+      ibex_wb_stage.sv:128: rf_wdata_wb_q   <= rf_wdata_id_i;
+      ibex_core.sv:850: .rf_wdata_id_i(rf_wdata_id),
+      ibex_core.sv:694: .rf_wdata_id_o     (rf_wdata_id),
+      ibex_id_stage.sv:426: RF_WD_EX:  rf_wdata_id_o = result_ex_i;
+      ibex_core.sv:684: .result_ex_i(result_ex),
+      ibex_core.sv:760: .result_ex_o          (result_ex),  // to ID
+      ibex_ex_block.sv:89: assign result_ex_o  = multdiv_sel ? multdiv_result : alu_result;
+      ibex_ex_block.sv:190: .multdiv_result_o  (multdiv_result)
+      ibex_multdiv_fast.sv:136: assign multdiv_result_o = div_sel_i ? imd_val_q_i[0][31:0] : mac_res_d[31:0];
+  [-1] u_ibex_core.ex_block_i.gen_multdiv_fast.multdiv_i.imd_val_q_i[0] is 0xffffffff, should be 0x1/0xffffffff

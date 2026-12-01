@@ -1,0 +1,7 @@
+[+0] tx_error_underflow is 0x0, should be 0x1
+      eth_mac_10g_fifo.v:168: assign tx_error_underflow = tx_sync_reg_3[0] ^ tx_sync_reg_4[0];
+  [+0] tx_sync_reg_3 is 0x0, should be 0x1   <== nothing upstream explains it
+      eth_mac_10g_fifo.v:179: if (!(logic_rst)) begin
+      eth_mac_10g_fifo.v:181: tx_sync_reg_3 <= 1'b0;
+  [+0] tx_sync_reg_4 is 0x0, should be 0x1   <== nothing upstream explains it
+      eth_mac_10g_fifo.v:182: tx_sync_reg_4 <= 1'b0;

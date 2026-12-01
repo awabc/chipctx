@@ -1,0 +1,24 @@
+# bad: [b7d62a2438cde542862dc0ff83d991111dfaf839] [rtl] Fix speculative increment of `minstret`
+# good: [75c030b776c32072eba0bd45825daa25776ce13f] [rtl] Factor ID exceptions into instruction kill
+git bisect start '6418433401^' '75c030b776'
+# bad: [34341fdc67bcbb699ff4cfc18c48a0b8022184d8] Merge coverage using db's in a file
+git bisect bad 34341fdc67bcbb699ff4cfc18c48a0b8022184d8
+# bad: [0c38b203ddc9a72349f38e364afe1e0f898edce0] Run core_ibex dv with cosim by default
+git bisect bad 0c38b203ddc9a72349f38e364afe1e0f898edce0
+# bad: [4fa6329c58efc90e8377d6f5f75bb136d24b51c8] [cosim] Fix cosim mcycle update
+git bisect bad 4fa6329c58efc90e8377d6f5f75bb136d24b51c8
+# bad: [a5c55f132e7fa13c37bcaf26934117f928d52822] [dv] Add initial coverage plan
+git bisect bad a5c55f132e7fa13c37bcaf26934117f928d52822
+# bad: [53b1732b191b8e2aca159b40221feb8ba09d7ecd] Update lowrisc_ip to lowRISC/opentitan@3a672eb36
+git bisect bad 53b1732b191b8e2aca159b40221feb8ba09d7ecd
+# bad: [cfeef7e864926cf4d30e271a3e2aa5d95e0c141f] [doc] Update DIT documentation for unaligned ld/st
+git bisect bad cfeef7e864926cf4d30e271a3e2aa5d95e0c141f
+# bad: [0aa02b0f3fd3a49a12e5ce9dcc9bcfeef1e61c9d] [syn] Use read_verilog -defer in yosys_run_synth.tcl
+git bisect bad 0aa02b0f3fd3a49a12e5ce9dcc9bcfeef1e61c9d
+# bad: [45f727dfc6e59119347aca62e38e69175f680bf6] set verible action version to 'main'
+git bisect bad 45f727dfc6e59119347aca62e38e69175f680bf6
+# bad: [ac8934459b028220ce9fd20683bb018244b59756] bump verible action version
+git bisect bad ac8934459b028220ce9fd20683bb018244b59756
+# bad: [31b2f6c86305ff9cb1fcab2b8f2445df30293803] [rtl] Fix retired instruction counters
+git bisect bad 31b2f6c86305ff9cb1fcab2b8f2445df30293803
+# first bad commit: [31b2f6c86305ff9cb1fcab2b8f2445df30293803] [rtl] Fix retired instruction counters

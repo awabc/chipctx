@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 628,
+ "op": "neg_if",
+ "start": 14,
+ "end": 24,
+ "new": "!(~instr[14])",
+ "before": "          if (~instr[14]) begin",
+ "id": "m127",
+ "after": "          if (!(~instr[14])) begin",
+ "status": "survived"
+}

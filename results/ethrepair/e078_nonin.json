@@ -1,0 +1,16 @@
+{
+ "found": true,
+ "file": "axis_async_fifo.v",
+ "line": 631,
+ "rank": 4,
+ "edit": "if ((m_rst) && good_frame_sync3_reg) begin",
+ "original": "if (m_rst) begin",
+ "checks": 6,
+ "seconds": 15.5,
+ "symptom_edge": 1,
+ "id": "e078",
+ "op": "const",
+ "true_line": 640,
+ "true_file": "axis_async_fifo.v",
+ "at_true_line": false
+}

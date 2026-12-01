@@ -1,0 +1,7 @@
+[+0] rx_axis_tuser = rx_fifo.m_axis_tuser = rx_fifo.post_fifo_axis_tuser = ... is 0x1, should be 0x0
+      eth_mac_10g_fifo.v:476: .m_axis_tuser(rx_axis_tuser),
+      axis_async_fifo_adapter.v:370: assign m_axis_tuser = post_fifo_axis_tuser;
+      axis_async_fifo_adapter.v:301: .m_axis_tuser(post_fifo_axis_tuser),
+      axis_async_fifo.v:899: assign m_axis_tuser = m_axis_tuser_out;
+      axis_async_fifo.v:744: assign m_axis_tuser_out = m_axis_tuser_pipe;
+      axis_async_fifo.v:329: wire [USER_WIDTH-1:0]  m_axis_tuser_pipe  = USER_ENABLE ? (m_terminate_frame_reg ? USER_BAD_FRAME_VALUE : m_axis[USER_OFFSET +: USER_WIDTH]) : {USER_WIDTH{1'b0}};

@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 406,
+ "op": "neg_if",
+ "start": 10,
+ "end": 17,
+ "new": "!(!rst_ni)",
+ "before": "      if (!rst_ni) begin",
+ "id": "m077",
+ "after": "      if (!(!rst_ni)) begin",
+ "status": "killed",
+ "prog": "p1.elf",
+ "divergence": {
+  "index": 66,
+  "cycle": 120,
+  "expected": [
+   "x",
+   7,
+   1
+  ],
+  "got": [
+   "x",
+   7,
+   0
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/rand/p1.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

@@ -1,0 +1,9 @@
+[+0] tx_fifo_good_frame = tx_fifo.s_status_good_frame = tx_fifo.fifo_inst.s_status_good_frame is 0x0, should be 0x1
+      eth_mac_10g_fifo.v:428: .s_status_good_frame(tx_fifo_good_frame),
+      axis_async_fifo_adapter.v:312: .s_status_good_frame(s_status_good_frame),
+      axis_async_fifo.v:347: assign s_status_good_frame = good_frame_reg;
+  [+0] tx_fifo.fifo_inst.good_frame_reg is 0x0, should be 0x1   <== nothing upstream explains it
+      axis_async_fifo.v:386: good_frame_reg <= 1'b0;
+    [-1] tx_fifo.fifo_inst.s_rst = tx_fifo.s_rst is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo_adapter.v:282: .s_rst(s_rst),
+      eth_mac_10g_fifo.v:405: .s_rst(logic_rst),

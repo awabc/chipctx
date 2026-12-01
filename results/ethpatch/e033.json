@@ -1,0 +1,71 @@
+{
+ "id": "e033",
+ "op": "const",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 410,
+  "input_divergence_edge": 3130,
+  "checked_through": 450,
+  "patched_units": 1,
+  "changed_values": 2440,
+  "runs": 3471,
+  "seconds": 7.8
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.5
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_fifo_good_frame",
+    410
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 222,
+  "seconds": 6.6
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    408
+   ],
+   [
+    "rx_error_bad_frame",
+    409
+   ],
+   [
+    "rx_fifo_bad_frame",
+    410
+   ]
+  ],
+  "symptom_edge": 410,
+  "input_divergence_edge": 3130,
+  "checked_through": 450,
+  "patched_units": 1,
+  "changed_values": 1361,
+  "runs": 2882,
+  "seconds": 7.9
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    408
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 126,
+  "seconds": 5.6
+ },
+ "wrong_edit": "line 352: framing_error_reg <= ({xgmii_rxc[3:0], swap_rxc} | ({CTRL_WIDTH{1'b1}} >> (CTRL_WIDTH-i))) != 0;"
+}

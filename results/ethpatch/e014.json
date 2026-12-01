@@ -1,0 +1,66 @@
+{
+ "id": "e014",
+ "op": "neg_if",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 185,
+  "input_divergence_edge": 185,
+  "checked_through": 184,
+  "patched_units": 1,
+  "changed_values": 12,
+  "runs": 194,
+  "seconds": 2.9
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.4
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "xgmii_txd",
+    185
+   ],
+   [
+    "xgmii_txc",
+    185
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 24,
+  "seconds": 2.4
+ },
+ "wrong": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 185,
+  "input_divergence_edge": 185,
+  "checked_through": 184,
+  "patched_units": 1,
+  "changed_values": 0,
+  "runs": 185,
+  "seconds": 2.4
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "xgmii_txd",
+    185
+   ],
+   [
+    "xgmii_txc",
+    185
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 24,
+  "seconds": 2.2
+ },
+ "wrong_edit": "line 459: swap_lanes_next = 1'b0;"
+}

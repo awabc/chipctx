@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_prefetch_buffer.sv",
+ "line": 235,
+ "op": "drop_and",
+ "start": 36,
+ "end": 59,
+ "new": "",
+ "before": "  assign fifo_valid = instr_rvalid_i & ~branch_discard_q[0];",
+ "id": "m049",
+ "after": "  assign fifo_valid = instr_rvalid_i;",
+ "status": "survived"
+}

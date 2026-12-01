@@ -1,0 +1,75 @@
+{
+ "id": "e022",
+ "op": "const",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 21,
+  "input_divergence_edge": 3130,
+  "checked_through": 61,
+  "patched_units": 2,
+  "changed_values": 662,
+  "runs": 558,
+  "seconds": 2.0
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.3
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "tx_fifo_good_frame",
+    21
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 2,
+  "changed_values": 47,
+  "seconds": 1.4
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "tx_fifo_bad_frame",
+    21
+   ],
+   [
+    "tx_fifo_bad_frame",
+    22
+   ],
+   [
+    "tx_fifo_bad_frame",
+    23
+   ]
+  ],
+  "symptom_edge": 21,
+  "input_divergence_edge": 3130,
+  "checked_through": 61,
+  "patched_units": 2,
+  "changed_values": 662,
+  "runs": 558,
+  "seconds": 2.1
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "tx_fifo_bad_frame",
+    21
+   ],
+   [
+    "tx_fifo_good_frame",
+    21
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 2,
+  "changed_values": 94,
+  "seconds": 1.4
+ },
+ "wrong_edit": "line 385: bad_frame_reg <= 1'b1;"
+}

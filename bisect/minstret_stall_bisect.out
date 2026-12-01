@@ -1,0 +1,66 @@
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_stall.elf'
+[e8783c711e] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[e8783c711e __WritebackStage=1] output: ....F.. FAIL 
+Bisecting: 267 revisions left to test after this (roughly 8 steps)
+[72a892d62ce820d9519825e308df45c05cfbe867] [rtl] Move PMP checking to IF stage output
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_stall.elf'
+[72a892d62c] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[72a892d62c __WritebackStage=1] output: ....F.. FAIL 
+Bisecting: 133 revisions left to test after this (roughly 7 steps)
+[4b43afa53315d00784d5c3b714583276127eddcc] [doc] Fix table rendering for `mseccfg`
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_stall.elf'
+[4b43afa533] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[4b43afa533 __WritebackStage=1] output: ....F.. FAIL 
+Bisecting: 66 revisions left to test after this (roughly 6 steps)
+[afb21c2077fa22d5f6c7c427b27d3c8e7d5979f1] [dv] Make sure the req_i interface is never asserted in reset
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_stall.elf'
+[afb21c2077] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[afb21c2077 __WritebackStage=1] output: ....F.. FAIL 
+Bisecting: 33 revisions left to test after this (roughly 5 steps)
+[c0add094987103f5dfa2c9297d63215d760cd972] [dv] Increase simulation timeout
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_stall.elf'
+[c0add09498] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[c0add09498 __WritebackStage=1] output: ....... PASS 
+Bisecting: 16 revisions left to test after this (roughly 4 steps)
+[25fde8fcb388194d9857bcf44fb3b934a0265a85] [dv] Fixes for disabling forks, for Cadence Xcelium This makes changes to support Cadence Xcelium 20.09.001.
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_stall.elf'
+[25fde8fcb3 __WritebackStage=1] output: ....... PASS 
+Bisecting: 8 revisions left to test after this (roughly 3 steps)
+[690f8af65ec1b355f7283f8f5f6961810a650bca] Update paths for vendored DV code
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_stall.elf'
+[690f8af65e] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[690f8af65e __WritebackStage=1] output: ....F.. FAIL 
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[3b0cf263ae71899589b8782c91d47291bd715acb] [doc] Add bitmanip note to README
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_stall.elf'
+[3b0cf263ae] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[3b0cf263ae __WritebackStage=1] output: ....F.. FAIL 
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[c10a0505262440fa2b6bd0a841c1887544d533fa] Update google_riscv-dv to google/riscv-dv@3da32bb
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_stall.elf'
+[c10a050526] building with /Users/awabchoudhury/Downloads/ext/venv_ot/bin/fusesoc
+[c10a050526 __WritebackStage=1] output: ....F.. FAIL 
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[62405f931fe70ffe8ef8e5de70afd07ef7714c94] [rtl] Fix performance counter bug
+running  '/Users/awabchoudhury/Downloads/chipctx/bisect/run_test.sh' '/Users/awabchoudhury/Downloads/chipctx/bisect/minstret_stall.elf'
+[62405f931f __WritebackStage=1] output: ....F.. FAIL 
+62405f931fe70ffe8ef8e5de70afd07ef7714c94 is the first bad commit
+commit 62405f931fe70ffe8ef8e5de70afd07ef7714c94
+Author: Tom Roberts <tomroberts@lowrisc.org>
+Date:   Tue Oct 20 14:52:16 2020 +0100
+
+    [rtl] Fix performance counter bug
+    
+    - Make sure performance counters only count retired, non-trapping
+      instructions excluding ebrk/ecall
+    - Rewire some signalling through the writeback stage to allow
+      instruction retire to be signalled from one place
+    - Relates to #1132
+    
+    Signed-off-by: Tom Roberts <tomroberts@lowrisc.org>
+
+ rtl/ibex_core.sv     | 213 +++++++++++++++++++++++++++------------------------
+ rtl/ibex_id_stage.sv |  18 +++--
+ rtl/ibex_wb_stage.sv |  23 +++++-
+ 3 files changed, 141 insertions(+), 113 deletions(-)
+bisect found first bad commit

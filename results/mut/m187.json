@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 612,
+ "op": "const",
+ "start": 27,
+ "end": 31,
+ "new": "1'b0",
+ "before": "              wfi_insn_o = 1'b1;",
+ "id": "m187",
+ "after": "              wfi_insn_o = 1'b0;",
+ "status": "survived"
+}

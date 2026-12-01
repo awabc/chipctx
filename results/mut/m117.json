@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_compressed_decoder.sv",
+ "line": 747,
+ "op": "const",
+ "start": 70,
+ "end": 74,
+ "new": "1'b0",
+ "before": "                          instr_o = cm_mva01s(.rs(instr_i[4:2]), .a01(1'b1));",
+ "id": "m117",
+ "after": "                          instr_o = cm_mva01s(.rs(instr_i[4:2]), .a01(1'b0));",
+ "status": "survived"
+}

@@ -1,0 +1,36 @@
+{
+ "file": "rtl/ibex_compressed_decoder.sv",
+ "line": 167,
+ "op": "const",
+ "start": 13,
+ "end": 17,
+ "new": "1'b1",
+ "before": "    rlist = {1'b0, instr_rlist};",
+ "id": "m011",
+ "after": "    rlist = {1'b1, instr_rlist};",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 9,
+  "cycle": 23,
+  "expected": [
+   "st",
+   1277948,
+   [
+    572662306,
+    4
+   ]
+  ],
+  "got": [
+   "st",
+   1277948,
+   [
+    0,
+    4
+   ]
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

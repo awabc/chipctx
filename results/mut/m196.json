@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 699,
+ "op": "and_or",
+ "start": 66,
+ "end": 67,
+ "new": "&",
+ "before": "          shuffle_result = (shuffle_result & SHUFFLE_MASK_NOT[0]) |",
+ "id": "m196",
+ "after": "          shuffle_result = (shuffle_result & SHUFFLE_MASK_NOT[0]) &",
+ "status": "survived"
+}

@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_prefetch_buffer.sv",
+ "line": 178,
+ "op": "neg_if",
+ "start": 19,
+ "end": 32,
+ "new": "!(fetch_addr_en)",
+ "before": "      end else if (fetch_addr_en) begin",
+ "id": "m058",
+ "after": "      end else if (!(fetch_addr_en)) begin",
+ "status": "survived"
+}

@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 596,
+ "op": "const",
+ "start": 65,
+ "end": 69,
+ "new": "1'b0",
+ "before": "          pc_set_o       = BranchPredictor ? ~instr_bp_taken_i : 1'b1;",
+ "id": "m040",
+ "after": "          pc_set_o       = BranchPredictor ? ~instr_bp_taken_i : 1'b0;",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": 11,
+  "expected": [
+   "x",
+   2,
+   1277952
+  ],
+  "got": [
+   "x",
+   5,
+   0
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

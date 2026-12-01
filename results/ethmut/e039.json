@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/axis_xgmii_tx_64.v",
+ "line": 344,
+ "op": "drop_land",
+ "start": 29,
+ "end": 47,
+ "new": "",
+ "before": "            if (s_axis_tvalid && s_axis_tready) begin",
+ "id": "e039",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e039/src/axis_xgmii_tx_64.v",
+ "status": "build_or_run_fail"
+}

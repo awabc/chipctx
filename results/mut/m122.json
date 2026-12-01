@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_fetch_fifo.sv",
+ "line": 217,
+ "op": "and_or",
+ "start": 69,
+ "end": 70,
+ "new": "|",
+ "before": "  assign valid_pushed     [DEPTH-1] = valid_q[DEPTH-1] | (in_valid_i & lowest_free_entry[DEPTH-1]);",
+ "id": "m122",
+ "after": "  assign valid_pushed     [DEPTH-1] = valid_q[DEPTH-1] | (in_valid_i | lowest_free_entry[DEPTH-1]);",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 2,
+  "cycle": 14,
+  "expected": [
+   "x",
+   8,
+   286330880
+  ],
+  "got": [
+   "x",
+   5,
+   0
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

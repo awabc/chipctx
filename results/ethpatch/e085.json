@@ -1,0 +1,66 @@
+{
+ "id": "e085",
+ "op": "neg_if",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 221,
+  "input_divergence_edge": 221,
+  "checked_through": 220,
+  "patched_units": 1,
+  "changed_values": 1087,
+  "runs": 10279,
+  "seconds": 5.4
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.3
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "xgmii_txd",
+    221
+   ],
+   [
+    "xgmii_txc",
+    221
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 1167,
+  "seconds": 5.6
+ },
+ "wrong": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 221,
+  "input_divergence_edge": 221,
+  "checked_through": 220,
+  "patched_units": 1,
+  "changed_values": 1087,
+  "runs": 10279,
+  "seconds": 5.4
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "xgmii_txd",
+    301
+   ],
+   [
+    "xgmii_txc",
+    301
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 32,
+  "seconds": 2.9
+ },
+ "wrong_edit": "line 504: if (!(ENABLE_DIC)) begin"
+}

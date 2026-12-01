@@ -1,0 +1,11 @@
+{
+ "found": false,
+ "checks": 6,
+ "lines_tried": 11,
+ "seconds": 10.2,
+ "id": "e022",
+ "op": "const",
+ "true_line": 386,
+ "true_file": "axis_async_fifo.v",
+ "at_true_line": false
+}

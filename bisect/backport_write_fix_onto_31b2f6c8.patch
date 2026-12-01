@@ -1,0 +1,38 @@
+commit 6418433401263841607d2d9c49cb56e7b2b3f654
+Author: Samuel Riedel <sriedel@lowrisc.org>
+Date:   Fri Jun 5 16:04:56 2026 +0200
+
+    [rtl] Fix incrementing `minstret` after setting it
+    
+    According to the Specification Section 6.1 CSR Instructions:
+    
+    Some CSRs, such as the instructions-retired counter, instret, may be
+    modified as side effects of instruction execution. In these cases, if a
+    CSR access instruction reads a CSR, it reads the value prior to the
+    execution of the instruction. If a CSR access instruction writes such a
+    CSR, the explicit write is done instead of the update from the side
+    effect. In particular, a value written to instret by one instruction
+    will be the value read by the following instruction.
+
+diff --git a/rtl/ibex_id_stage.sv b/rtl/ibex_id_stage.sv
+index 81fe1925..a7c27f76 100644
+--- a/rtl/ibex_id_stage.sv
++++ b/rtl/ibex_id_stage.sv
+@@ -1076,9 +1076,15 @@ module ibex_id_stage #(
+   end
+ 
+   // Signal which instructions to count as retired in minstret, all traps along with ebrk and
+-  // ecall instructions are not counted.
++  // ecall instructions are not counted. Writes to minstret/minstreth themselves are also excluded
++  // to avoid incrementing right after a write.
++  logic minstret_write;
++  assign minstret_write = csr_access_o &
++      (csr_op_o inside {CSR_OP_WRITE, CSR_OP_SET, CSR_OP_CLEAR}) &
++      (csr_num_e'(instr_rdata_i[31:20]) inside {CSR_MINSTRET, CSR_MINSTRETH});
++
+   assign instr_perf_count_id_o = ~ebrk_insn & ~ecall_insn_dec & ~illegal_insn_dec &
+-      ~illegal_csr_insn_i & ~instr_fetch_err_i;
++      ~illegal_csr_insn_i & ~instr_fetch_err_i & ~minstret_write;
+ 
+   // An instruction is ready to move to the writeback stage (or retire if there is no writeback
+   // stage)

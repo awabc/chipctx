@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 437,
+ "op": "drop_or",
+ "start": 37,
+ "end": 50,
+ "new": "",
+ "before": "    assign bitcnt_cz     = bitcnt_ctz | bitcnt_clz;",
+ "id": "m175",
+ "after": "    assign bitcnt_cz     = bitcnt_ctz;",
+ "status": "survived"
+}

@@ -1,0 +1,880 @@
+# chipctx slice of ibex_top.rvfi_insn  cycles<=2  order=learned
+# provenance: every line below is AST_EXACT (verbatim source selected from the elaborated design)
+# drivers shown 293/12120 in cone; frontier nodes 465
+== rtl/ibex_compressed_decoder.sv
+   17|   parameter ibex_pkg::rv32zc_e RV32ZC = ibex_pkg::RV32ZcaZcbZcmp
+   ...
+   24|   output logic [31:0]          instr_o,
+   25|   output logic                 is_compressed_o,
+   26|   output ibex_pkg::instr_exp_e gets_expanded_o,
+   27|   output logic                 illegal_instr_o
+   ...
+  174|   logic [4:0] cm_rlist_d, cm_rlist_q;
+  175|   logic [4:0] cm_sp_offset_d, cm_sp_offset_q;
+  176|   cm_state_e  cm_state_d, cm_state_q;
+   ...
+  182|   always_comb begin
+  183|     // By default, forward incoming instruction, mark it as legal, and don't expand.
+  184|     instr_o         = instr_i;
+  185|     illegal_instr_o = 1'b0;
+  186|     gets_expanded_o = INSTR_NOT_EXPANDED;
+  187| 
+  188|     // Maintain state of CM FSM.
+  189|     cm_rlist_d     = cm_rlist_q;
+  190|     cm_sp_offset_d = cm_sp_offset_q;
+   ...
+  761|   end
+  762| 
+  763|   assign is_compressed_o = (instr_i[1:0] != 2'b11);
+  764| 
+  765|   always_ff @(posedge clk_i, negedge rst_ni) begin
+  766|     if (!rst_ni) begin
+  767|       cm_state_q <= CmIdle;
+   ...
+  774|     end
+== rtl/ibex_controller.sv
+   15|   parameter bit BranchPredictor = 1'b0,
+   16|   parameter bit MemECC          = 1'b0
+   17|  ) (
+   18|   input  logic                  clk_i,
+   19|   input  logic                  rst_ni,
+   20| 
+   21|   output logic                  ctrl_busy_o,             // core is busy processing instrs
+   ...
+   43|   output logic                  instr_valid_clear_o,     // kill instr in IF-ID reg
+   44|   output logic                  id_in_ready_o,           // ID stage is ready for new instr
+   ...
+   53|   output ibex_pkg::pc_sel_e     pc_mux_o,                // IF stage fetch address selector
+   ...
+   57|   output ibex_pkg::exc_pc_sel_e exc_pc_mux_o,            // IF stage selector for exception PC
+   ...
+   65|   output logic                  wb_exception_o,          // Instruction in WB taking an exception
+   66|   output logic                  id_exception_o,          // Instruction in ID taking an exception
+   ...
+   80|   output logic                  nmi_mode_o,              // core executing NMI handler
+   ...
+   84|   output ibex_pkg::dbg_cause_e  debug_cause_o,
+   85|   output logic                  debug_csr_save_o,
+   86|   output logic                  debug_mode_o,
+   ...
+   96|   output logic                  csr_restore_mret_id_o,
+   97|   output logic                  csr_restore_dret_id_o,
+   98|   output logic                  csr_save_cause_o,
+   ...
+  105|   output logic                  flush_id_o,
+   ...
+  118|   logic nmi_mode_q, nmi_mode_d;
+  119|   logic debug_mode_q, debug_mode_d;
+  120|   dbg_cause_e debug_cause_d, debug_cause_q;
+  121|   logic load_err_q, load_err_d;
+  122|   logic store_err_q, store_err_d;
+  123|   logic exc_req_q, exc_req_d;
+  124|   logic illegal_insn_q, illegal_insn_d;
+   ...
+  128|   logic instr_fetch_err_prio;
+  129|   logic illegal_insn_prio;
+  130|   logic ecall_insn_prio;
+  131|   logic ebrk_insn_prio;
+  132|   logic store_err_prio;
+  133|   logic load_err_prio;
+  134| 
+  135|   logic stall;
+  136|   logic halt_if;
+  137|   logic retain_id;
+  138|   logic flush_id;
+  139|   logic exc_req_lsu;
+  140|   logic special_req;
+  141|   logic special_req_pc_change;
+  142|   logic special_req_flush_only;
+  143|   logic do_single_step_d;
+  144|   logic do_single_step_q;
+  145|   logic enter_debug_mode_prio_d;
+  146|   logic enter_debug_mode_prio_q;
+  147|   logic enter_debug_mode;
+  148|   logic ebreak_into_debug;
+  149|   logic irq_enabled;
+  150|   logic handle_irq;
+  151|   logic id_wb_pending;
+  152| 
+  153|   logic                     irq_nm;
+  154|   logic                     irq_nm_int;
+  155|   logic [31:0]              irq_nm_int_mtval;
+  156|   ibex_pkg::nmi_int_cause_e irq_nm_int_cause;
+   ...
+  162|   logic ecall_insn;
+  163|   logic mret_insn;
+  164|   logic dret_insn;
+  165|   logic wfi_insn;
+  166|   logic ebrk_insn;
+  167|   logic csr_pipe_flush;
+  168|   logic instr_fetch_err;
+   ...
+  188|   assign load_err_d  = load_err_i;
+  189|   assign store_err_d = store_err_i;
+  190| 
+  191|   // Decoder doesn't take instr_valid into account, factor it in here.
+  192|   assign ecall_insn      = ecall_insn_i      & instr_valid_i;
+  193|   assign mret_insn       = mret_insn_i       & instr_valid_i;
+  194|   assign dret_insn       = dret_insn_i       & instr_valid_i;
+  195|   assign wfi_insn        = wfi_insn_i        & instr_valid_i;
+  196|   assign ebrk_insn       = ebrk_insn_i       & instr_valid_i;
+  197|   assign csr_pipe_flush  = csr_pipe_flush_i  & instr_valid_i;
+  198|   assign instr_fetch_err = instr_fetch_err_i & instr_valid_i;
+   ...
+  205|   assign illegal_insn_d = illegal_insn_i & (ctrl_fsm_cs != FLUSH);
+   ...
+  214|   assign exc_req_d = (ecall_insn | ebrk_insn | illegal_insn_d | instr_fetch_err) &
+  215|                      (ctrl_fsm_cs != FLUSH);
+  216| 
+  217|   // LSU exception requests
+  218|   assign exc_req_lsu = store_err_i | load_err_i;
+  219| 
+  220|   assign id_exception_o = exc_req_d & ~wb_exception_o;
+   ...
+  228|   assign special_req_flush_only = wfi_insn | csr_pipe_flush;
+  229| 
+  230|   // These special requests cause a change in PC
+  231|   assign special_req_pc_change = mret_insn | dret_insn | exc_req_d | exc_req_lsu;
+  232| 
+  233|   // generic special request signal, applies to all instructions
+  234|   assign special_req = special_req_pc_change | special_req_flush_only;
+  235| 
+  236|   // Is there an instruction in ID or WB that has yet to complete?
+  237|   assign id_wb_pending = instr_valid_i | ~ready_wb_i;
+   ...
+  241|     always_comb begin
+  242|       instr_fetch_err_prio = 0;
+  243|       illegal_insn_prio    = 0;
+  244|       ecall_insn_prio      = 0;
+  245|       ebrk_insn_prio       = 0;
+  246|       store_err_prio       = 0;
+  247|       load_err_prio        = 0;
+   ...
+  252|       if (store_err_q) begin
+  253|         store_err_prio = 1'b1;
+   ...
+  265|     end
+  266| 
+  267|     // Instruction in writeback is generating an exception so instruction in ID must not execute
+  268|     assign wb_exception_o = load_err_q | store_err_q | load_err_i | store_err_i;
+   ...
+  313|     logic        mem_resp_intg_err_irq_pending_q, mem_resp_intg_err_irq_pending_d;
+  314|     logic [31:0] mem_resp_intg_err_addr_q, mem_resp_intg_err_addr_d;
+  315|     logic        mem_resp_intg_err_irq_set, mem_resp_intg_err_irq_clear;
+  316|     logic        entering_nmi;
+  317| 
+  318|     assign entering_nmi = nmi_mode_d & ~nmi_mode_q;
+  319| 
+  320|     // Load integrity error internal interrupt
+  321|     always_comb begin
+  322|       mem_resp_intg_err_addr_d        = mem_resp_intg_err_addr_q;
+  323|       mem_resp_intg_err_irq_set       = 1'b0;
+  324|       mem_resp_intg_err_irq_clear     = 1'b0;
+   ...
+  338|     end
+  339| 
+  340|     assign mem_resp_intg_err_irq_pending_d =
+  341|       (mem_resp_intg_err_irq_pending_q & ~mem_resp_intg_err_irq_clear) | mem_resp_intg_err_irq_set;
+   ...
+  355|     assign irq_nm_int       = mem_resp_intg_err_irq_pending_q;
+  356|     assign irq_nm_int_cause = NMI_INT_CAUSE_ECC;
+   ...
+  381|   assign do_single_step_d = instr_valid_i ? ~debug_mode_q & debug_single_step_i : do_single_step_q;
+   ...
+  392|   assign enter_debug_mode_prio_d = (debug_req_i | do_single_step_d) & ~debug_mode_q;
+  393|   assign enter_debug_mode = enter_debug_mode_prio_d | (trigger_match_i & ~debug_mode_q);
+   ...
+  397|   assign ebreak_into_debug = priv_mode_i == PRIV_LVL_M ? debug_ebreakm_i :
+  398|                              priv_mode_i == PRIV_LVL_U ? debug_ebreaku_i :
+  399|                                                          1'b0;
+   ...
+  403|   assign irq_nm = irq_nm_ext_i | irq_nm_int;
+  404| 
+  405|   // MIE bit only applies when in M mode
+  406|   assign irq_enabled = csr_mstatus_mie_i | (priv_mode_i == PRIV_LVL_U);
+   ...
+  413|   assign handle_irq = ~debug_mode_q & ~debug_single_step_i & ~nmi_mode_q &
+  414|       (irq_nm | (irq_pending_i & irq_enabled));
+  415| 
+  416|   // generate ID of fast interrupts, highest priority to lowest ID
+  417|   always_comb begin : gen_mfip_id
+  418|     mfip_id = 4'd0;
+  419| 
+  420|     for (int i = 14; i >= 0; i--) begin
+   ...
+  424|     end
+  425|   end
+   ...
+  447|   assign debug_cause_o = debug_cause_q;
+   ...
+  453|   always_comb begin
+   ...
+  460|     csr_restore_mret_id_o = 1'b0;
+  461|     csr_restore_dret_id_o = 1'b0;
+  462|     csr_save_cause_o      = 1'b0;
+   ...
+  469|     pc_mux_o               = PC_BOOT;
+   ...
+  473|     exc_pc_mux_o           = EXC_PC_IRQ;
+   ...
+  478|     ctrl_busy_o            = 1'b1;
+  479| 
+  480|     halt_if                = 1'b0;
+  481|     retain_id              = 1'b0;
+  482|     flush_id               = 1'b0;
+  483| 
+  484|     debug_csr_save_o       = 1'b0;
+  485|     debug_mode_d           = debug_mode_q;
+  486|     debug_mode_entering_o  = 1'b0;
+  487|     nmi_mode_d             = nmi_mode_q;
+   ...
+  840|     if (~instr_exec_i) begin
+  841|       // Hold halt_if high when instr_exec_i is low to stop accepting instructions from the IF stage
+  842|       halt_if = 1'b1;
+  843|     end
+  844|   end
+  845| 
+  846|   assign flush_id_o = flush_id;
+  847| 
+  848|   // signal to CSR when in debug mode
+  849|   assign debug_mode_o = debug_mode_q;
+  850| 
+  851|   // signal to CSR when in an NMI handler (for nested exception handling)
+  852|   assign nmi_mode_o = nmi_mode_q;
+   ...
+  861|   assign stall = stall_id_i | stall_wb_i;
+  862| 
+  863|   // signal to IF stage that ID stage is ready for next instr
+  864|   assign id_in_ready_o = ~stall & ~halt_if & ~retain_id;
+   ...
+  871|   assign instr_valid_clear_o = ~(stall | retain_id) | flush_id;
+   ...
+  940|     logic rvfi_flush_next;
+  941| 
+  942|     assign rvfi_flush_next = ctrl_fsm_ns == FLUSH;
+== rtl/ibex_core.sv
+   85|   output logic                         dummy_instr_wb_o,
+   86|   output logic [4:0]                   rf_raddr_a_o,
+   87|   output logic [4:0]                   rf_raddr_b_o,
+   88|   output logic [4:0]                   rf_waddr_wb_o,
+   89|   output logic                         rf_we_wb_o,
+   ...
+  173|   output ibex_mubi_t                   core_busy_o
+   ...
+  261|   logic        rf_we_lsu;
+   ...
+  298|   logic [31:0] csr_wdata;
+   ...
+  322|   logic        instr_exec;
+   ...
+  413|         assign core_busy_o[i] =  |busy_bits_buf[i*NumBusySignals +: NumBusySignals];
+  414|       end else begin : g_neg
+  415|         assign core_busy_o[i] = ~|busy_bits_buf[i*NumBusySignals +: NumBusySignals];
+   ...
+  540|     assign instr_exec      = fetch_enable_i == IbexMuBiOn;
+   ...
+  875|     assign rf_we_lsu     = lsu_rdata_valid   & (outstanding_load_wb  | expecting_load_resp_id);
+   ...
+  897|   assign dummy_instr_wb_o = dummy_instr_wb;
+  898|   assign rf_raddr_a_o     = rf_raddr_a;
+  899|   assign rf_waddr_wb_o    = rf_waddr_wb;
+  900|   assign rf_we_wb_o       = rf_we_wb;
+   ...
+ 1051|   assign csr_wdata  = alu_operand_a_ex;
+   ...
+ 1175|     logic [31:0]           pc_if_inc;
+ 1176|     logic [PMP_ADDR_MSB:0] pmp_req_addr [PMPNumChan];
+ 1177|     pmp_req_e              pmp_req_type [PMPNumChan];
+ 1178|     priv_lvl_e             pmp_priv_lvl [PMPNumChan];
+ 1179| 
+ 1180|     assign pc_if_inc            = pc_if + 32'd2;
+ 1181|     assign pmp_req_addr[PMP_I]  = {2'b00, pc_if};
+ 1182|     assign pmp_req_type[PMP_I]  = PMP_ACC_EXEC;
+ 1183|     assign pmp_priv_lvl[PMP_I]  = priv_mode_id;
+ 1184|     assign pmp_req_addr[PMP_I2] = {2'b00, pc_if_inc};
+ 1185|     assign pmp_req_type[PMP_I2] = PMP_ACC_EXEC;
+ 1186|     assign pmp_priv_lvl[PMP_I2] = priv_mode_id;
+ 1187|     assign pmp_req_addr[PMP_D]  = {2'b00, data_addr_o[31:0]};
+ 1188|     assign pmp_req_type[PMP_D]  = data_we_o ? PMP_ACC_WRITE : PMP_ACC_READ;
+ 1189|     assign pmp_priv_lvl[PMP_D]  = priv_mode_lsu;
+   ...
+ 1233|   localparam int RVFI_STAGES = WritebackStage ? 2 : 1;
+   ...
+ 1289|   logic        rvfi_trap_id;
+ 1290|   logic        rvfi_trap_wb;
+ 1291|   logic        rvfi_irq_valid;
+ 1292|   logic [63:0] rvfi_stage_order_d;
+ 1293|   logic        rvfi_id_done;
+ 1294|   logic        rvfi_wb_done;
+   ...
+ 1328|   logic        rvfi_stage_valid_d   [RVFI_STAGES];
+   ...
+ 1398|   assign rvfi_id_done = instr_id_done | (id_stage_i.controller_i.rvfi_flush_next &
+ 1399|                                          id_stage_i.controller_i.id_exception_o);
+   ...
+ 1410|     assign rvfi_stage_valid_d[0] = (rvfi_id_done & ~dummy_instr_id) |
+ 1411|                                    (rvfi_stage_valid[0] & ~rvfi_wb_done);
+   ...
+ 1431|     assign rvfi_trap_id = id_stage_i.controller_i.id_exception_o &
+ 1432|       ~(id_stage_i.ebrk_insn & id_stage_i.controller_i.ebreak_into_debug);
+ 1433| 
+ 1434|     assign rvfi_trap_wb = id_stage_i.controller_i.exc_req_lsu;
+ 1435|     // WB is instantly done in the tracking pipeline when a trap is progress through the pipeline
+ 1436|     assign rvfi_wb_done = rvfi_stage_valid[0] & (instr_done_wb | rvfi_stage_trap[0]);
+== rtl/ibex_counter.sv
+    6|   parameter int CounterWidth = 32,
+   ...
+   19|   output logic [63:0] counter_val_o,
+   20|   output logic [63:0] counter_val_upd_o
+   21| );
+   22| 
+   23|   logic [63:0]             counter;
+   24|   logic [CounterWidth-1:0] counter_upd;
+   ...
+   30|   assign counter_upd = counter[CounterWidth-1:0] + {{CounterWidth - 1{1'b0}}, 1'b1};
+   ...
+   62|   logic [CounterWidth-1:0] counter_q;
+   ...
+   76|     always_ff @(posedge clk_i or negedge rst_ni) begin
+   77|       if (!rst_ni) begin
+   78|         counter_q <= '0;
+   79|       end else begin
+   80|         counter_q <= counter_d;
+   81|       end
+   ...
+   89|     assign counter[CounterWidth-1:0]           = counter_q;
+   90|     assign counter[63:CounterWidth]            = '0;
+   ...
+  100|     assign counter           = counter_q;
+  101| 
+  102|     if (ProvideValUpd) begin : g_counter_val_upd_o
+  103|       assign counter_val_upd_o = counter_upd;
+   ...
+  109|   assign counter_val_o = counter;
+== rtl/ibex_cs_registers.sv
+   13|   parameter bit                     DbgTriggerEn                = 0,
+   ...
+   19|   parameter int unsigned            MHPMCounterNum              = 10,
+   20|   parameter int unsigned            MHPMCounterWidth            = 40,
+   21|   parameter bit                     PMPEnable                   = 0,
+   ...
+   31|   parameter logic [31:0]            CsrMvendorId                = 32'b0,
+   32|   // mimpid: encoding of processor implementation version
+   33|   parameter logic [31:0]            CsrMimpId                   = 32'b0
+   ...
+   83|   output logic                 debug_single_step_o,
+   84|   output logic                 debug_ebreakm_o,
+   85|   output logic                 debug_ebreaku_o,
+   86|   output logic                 trigger_match_o,
+   ...
+  293|   logic        csr_we_int;
+   ...
+  839|   assign csr_we_int  = csr_wr & csr_op_en_i & ~illegal_csr_insn_o;
+   ...
+  851|   assign debug_single_step_o = dcsr_q.step;
+   ...
+ 1447|     logic                     tmatch_control_d;
+   ...
+ 1451|     logic                     selected_tmatch_control;
+   ...
+ 1476|     assign tmatch_control_d = csr_wdata_int[2];
+   ...
+ 1527|       assign selected_tmatch_control = tmatch_control_q[tselect_q];
+   ...
+ 1561|     assign trigger_match_o = |trigger_match;
+== rtl/ibex_icache.sv
+   16|   parameter int unsigned BusSizeECC      = BUS_SIZE,
+   17|   parameter int unsigned TagSizeECC      = IC_TAG_SIZE,
+   ...
+   35|   output logic                           valid_o,
+   36|   output logic [31:0]                    rdata_o,
+   37|   output logic [31:0]                    addr_o,
+   38|   output logic                           err_o,
+   ...
+   66|   output logic                           busy_o,
+   ...
+   71|   localparam int unsigned NUM_FB        = 4;
+   ...
+  102|   logic [TagSizeECC-1:0]                  tag_rdata_ic1  [IC_NUM_WAYS];
+  103|   logic [LineSizeECC-1:0]                 data_rdata_ic1 [IC_NUM_WAYS];
+  104|   logic [LineSizeECC-1:0]                 hit_data_ecc_ic1;
+  105|   logic [IC_LINE_SIZE-1:0]                hit_data_ic1;
+  106|   logic                                   lookup_valid_ic1;
+  107|   logic [ADDR_W-1:IC_INDEX_HI+1]          lookup_addr_ic1;
+  108|   logic [IC_NUM_WAYS-1:0]                 tag_match_ic1;
+  109|   logic                                   tag_hit_ic1;
+   ...
+  114|   logic                                   ecc_err_ic1;
+   ...
+  130|   logic [NUM_FB-1:0]                      fill_hit_ic1, fill_hit_d, fill_hit_q;
+   ...
+  135|   logic [NUM_FB-1:0]                      fill_rvd_done;
+   ...
+  139|   logic [NUM_FB-1:0]                      fill_out_done;
+  140|   logic [NUM_FB-1:0]                      fill_ext_req, fill_rvd_exp, fill_ram_req, fill_out_req;
+  141|   logic [NUM_FB-1:0]                      fill_data_sel, fill_data_reg;
+  142|   logic [NUM_FB-1:0]                      fill_data_hit, fill_data_rvd;
+  143|   logic [NUM_FB-1:0][IC_LINE_BEATS_W-1:0] fill_ext_off, fill_rvd_off;
+  144|   logic [NUM_FB-1:0][IC_LINE_BEATS_W:0]   fill_ext_beat, fill_rvd_beat;
+  145|   logic [NUM_FB-1:0]                      fill_ext_arb, fill_ram_arb, fill_out_arb;
+  146|   logic [NUM_FB-1:0]                      fill_rvd_arb;
+   ...
+  166|   logic                                   skid_complete_instr;
+  167|   logic                                   skid_ready;
+  168|   logic                                   output_compressed;
+   ...
+  173|   logic                                   addr_incr_two;
+  174|   logic                                   output_addr_en;
+  175|   logic [ADDR_W-1:1]                      output_addr_incr;
+  176|   logic [ADDR_W-1:1]                      output_addr_d, output_addr_q;
+  177|   logic [15:0]                            output_data_lo, output_data_hi;
+  178|   logic                                   data_valid, output_ready;
+  179|   logic [IC_LINE_SIZE-1:0]                line_data;
+  180|   logic [IC_LINE_BEATS-1:0]               line_err;
+  181|   logic [31:0]                            line_data_muxed;
+  182|   logic                                   line_err_muxed;
+  183|   logic [31:0]                            output_data;
+  184|   logic                                   output_err;
+   ...
+  198|   logic                  inval_active;
+   ...
+  321|   assign tag_rdata_ic1   = ic_tag_rdata_i;
+   ...
+  330|   assign data_rdata_ic1  = ic_data_rdata_i;
+   ...
+  365|     assign tag_match_ic1[way]   = (tag_rdata_ic1[way][IC_TAG_SIZE-1:0] ==
+  366|                                    {1'b1,lookup_addr_ic1[ADDR_W-1:IC_INDEX_HI+1]});
+   ...
+  370|   assign tag_hit_ic1 = |tag_match_ic1;
+   ...
+  406|     logic [IC_NUM_WAYS-1:0]     tag_err_ic1;
+   ...
+  428|       assign tag_err_ic1[way] = |tag_err_bank_ic1;
+   ...
+  441|       assign hit_data_ic1[bank*BUS_SIZE+:BUS_SIZE] =
+  442|           hit_data_ecc_ic1[bank*BusSizeECC+:BUS_SIZE];
+   ...
+  451|     assign ecc_err_ic1 = lookup_valid_ic1 & (((|data_err_ic1) & tag_hit_ic1) | (|tag_err_ic1));
+   ...
+  614|     assign fill_hit_ic1[fb]    = lookup_valid_ic1 & fill_in_ic1[fb] & tag_hit_ic1 & ~ecc_err_ic1;
+   ...
+  643|     assign fill_rvd_exp[fb]    = fill_busy_q[fb] & ~fill_rvd_done[fb];
+   ...
+  649|     assign fill_rvd_done[fb]   = (fill_ext_done_q[fb] & ~fill_ext_hold_q[fb]) &
+  650|                                  (fill_rvd_cnt_q[fb] == fill_ext_cnt_q[fb]);
+   ...
+  674|     assign fill_out_done[fb]   = fill_out_cnt_q[fb][IC_LINE_BEATS_W];
+   ...
+  712|     assign fill_data_sel[fb]   = ~|(fill_busy_q & ~fill_out_done & ~fill_stale_q &
+  713|                                     fill_older_q[fb]);
+  714|     // Arbitrate the request which has data available to send, and is the oldest outstanding
+  715|     assign fill_out_arb[fb]    = fill_out_req[fb] & fill_data_sel[fb];
+  716|     // Assign incoming rvalid data to the oldest fill buffer expecting it
+  717|     assign fill_rvd_arb[fb]    = instr_rvalid_i & fill_rvd_exp[fb] &
+  718|                                  ~|(fill_rvd_exp & fill_older_q[fb]);
+   ...
+  732|     assign fill_data_hit[fb]   = fill_busy_q[fb] & fill_hit_ic1[fb] & fill_data_sel[fb];
+   ...
+  910|   assign line_data = |fill_data_hit ? hit_data_ic1 : fill_out_data;
+  911|   assign line_err  = |fill_data_hit ? {IC_LINE_BEATS{1'b0}} : fill_out_err;
+   ...
+  928|   assign output_data = |fill_data_rvd ? instr_rdata_i : line_data_muxed;
+  929|   assign output_err  = |fill_data_rvd ? instr_err_i   : line_err_muxed;
+   ...
+  934|   assign data_valid = |fill_out_arb;
+   ...
+  962|   assign skid_complete_instr = skid_valid_q & ((skid_data_q[1:0] != 2'b11) | skid_err_q);
+   ...
+  969|   assign output_compressed = (rdata_o[1:0] != 2'b11);
+   ...
+ 1002|   assign output_addr_en = branch_i | (ready_i & valid_o);
+ 1003| 
+ 1004|   // Increment the address by two every time a compressed instruction is popped
+ 1005|   assign addr_incr_two = output_compressed & ~err_o;
+ 1006| 
+ 1007|   // Next IF stage PC
+ 1008|   assign output_addr_incr = (output_addr_q[31:1] +
+ 1009|                              // Increment address by 4 or 2
+ 1010|                              {29'd0, ~addr_incr_two, addr_incr_two});
+ 1011| 
+ 1012|   // Redirect the address on branches
+ 1013|   assign output_addr_d = branch_i ? addr_i[31:1] : output_addr_incr;
+   ...
+ 1057|   assign valid_o     = output_valid;
+ 1058|   assign rdata_o     = {output_data_hi, (skid_valid_q ? skid_data_q : output_data_lo)};
+ 1059|   assign addr_o      = {output_addr_q, 1'b0};
+ 1060|   assign err_o       = (skid_valid_q & skid_err_q) | (~skid_complete_instr & output_err);
+   ...
+ 1138|   assign inval_active = inval_state_q != IDLE;
+   ...
+ 1170|   assign busy_o = inval_active | (|(fill_busy_q & ~fill_rvd_done));
+== rtl/ibex_id_stage.sv
+   25|   parameter bit               BranchTargetALU = 0,
+   26|   parameter bit               WritebackStage  = 0,
+   27|   parameter bit               BranchPredictor = 0,
+   ...
+   44|   output logic                      instr_first_cycle_id_o,
+   ...
+   57|   output logic [31:0]               nt_branch_addr_o,
+   ...
+   85|   output logic                      mult_en_ex_o,
+   86|   output logic                      div_en_ex_o,
+   87|   output logic                      mult_sel_ex_o,
+   88|   output logic                      div_sel_ex_o,
+   89|   output ibex_pkg::md_op_e          multdiv_operator_ex_o,
+   90|   output logic  [1:0]               multdiv_signed_mode_ex_o,
+   91|   output logic [31:0]               multdiv_operand_a_ex_o,
+   92|   output logic [31:0]               multdiv_operand_b_ex_o,
+   93|   output logic                      multdiv_ready_id_o,
+   ...
+   99|   output logic                      csr_op_en_o,
+   ...
+  113|   output logic                      lsu_req_o,
+  114|   output logic                      lsu_we_o,
+   ...
+  168|   output logic                      rf_we_id_o,
+   ...
+  177|   output  logic                     en_wb_o,
+  178|   output  ibex_pkg::wb_instr_type_e instr_type_wb_o,
+   ...
+  192|   output logic                      instr_id_done_o
+   ...
+  199|   logic        illegal_dret_insn;
+   ...
+  211|   logic        branch_set, branch_set_raw, branch_set_raw_d;
+  212|   logic        branch_jump_set_done_q, branch_jump_set_done_d;
+  213|   logic        branch_not_set;
+  214|   logic        branch_taken;
+  215|   logic        jump_in_dec;
+  216|   logic        jump_set_dec;
+  217|   logic        jump_set, jump_set_raw;
+  218| 
+  219|   logic        instr_first_cycle;
+  220|   logic        instr_executing_spec;
+  221|   logic        instr_executing;
+  222|   logic        instr_done;
+  223|   logic        controller_run;
+  224|   logic        stall_ld_hz;
+  225|   logic        stall_mem;
+   ...
+  229|   logic        stall_id;
+  230|   logic        stall_wb;
+  231|   logic        flush_id;
+  232|   logic        multicycle_done;
+  233| 
+  234|   logic        mem_resp_intg_err;
+   ...
+  281|   logic        div_en_id, div_en_dec;   // use integer division or reminder
+  282|   logic        multdiv_en_dec;
+   ...
+  291|   logic        data_req_allowed;
+  292| 
+  293|   // CSR control
+  294|   logic        no_flush_csr_addr;
+  295|   logic        csr_pipe_flush;
+   ...
+  421|   assign rf_we_id_o = rf_we_raw & instr_executing & ~illegal_csr_insn_i;
+   ...
+  524|   assign no_flush_csr_addr = csr_addr_o inside {CSR_MSCRATCH, CSR_MEPC};
+  525| 
+  526|   assign csr_pipe_flush = (csr_op_en_o == 1)                                         &&
+  527|                           (csr_op_o inside {CSR_OP_WRITE, CSR_OP_SET, CSR_OP_CLEAR}) &&
+  528|                           !no_flush_csr_addr;
+   ...
+  535|   assign illegal_dret_insn  = dret_insn_dec & ~debug_mode_o;
+   ...
+  544|   assign mem_resp_intg_err = lsu_load_resp_intg_err_i | lsu_store_resp_intg_err_i;
+   ...
+  551|     .clk_i (clk_i),
+   ...
+  640|   assign multdiv_en_dec   = mult_en_dec | div_en_dec;
+   ...
+  644|   assign div_en_id       = instr_executing ? div_en_dec                      : 1'b0;
+  645| 
+  646|   assign lsu_req_o               = lsu_req;
+  647|   assign lsu_we_o                = lsu_we;
+   ...
+  655|   assign csr_op_en_o             = csr_access_o & instr_executing & instr_id_done_o;
+   ...
+  661|   assign mult_en_ex_o                = mult_en_id;
+  662|   assign div_en_ex_o                 = div_en_id;
+  663| 
+  664|   assign multdiv_operator_ex_o       = multdiv_operator;
+  665|   assign multdiv_signed_mode_ex_o    = multdiv_signed_mode;
+   ...
+  694|     assign branch_set_raw      = (BranchTargetALU && !data_ind_timing_i) ? branch_set_raw_d :
+  695|                                                                            branch_set_raw_q;
+   ...
+  718|   assign jump_set        = jump_set_raw        & ~branch_jump_set_done_q;
+  719|   assign branch_set      = branch_set_raw      & ~branch_jump_set_done_q;
+   ...
+  735|     assign branch_taken = ~data_ind_timing_i | branch_taken_q;
+   ...
+  758|     assign nt_branch_addr_o = 32'd0;
+   ...
+  873|   assign multdiv_ready_id_o = ready_wb_i;
+   ...
+  880|   assign stall_id = stall_ld_hz | stall_mem | stall_multdiv | stall_jump | stall_branch |
+  881|                       stall_alu;
+   ...
+  889|   assign instr_done = ~stall_id & ~flush_id & instr_executing;
+   ...
+  893|   assign instr_first_cycle      = instr_valid_i & (id_fsm_q == FIRST_CYCLE);
+  894|   // Used by RVFI to know when to capture register read data
+  895|   // Used by ALU to access RS3 if ternary instruction.
+  896|   assign instr_first_cycle_id_o = instr_first_cycle;
+   ...
+  903|     logic rf_rd_a_hz;
+  904|     logic rf_rd_b_hz;
+  905| 
+  906|     logic outstanding_memory_access;
+  907| 
+  908|     logic instr_kill;
+  909| 
+  910|     assign multicycle_done = lsu_req_dec ? ~stall_mem : ex_valid_i;
+  911| 
+  912|     // Is a memory access ongoing that isn't finishing this cycle
+  913|     assign outstanding_memory_access = (outstanding_load_wb_i | outstanding_store_wb_i) &
+  914|                                        ~lsu_resp_valid_i;
+  915| 
+  916|     // Can start a new memory access if any previous one has finished or is finishing
+  917|     assign data_req_allowed = ~outstanding_memory_access;
+   ...
+  927|     assign instr_kill = instr_fetch_err_i |
+  928|                         wb_exception      |
+  929|                         id_exception      |
+  930|                         ~controller_run;
+   ...
+  948|     assign instr_executing_spec = instr_valid_i      &
+  949|                                   ~instr_fetch_err_i &
+  950|                                   controller_run     &
+  951|                                   ~stall_ld_hz;
+   ...
+  971|     assign stall_mem = instr_valid_i &
+  972|                        (outstanding_memory_access | (lsu_req_dec & ~lsu_req_done_i));
+   ...
+  987|     assign rf_rd_a_hz = rf_rd_a_wb_match & rf_ren_a;
+  988|     assign rf_rd_b_hz = rf_rd_b_wb_match & rf_ren_b;
+   ...
+  996|     assign stall_ld_hz = outstanding_load_wb_i & (rf_rd_a_hz | rf_rd_b_hz);
+  997| 
+  998|     assign instr_type_wb_o = ~lsu_req_dec ? WB_INSTR_OTHER :
+  999|                               lsu_we      ? WB_INSTR_STORE :
+ 1000|                                             WB_INSTR_LOAD;
+ 1001| 
+ 1002|     assign instr_id_done_o = en_wb_o & ready_wb_i;
+ 1003| 
+ 1004|     // Stall ID/EX as instruction in ID/EX cannot proceed to writeback yet
+ 1005|     assign stall_wb = en_wb_o & ~ready_wb_i;
+   ...
+ 1085|   assign en_wb_o = instr_done;
+== rtl/ibex_if_stage.sv
+   17|   parameter int unsigned DmHaltAddr        = 32'h1A110800,
+   18|   parameter int unsigned DmExceptionAddr   = 32'h1A110808,
+   ...
+   30|   parameter bit          BranchPredictor   = 1'b0,
+   ...
+  125|   output logic                        if_busy_o                 // IF stage is busy fetching instr
+   ...
+  129|   logic              instr_new_id_d, instr_new_id_q;
+  130| 
+  131|   logic              instr_err, instr_intg_err;
+   ...
+  135|   logic              branch_req;
+   ...
+  139|   logic              prefetch_branch;
+   ...
+  143|   logic              fetch_valid;
+  144|   logic              fetch_ready;
+   ...
+  155|   logic              if_instr_valid;
+  156|   logic       [31:0] if_instr_rdata;
+  157|   logic       [31:0] if_instr_addr;
+  158|   logic              if_instr_bus_err;
+  159|   logic              if_instr_pmp_err;
+  160|   logic              if_instr_err;
+   ...
+  165|   logic              if_id_pipe_reg_we; // IF-ID pipeline reg write enable
+  166| 
+  167|   // Dummy instruction signals
+  168|   logic              stall_dummy_instr;
+  169|   logic [31:0]       instr_out;
+  170|   logic              instr_is_compressed_out;
+  171|   instr_exp_e        instr_gets_expanded_out;
+  172|   logic              illegal_c_instr_out;
+  173|   logic              instr_err_out;
+  174| 
+  175|   logic              predict_branch_taken;
+   ...
+  180|   ibex_pkg::pc_sel_e pc_mux_internal;
+   ...
+  211|   assign pc_mux_internal =
+  212|     (BranchPredictor && predict_branch_taken && !pc_set_i) ? PC_BP : pc_mux_i;
+   ...
+  250|     assign instr_intg_err = |ecc_err;
+   ...
+  255|   assign instr_err        = instr_intg_err | instr_bus_err_i;
+   ...
+  261|   assign prefetch_branch = branch_req | nt_branch_mispredict_i;
+   ...
+  266|   assign fetch_valid = fetch_valid_raw & ~nt_branch_mispredict_i;
+   ...
+  389|   assign branch_req  = pc_set_i | predict_branch_taken;
+  390| 
+  391|   assign pc_if_o     = if_instr_addr;
+  392|   assign if_busy_o   = prefetch_busy;
+   ...
+  401|   assign if_instr_err = if_instr_bus_err | if_instr_pmp_err;
+   ...
+  449|     assign instr_out               = insert_dummy_instr ? dummy_instr_data : instr_decompressed;
+  450|     assign instr_is_compressed_out = insert_dummy_instr ? 1'b0 : instr_is_compressed;
+  451|     assign instr_gets_expanded_out = insert_dummy_instr ? INSTR_NOT_EXPANDED : instr_gets_expanded;
+  452|     assign illegal_c_instr_out     = insert_dummy_instr ? 1'b0 : illegal_c_insn;
+  453|     assign instr_err_out           = insert_dummy_instr ? 1'b0 : if_instr_err;
+   ...
+  458|     assign stall_dummy_instr = insert_dummy_instr;
+   ...
+  493|   assign instr_new_id_d   = if_instr_valid & id_in_ready_i;
+   ...
+  510|   assign if_id_pipe_reg_we = instr_new_id_d;
+   ...
+  697|     assign predict_branch_taken = 1'b0;
+  698|     assign predict_branch_pc    = 32'b0;
+  699| 
+  700|     assign if_instr_valid = fetch_valid;
+  701|     assign if_instr_rdata = fetch_rdata;
+  702|     assign if_instr_addr  = fetch_addr;
+  703|     assign if_instr_bus_err = fetch_err;
+  704|     assign fetch_ready = id_in_ready_i & ~stall_dummy_instr &
+  705|                          !(instr_gets_expanded == INSTR_EXPANDED);
+== rtl/ibex_load_store_unit.sv
+   31|   output logic [31:0]             data_addr_o,
+   32|   output logic                    data_we_o,
+   ...
+   43|   output logic [31:0]  lsu_rdata_o,          // requested data                   -> to ID/EX
+   44|   output logic         lsu_rdata_valid_o,
+   ...
+   51|   output logic [31:0]  addr_last_o,          // address of last transaction      -> to controller
+   ...
+   62|   output logic         load_err_o,
+   63|   output logic         load_resp_intg_err_o,
+   64|   output logic         store_err_o,
+   65|   output logic         store_resp_intg_err_o,
+   66| 
+   67|   output logic         busy_o,
+   ...
+   73|   logic [31:0]  data_addr;
+   74|   logic [31:0]  data_addr_w_aligned;
+   75|   logic [31:0]  addr_last_q, addr_last_d;
+   ...
+   86|   logic [1:0]   data_offset;   // mux control for data to be written to memory
+   ...
+  102|   logic         data_intg_err, data_or_pmp_err;
+   ...
+  111|   assign data_addr   = adder_result_ex_i;
+  112|   assign data_offset = data_addr[1:0];
+   ...
+  217|   assign addr_last_d = addr_incr_req_o ? data_addr_w_aligned : data_addr;
+   ...
+  352|     assign data_intg_err = |ecc_err;
+   ...
+  508|   assign data_or_pmp_err    = lsu_err_q | data_bus_err_i | pmp_err_q;
+  509|   assign lsu_resp_valid_o   = (data_rvalid_i | pmp_err_q) & (ls_fsm_cs == IDLE);
+  510|   assign lsu_rdata_valid_o  =
+  511|     (ls_fsm_cs == IDLE) & data_rvalid_i & ~data_or_pmp_err & ~data_we_q & ~data_intg_err;
+  512| 
+  513|   // output to register file
+  514|   assign lsu_rdata_o = data_rdata_ext;
+  515| 
+  516|   // output data address must be word aligned
+  517|   assign data_addr_w_aligned = {data_addr[31:2], 2'b00};
+  518| 
+  519|   // output to data interface
+  520|   assign data_addr_o   = data_addr_w_aligned;
+  521|   assign data_we_o     = lsu_we_i;
+   ...
+  539|   assign addr_last_o   = addr_last_q;
+  540| 
+  541|   // Signal a load or store error depending on the transaction type outstanding
+  542|   assign load_err_o      = data_or_pmp_err & ~data_we_q & lsu_resp_valid_o;
+  543|   assign store_err_o     = data_or_pmp_err &  data_we_q & lsu_resp_valid_o;
+   ...
+  552|   assign load_resp_intg_err_o  = data_intg_err & data_rvalid_i & ~data_we_q;
+  553|   assign store_resp_intg_err_o = data_intg_err & data_rvalid_i & data_we_q;
+  554| 
+  555|   assign busy_o = (ls_fsm_cs != IDLE);
+== rtl/ibex_pmp.sv
+    8|   parameter int unsigned DmBaseAddr     = 32'h1A110000,
+    9|   parameter int unsigned DmAddrMask     = 32'h00000FFF,
+   10|   // Granularity of NAPOT access,
+   11|   // 0 = No restriction, 1 = 8 byte, 2 = 16 byte, 3 = 32 byte, etc.
+   12|   parameter int unsigned PMPGranularity = 0,
+   ...
+   16|   parameter int unsigned PMPNumRegions  = 4
+== rtl/ibex_register_file_ff.sv
+   19|   parameter logic [DataWidth-1:0] WordZeroVal       = '0
+   ...
+   48|   localparam int unsigned NUM_WORDS  = 2**ADDR_WIDTH;
+   ...
+  111|     logic                 we_r0_dummy;
+   ...
+  115|     assign we_r0_dummy = we_a_i & dummy_instr_wb_i;
+== rtl/ibex_top.sv
+  187|   logic                        clock_en;
+   ...
+  244|     assign clock_en = (core_busy_q != IbexMuBiOff) | debug_req_i | irq_pending | irq_nm_i;
+== rtl/ibex_wb_stage.sv
+   31|   output logic                     ready_wb_o,
+   32|   output logic                     rf_write_wb_o,
+   33|   output logic                     outstanding_load_wb_o,
+   34|   output logic                     outstanding_store_wb_o,
+   ...
+   38|   output logic                     perf_instr_ret_wb_spec_o,
+   ...
+   50|   output logic [31:0]              rf_wdata_fwd_wb_o,
+   51| 
+   52|   output logic [4:0]               rf_waddr_wb_o,
+   53|   output logic [31:0]              rf_wdata_wb_o,
+   54|   output logic                     rf_we_wb_o,
+   55| 
+   56|   output logic                     dummy_instr_wb_o,
+   ...
+   61|   output logic                     instr_done_wb_o
+   ...
+   68|   logic [31:0] rf_wdata_wb_mux    [2];
+   69|   logic [1:0]  rf_wdata_wb_mux_we;
+   ...
+   76|     logic           wb_done;
+   ...
+   84|     logic           wb_valid_d;
+   ...
+   88|     assign wb_valid_d = (en_wb_i & ready_wb_o) | (wb_valid_q & ~wb_done);
+   ...
+   93|     assign wb_done = (wb_instr_type_q == WB_INSTR_OTHER) | lsu_resp_valid_i;
+   ...
+  137|     assign rf_waddr_wb_o         = rf_waddr_wb_q;
+  138|     assign rf_wdata_wb_mux[0]    = rf_wdata_wb_q;
+  139|     assign rf_wdata_wb_mux_we[0] = rf_we_wb_q & wb_valid_q;
+  140| 
+  141|     assign ready_wb_o = ~wb_valid_q | wb_done;
+   ...
+  145|     assign rf_write_wb_o = wb_valid_q & (rf_we_wb_q | (wb_instr_type_q == WB_INSTR_LOAD));
+  146| 
+  147|     assign outstanding_load_wb_o  = wb_valid_q & (wb_instr_type_q == WB_INSTR_LOAD);
+  148|     assign outstanding_store_wb_o = wb_valid_q & (wb_instr_type_q == WB_INSTR_STORE);
+   ...
+  152|     assign instr_done_wb_o = wb_valid_q & wb_done;
+   ...
+  158|     assign perf_instr_ret_wb_spec_o            = wb_count_q;
+   ...
+  167|     assign rf_wdata_fwd_wb_o = rf_wdata_wb_q;
+  168| 
+  169|     assign rf_wdata_wb_mux_we[1] = rf_we_lsu_i;
+   ...
+  190|       assign dummy_instr_wb_o = dummy_instr_wb_q;
+   ...
+  241|   assign rf_wdata_wb_mux[1] = rf_wdata_lsu_i;
+   ...
+  245|   assign rf_wdata_wb_o = ({32{rf_wdata_wb_mux_we[0]}} & rf_wdata_wb_mux[0]) |
+  246|                          ({32{rf_wdata_wb_mux_we[1]}} & rf_wdata_wb_mux[1]);
+  247|   assign rf_we_wb_o    = |rf_wdata_wb_mux_we;

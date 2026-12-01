@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 1176,
+ "op": "and_or",
+ "start": 74,
+ "end": 75,
+ "new": "&",
+ "before": "        invbutterfly_result = invbutterfly_result & butterfly_mask_not[2] |",
+ "id": "m089",
+ "after": "        invbutterfly_result = invbutterfly_result & butterfly_mask_not[2] &",
+ "status": "survived"
+}

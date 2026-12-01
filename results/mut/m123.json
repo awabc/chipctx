@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 1028,
+ "op": "and_or",
+ "start": 48,
+ "end": 49,
+ "new": "|",
+ "before": "    assign instr_executing_spec = instr_valid_i & ~instr_fetch_err_i & controller_run;",
+ "id": "m123",
+ "after": "    assign instr_executing_spec = instr_valid_i | ~instr_fetch_err_i & controller_run;",
+ "status": "survived"
+}

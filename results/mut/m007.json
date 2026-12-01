@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_prefetch_buffer.sv",
+ "line": 203,
+ "op": "eq_ne",
+ "start": 10,
+ "end": 12,
+ "new": "!=",
+ "before": "    if (i == 0) begin : g_req0",
+ "id": "m007",
+ "after": "    if (i != 0) begin : g_req0",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": 13,
+  "expected": [
+   "x",
+   2,
+   1277952
+  ],
+  "got": [
+   "x",
+   27,
+   0
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

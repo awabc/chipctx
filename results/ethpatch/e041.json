@@ -1,0 +1,71 @@
+{
+ "id": "e041",
+ "op": "eq_ne",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 23,
+  "input_divergence_edge": 3130,
+  "checked_through": 63,
+  "patched_units": 1,
+  "changed_values": 2346,
+  "runs": 4633,
+  "seconds": 3.8
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.4
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    23
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 271,
+  "seconds": 1.9
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    23
+   ],
+   [
+    "rx_error_bad_frame",
+    24
+   ],
+   [
+    "rx_error_bad_frame",
+    27
+   ]
+  ],
+  "symptom_edge": 23,
+  "input_divergence_edge": 3130,
+  "checked_through": 63,
+  "patched_units": 1,
+  "changed_values": 0,
+  "runs": 32,
+  "seconds": 2.2
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    23
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 271,
+  "seconds": 1.8
+ },
+ "wrong_edit": "end else if (xgmii_rxc[4] != XGMII_START) begin"
+}

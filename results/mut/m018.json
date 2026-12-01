@@ -1,0 +1,19 @@
+{
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 771,
+ "op": "neg_if",
+ "start": 17,
+ "end": 32,
+ "new": "!(instr_executing)",
+ "before": "    end else if (instr_executing) begin",
+ "id": "m018",
+ "after": "    end else if (!(instr_executing)) begin",
+ "status": "killed_nosymptom",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": null,
+  "expected": null,
+  "got": null
+ }
+}

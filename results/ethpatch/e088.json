@@ -1,0 +1,71 @@
+{
+ "id": "e088",
+ "op": "neg_if",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 311,
+  "input_divergence_edge": 3130,
+  "checked_through": 351,
+  "patched_units": 1,
+  "changed_values": 428,
+  "runs": 959,
+  "seconds": 3.3
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.4
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    311
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 106,
+  "seconds": 2.9
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    311
+   ],
+   [
+    "rx_error_bad_frame",
+    312
+   ],
+   [
+    "rx_fifo_bad_frame",
+    313
+   ]
+  ],
+  "symptom_edge": 311,
+  "input_divergence_edge": 3130,
+  "checked_through": 351,
+  "patched_units": 1,
+  "changed_values": 12,
+  "runs": 566,
+  "seconds": 2.7
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_error_bad_frame",
+    311
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 94,
+  "seconds": 2.3
+ },
+ "wrong_edit": "line 300: reset_crc = 1'b1;"
+}

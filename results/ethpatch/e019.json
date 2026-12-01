@@ -1,0 +1,67 @@
+{
+ "id": "e019",
+ "op": "neg_if",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 191,
+  "input_divergence_edge": 3130,
+  "checked_through": 231,
+  "patched_units": 1,
+  "changed_values": 125,
+  "runs": 192,
+  "seconds": 1.8
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.3
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "tx_error_underflow",
+    191
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 5,
+  "seconds": 1.5
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "tx_error_underflow",
+    191
+   ],
+   [
+    "tx_error_underflow",
+    192
+   ]
+  ],
+  "symptom_edge": 191,
+  "input_divergence_edge": 3130,
+  "checked_through": 231,
+  "patched_units": 1,
+  "changed_values": 211,
+  "runs": 112,
+  "seconds": 1.8
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "tx_error_underflow",
+    191
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 170,
+  "seconds": 1.4
+ },
+ "wrong_edit": "line 180: tx_sync_reg_2 <= 1'b1;"
+}

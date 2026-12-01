@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_wb_stage.sv",
+ "line": 245,
+ "op": "drop_and",
+ "start": 53,
+ "end": 75,
+ "new": "",
+ "before": "  assign rf_wdata_wb_o = ({32{rf_wdata_wb_mux_we[0]}} & rf_wdata_wb_mux[0]) |",
+ "id": "m063",
+ "after": "  assign rf_wdata_wb_o = ({32{rf_wdata_wb_mux_we[0]}} |",
+ "status": "build_fail"
+}

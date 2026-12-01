@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 1056,
+ "op": "eq_ne",
+ "start": 52,
+ "end": 54,
+ "new": "!=",
+ "before": "              if (RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) alu_operator_o = ALU_UNSHFL;",
+ "id": "m013",
+ "after": "              if (RV32B == RV32BOTEarlGrey || RV32B != RV32BFull) alu_operator_o = ALU_UNSHFL;",
+ "status": "survived"
+}

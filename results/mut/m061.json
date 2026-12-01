@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 703,
+ "op": "neg_if",
+ "start": 12,
+ "end": 27,
+ "new": "!(shuffle_mode[2])",
+ "before": "        if (shuffle_mode[2]) begin",
+ "id": "m061",
+ "after": "        if (!(shuffle_mode[2])) begin",
+ "status": "survived"
+}

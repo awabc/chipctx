@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/eth_mac_10g_fifo.v",
+ "line": 180,
+ "op": "const",
+ "start": 25,
+ "end": 29,
+ "new": "1'b1",
+ "before": "        tx_sync_reg_2 <= 1'b0;",
+ "id": "e075",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e075/src/eth_mac_10g_fifo.v",
+ "status": "killed"
+}

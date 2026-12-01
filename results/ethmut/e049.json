@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/axis_xgmii_tx_64.v",
+ "line": 453,
+ "op": "neg_if",
+ "start": 16,
+ "end": 26,
+ "new": "!(ENABLE_DIC)",
+ "before": "            if (ENABLE_DIC) begin",
+ "id": "e049",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e049/src/axis_xgmii_tx_64.v",
+ "status": "killed"
+}

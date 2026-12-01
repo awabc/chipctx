@@ -1,0 +1,28 @@
+{
+ "id": "e083",
+ "op": "neg_if",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 181,
+  "input_divergence_edge": 181,
+  "checked_through": 180,
+  "patched_units": 1,
+  "changed_values": 1324,
+  "runs": 28752,
+  "seconds": 8.2
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.9
+ },
+ "buggy_ref": {
+  "ok": true,
+  "first_mismatch": [],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 2815,
+  "seconds": 26.1
+ }
+}

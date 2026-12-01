@@ -1,0 +1,19 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 649,
+ "op": "neg_if",
+ "start": 8,
+ "end": 24,
+ "new": "!(illegal_c_insn_i)",
+ "before": "    if (illegal_c_insn_i) begin",
+ "id": "m004",
+ "after": "    if (!(illegal_c_insn_i)) begin",
+ "status": "killed_nosymptom",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": null,
+  "expected": null,
+  "got": null
+ }
+}

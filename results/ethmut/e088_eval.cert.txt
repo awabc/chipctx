@@ -1,0 +1,15 @@
+CERTIFIED (forward replay): if eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.lanes_swapped at edge -12 had been 0x1 instead of 0x0, every output matches the reference through edge +6.
+[+0..-74] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.lanes_swapped is 0x0, should be 0x1
+      axis_xgmii_rx_64.v:340: if (lanes_swapped) begin
+  [-76] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.lanes_swapped is 0x0, should be 0x1   <== nothing upstream explains it
+      axis_xgmii_rx_64.v:375: if (xgmii_rxc[0] && xgmii_rxd[7:0] == XGMII_START) begin
+      axis_xgmii_rx_64.v:376: lanes_swapped <= 1'b0;
+    [-77] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxd = eth_mac_10g_inst.xgmii_rxd is 0xd5555555555555fb  (influences the above; expected value unknown)
+      eth_mac_10g.v:231: .xgmii_rxd(xgmii_rxd),
+      eth_mac_10g_fifo.v:362: .xgmii_rxd(xgmii_rxd),
+    [-77] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.xgmii_rxc = eth_mac_10g_inst.xgmii_rxc is 0x1  (influences the above; expected value unknown)
+      eth_mac_10g.v:232: .xgmii_rxc(xgmii_rxc),
+      eth_mac_10g_fifo.v:363: .xgmii_rxc(xgmii_rxc),
+    [-77] eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.rst = eth_mac_10g_inst.rx_rst is 0x0  (influences the above; expected value unknown)
+      eth_mac_10g.v:230: .rst(rx_rst),
+      eth_mac_10g_fifo.v:347: .rx_rst(rx_rst),

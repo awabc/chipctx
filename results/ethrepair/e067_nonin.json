@@ -1,0 +1,16 @@
+{
+ "found": true,
+ "file": "eth_mac_10g_fifo.v",
+ "line": 174,
+ "rank": 10,
+ "edit": "tx_sync_reg_1 <= (tx_sync_reg_1 ^ {tx_error_underflow_int}) & ~logic_rst;",
+ "original": "tx_sync_reg_1 <= tx_sync_reg_1 ^ {tx_error_underflow_int};",
+ "checks": 87,
+ "seconds": 132.2,
+ "symptom_edge": 23,
+ "id": "e067",
+ "op": "const",
+ "true_line": 172,
+ "true_file": "eth_mac_10g_fifo.v",
+ "at_true_line": false
+}

@@ -1,0 +1,75 @@
+{
+ "id": "e046",
+ "op": "const",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 141,
+  "input_divergence_edge": 3130,
+  "checked_through": 181,
+  "patched_units": 2,
+  "changed_values": 1349,
+  "runs": 1037,
+  "seconds": 2.7
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.4
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_axis_tdata",
+    141
+   ],
+   [
+    "rx_axis_tkeep",
+    141
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 2,
+  "changed_values": 558,
+  "seconds": 2.2
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_axis_tdata",
+    141
+   ],
+   [
+    "rx_axis_tdata",
+    142
+   ]
+  ],
+  "symptom_edge": 141,
+  "input_divergence_edge": 3130,
+  "checked_through": 181,
+  "patched_units": 2,
+  "changed_values": 682,
+  "runs": 781,
+  "seconds": 2.6
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_axis_tdata",
+    141
+   ],
+   [
+    "rx_axis_tkeep",
+    141
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 2,
+  "changed_values": 1080,
+  "seconds": 2.1
+ },
+ "wrong_edit": "line 533: wr_ptr_commit_reg <= {ADDR_WIDTH+1{1'b1}};"
+}

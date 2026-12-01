@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/rtl/axis_xgmii_tx_64.v",
+ "line": 323,
+ "op": "const",
+ "start": 27,
+ "end": 31,
+ "new": "1'b1",
+ "before": "    error_underflow_next = 1'b0;",
+ "id": "e064",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e064/src/axis_xgmii_tx_64.v",
+ "status": "killed"
+}

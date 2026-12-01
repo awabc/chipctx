@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 252,
+ "op": "neg_if",
+ "start": 10,
+ "end": 21,
+ "new": "!(store_err_q)",
+ "before": "      if (store_err_q) begin",
+ "id": "m161",
+ "after": "      if (!(store_err_q)) begin",
+ "status": "survived"
+}

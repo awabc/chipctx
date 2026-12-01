@@ -1,0 +1,11 @@
+{
+ "found": false,
+ "checks": 1,
+ "lines_tried": 15,
+ "seconds": 33.1,
+ "id": "e008",
+ "op": "neg_if",
+ "true_line": 423,
+ "true_file": "axis_xgmii_tx_64.v",
+ "at_true_line": false
+}

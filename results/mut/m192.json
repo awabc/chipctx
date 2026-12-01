@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 827,
+ "op": "neg_if",
+ "start": 18,
+ "end": 33,
+ "new": "!(BranchPredictor)",
+ "before": "              if (BranchPredictor) begin",
+ "id": "m192",
+ "after": "              if (!(BranchPredictor)) begin",
+ "status": "survived"
+}

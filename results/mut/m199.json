@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_load_store_unit.sv",
+ "line": 301,
+ "op": "neg_if",
+ "start": 12,
+ "end": 28,
+ "new": "!(!data_sign_ext_q)",
+ "before": "        if (!data_sign_ext_q) begin",
+ "id": "m199",
+ "after": "        if (!(!data_sign_ext_q)) begin",
+ "status": "survived"
+}

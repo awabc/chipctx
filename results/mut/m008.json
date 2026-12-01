@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_load_store_unit.sv",
+ "line": 585,
+ "op": "neg_if",
+ "start": 8,
+ "end": 15,
+ "new": "!(!rst_ni)",
+ "before": "    if (!rst_ni) begin",
+ "id": "m008",
+ "after": "    if (!(!rst_ni)) begin",
+ "status": "survived"
+}

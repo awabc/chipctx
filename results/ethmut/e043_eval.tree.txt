@@ -1,0 +1,18 @@
+[+0] xgmii_txd = eth_mac_10g_inst.xgmii_txd = eth_mac_10g_inst.genblk1.axis_xgmii_tx_inst.xgmii_txd is 0x707070707070707, should be 0xd5555555555555fb
+      eth_mac_10g_fifo.v:364: .xgmii_txd(xgmii_txd),
+      eth_mac_10g.v:269: .xgmii_txd(xgmii_txd),
+      axis_xgmii_tx_64.v:179: assign xgmii_txd = xgmii_txd_reg;
+  [+0] eth_mac_10g_inst.genblk1.axis_xgmii_tx_inst.xgmii_txd_reg is 0x707070707070707, should be 0xd5555555555555fb   <== nothing upstream explains it
+      axis_xgmii_tx_64.v:630: if (!(rst)) begin
+      axis_xgmii_tx_64.v:646: xgmii_txd_reg <= {CTRL_WIDTH{XGMII_IDLE}};
+    [-1] eth_mac_10g_inst.genblk1.axis_xgmii_tx_inst.rst = eth_mac_10g_inst.tx_rst is 0x0  (influences the above; expected value unknown)
+      eth_mac_10g.v:262: .rst(tx_rst),
+      eth_mac_10g_fifo.v:345: .tx_rst(tx_rst),
+    [-2..-3] eth_mac_10g_inst.genblk1.axis_xgmii_tx_inst.swap_lanes_reg = eth_mac_10g_inst.genblk1.axis_xgmii_tx_inst.rst = eth_mac_10g_inst.tx_rst is 0x0  (influences the above; expected value unknown)
+      axis_xgmii_tx_64.v:636: swap_lanes_reg <= 1'b0;
+[+0] xgmii_txc = eth_mac_10g_inst.xgmii_txc = eth_mac_10g_inst.genblk1.axis_xgmii_tx_inst.xgmii_txc is 0xff, should be 0x1
+      eth_mac_10g_fifo.v:365: .xgmii_txc(xgmii_txc),
+      eth_mac_10g.v:270: .xgmii_txc(xgmii_txc),
+      axis_xgmii_tx_64.v:180: assign xgmii_txc = xgmii_txc_reg;
+  [+0] eth_mac_10g_inst.genblk1.axis_xgmii_tx_inst.xgmii_txc_reg is 0xff, should be 0x1   <== nothing upstream explains it
+      axis_xgmii_tx_64.v:647: xgmii_txc_reg <= {CTRL_WIDTH{1'b1}};

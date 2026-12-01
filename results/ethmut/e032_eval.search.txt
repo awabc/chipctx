@@ -1,0 +1,11 @@
+[+0] rx_fifo_good_frame is 0x1, should be 0x0
+      eth_mac_10g_fifo.v:483: .m_status_good_frame(rx_fifo_good_frame)
+[+0] rx_fifo.m_status_good_frame is 0x1, should be 0x0
+      axis_async_fifo_adapter.v:317: .m_status_good_frame(m_status_good_frame)
+[+0] rx_fifo.fifo_inst.m_status_good_frame is 0x1, should be 0x0
+      axis_async_fifo.v:353: assign m_status_good_frame = good_frame_sync3_reg ^ good_frame_sync4_reg;
+[+0] rx_fifo.fifo_inst.good_frame_sync4_reg is 0x0, should be 0x1
+      axis_async_fifo.v:629: good_frame_sync4_reg <= good_frame_sync3_reg;
+[-2] rx_fifo.fifo_inst.good_frame_sync3_reg is 0x0, should be 0x1
+      axis_async_fifo.v:631: if (m_rst) begin
+      axis_async_fifo.v:639: good_frame_sync3_reg <= 1'b0;

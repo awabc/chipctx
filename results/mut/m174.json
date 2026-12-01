@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 1050,
+ "op": "eq_ne",
+ "start": 45,
+ "end": 47,
+ "new": "==",
+ "before": "            {7'b011_0100, 3'b101}: if (RV32B != RV32BNone) alu_operator_o = ALU_GREV;",
+ "id": "m174",
+ "after": "            {7'b011_0100, 3'b101}: if (RV32B == RV32BNone) alu_operator_o = ALU_GREV;",
+ "status": "survived"
+}

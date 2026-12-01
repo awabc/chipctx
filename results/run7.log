@@ -1,0 +1,112 @@
+2026-09-14 0f40baf8 unmapped               rc=   0 
+2026-06-05 64184334 ok                     rc=   2 reach= 54 best_k=2 cone= 120020 ordered=  63518 design=225375
+2026-06-05 b7d62a24 ok                     rc=   2 reach= 54 best_k=1 cone=  51810 ordered=   9510 design=225371
+2025-10-09 aad1b847 ok                     rc=   6 reach= 46 best_k=1 cone=  68190 ordered=   3064 design=228469
+2025-07-21 11ce0407 ok                     rc= 400 reach= 34 best_k=0 cone=   2020 ordered=    186 design=217814
+2025-03-26 26786548 unmapped               rc=   0 
+2025-01-23 78739562 unmapped               rc=   0 
+2024-11-29 667fd20d ok                     rc=  16 reach= 43 best_k=1 cone=  51443 ordered=   3077 design=217833
+2024-12-02 0945aa84 ok                     rc=   8 reach= 43 best_k=1 cone=  51443 ordered=   2435 design=217903
+2024-11-27 54985d21 ok                     rc=  16 reach= 43 best_k=1 cone=  51443 ordered=   3077 design=217833
+2024-11-18 84232a5b unmapped               rc=   0 
+2024-09-17 2617c43c unmapped               rc=   0 
+2024-07-15 9e4a950a no_observable_output   rc=   4 
+2024-01-31 5a8a1a99 unmapped               rc=   0 
+2023-12-22 35bbdb7b ok                     rc=  18 reach= 42 best_k=0 cone=  22833 ordered=  23789 design=197100
+2022-11-09 6e4352af ok                     rc=  10 reach=  4 best_k=1 cone=  73585 ordered=   2560 design=196723
+2023-03-01 381fc845 no_observable_output   rc=   2 
+2022-11-15 c48ca23c unmapped               rc=   0 
+2022-11-13 c07414e8 unmapped               rc=   0 
+2022-10-29 ad584baa ok                     rc=  33 reach= 38 best_k=0 cone=   1815 ordered=   2085 design=193346
+2022-10-29 eca86aef ok                     rc=   2 reach= 38 best_k=0 cone=  44009 ordered=  14814 design=193341
+2022-10-27 57e69150 unmapped               rc=   0 
+2022-10-25 1851e861 ok                     rc=   2 reach= 38 best_k=3 cone= 129256 ordered= 126517 design=193308
+2022-09-09 a0fe5ea3 ok                     rc=   2 reach= 30 best_k=1 cone=  50896 ordered=   2442 design=192681
+2022-08-11 8282a0d2 unmapped               rc=   0 
+2022-08-05 19d12ee3 ok                     rc=   4 reach= 37 best_k=1 cone= 101744 ordered=  64844 design=190258
+2022-08-03 23806e2a ok                     rc=   8 reach= 37 best_k=1 cone=  49932 ordered=   3818 design=189606
+2022-07-26 6dc06837 unmapped               rc=   0 
+2022-03-08 f89e7210 ok                     rc=   2 reach= 35 best_k=0 cone=  59351 ordered=   3925 design=181730
+2021-12-07 5350c13a ok                     rc=   2 reach= 35 best_k=0 cone=  22029 ordered=  23709 design=159415
+2021-08-30 31b2f6c8 ok                     rc= 290 reach= 31 best_k=0 cone=  21227 ordered=  16706 design=152118
+2021-08-13 3f9022a1 ok                     rc=   4 reach= 30 best_k=0 cone=  21683 ordered=  18889 design=151636
+2021-06-17 a8e17579 ok                     rc=  12 reach= 30 best_k=0 cone=  21435 ordered=   8883 design=148843
+2021-04-19 6c047083 no_observable_output   rc=  56 
+2021-04-14 07c04bc3 elab_failed            rc=   - ../../../tmp/ibex_versions/69e715b287/rtl/ibex_top.sv:512:3: error: unknown macro or compi
+2021-04-08 ed5f12c9 elab_failed            rc=   - ../../../tmp/ibex_versions/3b578a6f9b/rtl/ibex_top.sv:512:3: error: unknown macro or compi
+2021-03-12 50be9752 ok                     rc=  26 reach= 30 best_k=1 cone=  36209 ordered=   7495 design=136754
+2021-01-19 c69fc8b6 unmapped               rc=   0 
+2021-01-19 e64f94e7 unmapped               rc=   0 
+2021-01-19 760baa1e unmapped               rc=   0 
+2021-01-11 6a61e0ec ok                     rc= 496 reach= 30 best_k=0 cone=  48344 ordered=   3176 design=139104
+2020-10-20 62405f93 ok                     rc= 106 reach= 30 best_k=0 cone=   8929 ordered=   9783 design=137730
+2020-11-06 9b0d78cf ok                     rc= 496 reach= 30 best_k=0 cone=  47722 ordered=   3175 design=137715
+2020-10-14 dbd92c5d ok                     rc=   1 reach= 30 best_k=2 cone=  91562 ordered=  60238 design=136214
+2020-10-13 adc574b8 ok                     rc=   2 reach= 30 best_k=0 cone=   8915 ordered=   2938 design=134395
+2020-09-14 2c22c1ee ok                     rc=   1 reach= 30 best_k=2 cone=  91669 ordered=  41937 design=134308
+2020-07-28 7eaf0e4a ok                     rc=  15 reach= 30 best_k=1 cone=  96698 ordered=  55905 design=131399
+2020-06-25 71b34747 ok                     rc=   1 reach= 30 best_k=3 cone=  96577 ordered=  99374 design=125313
+2020-06-05 5ecaa11c ok                     rc=  34 reach= 30 best_k=0 cone=   8328 ordered=    828 design=125300
+2020-06-05 78e8fb63 unmapped               rc=   0 
+2020-06-01 c0ae8ffb ok                     rc=   4 reach= 30 best_k=1 cone=  35242 ordered=   3797 design=125193
+2020-06-01 833bdefe ok                     rc=  17 reach= 30 best_k=1 cone=  34844 ordered=   6066 design=124480
+2020-05-27 f190e3ab ok                     rc=  98 reach= 30 best_k=0 cone=  46358 ordered=    688 design=124195
+2020-05-27 4b01580a unmapped               rc=   0 
+2020-05-15 34427990 ok                     rc=  64 reach= 30 best_k=0 cone=  45958 ordered=   2250 design=124355
+2020-05-11 8934267c ok                     rc=  10 reach= 29 best_k=0 cone=  40942 ordered=   8003 design=112476
+2020-04-29 c862f104 ok                     rc=   4 reach= 29 best_k=1 cone=  52040 ordered=  16878 design=107431
+2020-05-01 5bcacb87 ok                     rc=   8 reach= 29 best_k=0 cone=   7997 ordered=   6106 design=107388
+2020-04-24 eb4913c8 ok                     rc=   2 reach= 29 best_k=1 cone=  51458 ordered=  13274 design=105619
+2020-04-24 edd8e1d2 unmapped               rc=   0 
+2020-04-23 73155145 ok                     rc=  38 reach= 29 best_k=0 cone=  17718 ordered=  15641 design=105608
+2020-04-17 a3a1f9f4 elab_failed            rc=   - ../../../tmp/ibex_versions/dc8ba83de4/rtl/ibex_core.sv:889:3: error: unknown macro or comp
+2020-04-01 97a50d7f elab_failed            rc=   - ../../../tmp/ibex_versions/58c0e33334/rtl/ibex_core.sv:858:3: error: unknown macro or comp
+2020-04-06 08521204 elab_failed            rc=   - ../../../tmp/ibex_versions/cb8afccb7c/rtl/ibex_core.sv:858:3: error: unknown macro or comp
+2020-03-27 ea2ffe82 ok                     rc=  66 reach= 27 best_k=0 cone=  40952 ordered=    494 design=100102
+2020-03-25 b897300c ok                     rc=   1 reach= 27 best_k=0 cone=  44435 ordered=  10152 design=96617
+2020-03-23 3c561e41 ok                     rc=   4 reach= 27 best_k=1 cone=  47134 ordered=  15454 design=95903
+2020-03-19 0a540cff ok                     rc=   5 reach= 27 best_k=1 cone=  47123 ordered=  17609 design=95900
+2020-03-17 42aa761c ok                     rc= 134 reach= 27 best_k=0 cone=   6635 ordered=   3708 design=80658
+2020-03-17 8bb649e4 unmapped               rc=   0 
+2020-03-10 4f31a0e6 ok                     rc=   4 reach= 27 best_k=1 cone=  28068 ordered=   4984 design=80320
+2020-03-09 2a90ef94 ok                     rc=  15 reach= 27 best_k=1 cone=  28148 ordered=  21696 design=80548
+2020-02-07 24cbc322 ok                     rc=   3 reach= 27 best_k=1 cone=   5205 ordered=   3592 design=69878
+2020-01-09 86c1775a ok                     rc= 107 reach= 27 best_k=0 cone=  34976 ordered=   3979 design=70313
+2019-10-23 023b7b68 unmapped               rc=   0 
+2019-10-15 cc94bc8d ok                     rc=   1 reach= 27 best_k=0 cone=  29586 ordered=   4735 design=62637
+2019-10-15 b9496140 ok                     rc=  19 reach= 27 best_k=1 cone=   2581 ordered=   2730 design=62454
+2019-10-15 7aa87156 ok                     rc=  37 reach= 27 best_k=0 cone=  29350 ordered=   4193 design=62440
+2019-10-05 ee1098f9 unmapped               rc=   0 
+2019-10-02 f35db04b elab_failed            rc=   - ../../../tmp/ibex_versions/2aacd2b98b/rtl/ibex_cs_registers.sv:400:15: error: no implicit 
+2019-10-02 09088179 unmapped               rc=   0 
+2019-09-20 2a947c5e ok                     rc=  45 reach= 27 best_k=1 cone=   2524 ordered=   1412 design=61679
+2019-09-17 e2848f21 no_observable_output   rc=   3 
+2019-09-18 f2fccaad ok                     rc=  76 reach= 27 best_k=1 cone=   2523 ordered=   2666 design=61482
+2019-09-09 f025236a ok                     rc=  12 reach= 27 best_k=0 cone=  26937 ordered=    111 design=61409
+2019-09-11 85ae06d0 ok                     rc=   1 reach= 27 best_k=1 cone=  48970 ordered=  33641 design=61409
+2019-09-09 8d3d87ae ok                     rc=  17 reach= 27 best_k=0 cone=  26937 ordered=   6250 design=61352
+2019-09-09 b87ed7c8 elab_failed            rc=   - ../../../tmp/ibex_versions/e2110e2a46/rtl/ibex_fetch_fifo.sv:222:6: error: use of undeclar
+2019-09-06 7ddee54f elab_failed            rc=   - ../../../tmp/ibex_versions/60de915d6b/rtl/ibex_fetch_fifo.sv:222:6: error: use of undeclar
+2019-08-30 16177fe8 ok                     rc= 100 reach= 28 best_k=1 cone=   3255 ordered=    513 design=60668
+2019-08-06 ea0296d7 ok                     rc=   4 reach= 28 best_k=0 cone=   6948 ordered=   1202 design=55100
+2019-07-26 6d72aebc ok                     rc=   1 reach= 28 best_k=0 cone=  25157 ordered=   9461 design=55384
+2019-07-17 59254498 ok                     rc=  66 reach= 28 best_k=0 cone=   6432 ordered=   1376 design=54124
+2019-07-15 d059979a ok                     rc=  71 reach= 27 best_k=0 cone=     46 ordered=     54 design=54057
+2019-07-15 a775abd9 ok                     rc=  19 reach= 27 best_k=0 cone=  16860 ordered=   3352 design=54046
+2019-07-05 95c0dc05 ok                     rc=  67 reach= 27 best_k=0 cone=  16852 ordered=   3297 design=54297
+2019-07-05 9ef3c13f ok                     rc= 158 reach= 27 best_k=1 cone=    817 ordered=    517 design=54168
+2019-07-10 8b4e3371 ok                     rc=  11 reach= 27 best_k=0 cone=  14176 ordered=   7783 design=54874
+2019-07-01 d477fbc4 ok                     rc=  43 reach= 27 best_k=0 cone=   6407 ordered=   3946 design=54139
+2019-07-01 08f535eb elab_failed            rc=   - ../../../tmp/ibex_versions/b8be998978/rtl/ibex_core.sv:677:9: error: use of undeclared ide
+2019-07-01 b8be9989 elab_failed            rc=   - ../../../tmp/ibex_versions/ca7bbddd4e/rtl/ibex_core.sv:677:9: error: use of undeclared ide
+2019-06-24 b3c6c7dd unmapped               rc=   0 
+2019-06-21 0ecf71e8 ok                     rc=   1 reach= 27 best_k=2 cone=  47308 ordered=  38127 design=53966
+2019-06-20 157eb5bc ok                     rc=  92 reach= 27 best_k=0 cone=  18441 ordered=  10585 design=53840
+2019-06-17 8bada6a0 elab_failed            rc=   - ../../../tmp/ibex_versions/cc8aed4ed2/rtl/ibex_core.sv:646:9: error: use of undeclared ide
+2019-05-27 7a5c8ef5 ok                     rc=  12 reach=  7 best_k=2 cone=  46776 ordered=  42684 design=50523
+2019-05-31 53197341 ok                     rc=   9 reach=  7 best_k=1 cone=  27561 ordered=   5166 design=50547
+2019-05-28 382a6c09 unmapped               rc=   0 
+2019-05-22 409892ec ok                     rc=   2 reach=  7 best_k=1 cone=  27580 ordered=   6408 design=50509
+2019-05-22 3de95df0 ok                     rc=   4 reach=  7 best_k=1 cone=  27568 ordered=   6517 design=50511
+2019-05-21 0305803e unmapped               rc=   0 
+2019-04-03 48c0b34b crash                  rc=   - n walk_instance     self.walk_scope(body, path)     ~~~~~~~~~~~~~~~^^^^^^^^^^^^   File "/h

@@ -1,0 +1,19 @@
+{
+ "file": "rtl/ibex_multdiv_fast.sv",
+ "line": 108,
+ "op": "neg_if",
+ "start": 17,
+ "end": 32,
+ "new": "!(div_en_internal)",
+ "before": "    end else if (div_en_internal) begin",
+ "id": "m131",
+ "after": "    end else if (!(div_en_internal)) begin",
+ "status": "killed_nosymptom",
+ "prog": "p1.elf",
+ "divergence": {
+  "index": 66,
+  "cycle": null,
+  "expected": null,
+  "got": null
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_if_stage.sv",
+ "line": 467,
+ "op": "neg_if",
+ "start": 19,
+ "end": 36,
+ "new": "!(if_id_pipe_reg_we)",
+ "before": "      end else if (if_id_pipe_reg_we) begin",
+ "id": "m031",
+ "after": "      end else if (!(if_id_pipe_reg_we)) begin",
+ "status": "survived"
+}

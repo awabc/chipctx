@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 637,
+ "op": "eq_ne",
+ "start": 29,
+ "end": 31,
+ "new": "!=",
+ "before": "        rev_result = ((RV32B == RV32BOTEarlGrey || RV32B == RV32BFull) &&",
+ "id": "m155",
+ "after": "        rev_result = ((RV32B != RV32BOTEarlGrey || RV32B == RV32BFull) &&",
+ "status": "survived"
+}

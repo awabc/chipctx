@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 987,
+ "op": "and_or",
+ "start": 41,
+ "end": 42,
+ "new": "|",
+ "before": "    assign rf_rd_a_hz = rf_rd_a_wb_match & rf_ren_a;",
+ "id": "m189",
+ "after": "    assign rf_rd_a_hz = rf_rd_a_wb_match | rf_ren_a;",
+ "status": "survived"
+}

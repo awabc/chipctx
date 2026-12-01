@@ -1,0 +1,19 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 195,
+ "op": "and_or",
+ "start": 45,
+ "end": 46,
+ "new": "|",
+ "before": "  assign wfi_insn        = wfi_insn_i        & instr_valid_i;",
+ "id": "m036",
+ "after": "  assign wfi_insn        = wfi_insn_i        | instr_valid_i;",
+ "status": "killed_nosymptom",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": null,
+  "expected": null,
+  "got": null
+ }
+}

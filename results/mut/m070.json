@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_wb_stage.sv",
+ "line": 145,
+ "op": "and_or",
+ "start": 52,
+ "end": 53,
+ "new": "&",
+ "before": "    assign rf_write_wb_o = wb_valid_q & (rf_we_wb_q | (wb_instr_type_q == WB_INSTR_LOAD));",
+ "id": "m070",
+ "after": "    assign rf_write_wb_o = wb_valid_q & (rf_we_wb_q & (wb_instr_type_q == WB_INSTR_LOAD));",
+ "status": "killed",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 3,
+  "cycle": 17,
+  "expected": [
+   "x",
+   8,
+   286331153
+  ],
+  "got": [
+   "x",
+   8,
+   273
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/zcmp_lost.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

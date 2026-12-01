@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_if_stage.sv",
+ "line": 633,
+ "op": "drop_or",
+ "start": 74,
+ "end": 90,
+ "new": "",
+ "before": "                                 !(instr_gets_expanded == INSTR_EXPANDED)) | instr_skid_en;",
+ "id": "m080",
+ "after": "                                 !(instr_gets_expanded == INSTR_EXPANDED));",
+ "status": "survived"
+}

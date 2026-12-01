@@ -1,0 +1,4 @@
+CERTIFIED (forward replay): if tx_sync_reg_3 at edge +0 had been 0x1 instead of 0x0, every output matches the reference through edge +6.
+[+0] tx_sync_reg_3 is 0x0, should be 0x1   <== nothing upstream explains it
+      eth_mac_10g_fifo.v:179: if (!(logic_rst)) begin
+      eth_mac_10g_fifo.v:181: tx_sync_reg_3 <= 1'b0;

@@ -1,0 +1,145 @@
+{
+ "vcd": "fail.vcd",
+ "design_tokens": 198906,
+ "fix_lines": [
+  "ibex_controller.sv:596"
+ ],
+ "fix_drivers": 1,
+ "symptom": {
+  "index": 0,
+  "cycle": 11,
+  "expected": [
+   "x",
+   2,
+   1277952
+  ],
+  "got": [
+   "x",
+   5,
+   0
+  ],
+  "n_ref": 213,
+  "n_rtl": 318,
+  "iss_error": null,
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
+  ],
+  "kind": "pc",
+  "expected_pc": 1048806,
+  "got_pc": 1048708
+ },
+ "repair_targets": [
+  [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata",
+   "32'd1048806"
+  ]
+ ],
+ "divergence_kind": "pc",
+ "why": {
+  "drivers": 37,
+  "total_tokens": 2021,
+  "tokens_until_fix": null,
+  "fix_rank": null,
+  "fix_cycle_back": null,
+  "fix_depth": null,
+  "runs": 42,
+  "fallback_runs": 0,
+  "values_vcd": 239,
+  "values_computed": 2,
+  "values_unknown": 0,
+  "nodes": 0,
+  "seconds": 2.5,
+  "novel_tokens_until_fix": null,
+  "novel_drivers": 0,
+  "prune": false,
+  "reads": 0,
+  "reads_kept": 0,
+  "trusted_cuts": 0,
+  "order": "surprise",
+  "symptom": "rvfi",
+  "trust": false,
+  "terminals": [
+   [
+    "u_ibex_core.if_stage_i.fetch_addr_n",
+    5,
+    "no single-input repair"
+   ]
+  ],
+  "n_terminals": 1,
+  "repairs": 20,
+  "ov_runs": 907,
+  "narrative_tokens_until_fix": null,
+  "narrative_tokens_total": 2223,
+  "narrative_steps": 43,
+  "tree_tokens_until_fix": null,
+  "tree_tokens_total": 1693,
+  "tree_steps": 15,
+  "fix_is_terminal": false
+ },
+ "static": {
+  "k0": {
+   "drivers": 10,
+   "total_tokens": 2540,
+   "tokens_until_fix": null,
+   "fix_in_cone": false
+  },
+  "k1": {
+   "drivers": 1461,
+   "total_tokens": 59112,
+   "tokens_until_fix": null,
+   "fix_in_cone": false
+  },
+  "k2": {
+   "drivers": 2859,
+   "total_tokens": 100816,
+   "tokens_until_fix": 22735,
+   "fix_in_cone": true
+  },
+  "k3": {
+   "drivers": 3439,
+   "total_tokens": 115522,
+   "tokens_until_fix": 22735,
+   "fix_in_cone": true
+  }
+ },
+ "seconds_total": 17.4,
+ "chain_head": [
+  "ibex_top.sv:427 [port] -0cyc",
+  "ibex_core.sv:1348 [assign] -0cyc",
+  "ibex_core.sv:1576 [ff] -0cyc",
+  "ibex_core.sv:1576 [ff] -1cyc",
+  "ibex_core.sv:490 [port] -2cyc",
+  "ibex_if_stage.sv:543 [ff] -2cyc",
+  "ibex_if_stage.sv:393 [assign] -3cyc",
+  "ibex_if_stage.sv:705 [assign] -3cyc",
+  "ibex_if_stage.sv:339 [port] -3cyc",
+  "ibex_prefetch_buffer.sv:106 [port] -3cyc",
+  "ibex_fetch_fifo.sv:169 [assign] -3cyc",
+  "ibex_fetch_fifo.sv:161 [ff] -4cyc",
+  "ibex_fetch_fifo.sv:149 [assign] -5cyc",
+  "ibex_fetch_fifo.sv:145 [assign] -5cyc",
+  "ibex_prefetch_buffer.sv:99 [port] -6cyc",
+  "ibex_prefetch_buffer.sv:237 [assign] -6cyc",
+  "ibex_if_stage.sv:334 [port] -6cyc",
+  "ibex_if_stage.sv:263 [assign] -6cyc",
+  "ibex_if_stage.sv:216 [comb] -6cyc",
+  "ibex_if_stage.sv:212 [assign] -6cyc",
+  "ibex_core.sv:450 [port] -6cyc",
+  "ibex_if_stage.sv:700 [assign] -6cyc",
+  "ibex_core.sv:496 [port] -6cyc",
+  "ibex_core.sv:497 [port] -6cyc",
+  "ibex_top.sv:357 [port] -6cyc",
+  "ibex_core.sv:590 [port] -6cyc",
+  "ibex_core.sv:591 [port] -6cyc",
+  "ibex_id_stage.sv:583 [port] -6cyc",
+  "ibex_id_stage.sv:584 [port] -6cyc",
+  "ibex_controller.sv:453 [comb] -6cyc",
+  "ibex_controller.sv:453 [comb] -6cyc",
+  "ibex_controller.sv:874 [ff] -6cyc",
+  "ibex_controller.sv:453 [comb] -7cyc",
+  "ibex_id_stage.sv:552 [port] -7cyc",
+  "ibex_controller.sv:874 [ff] -7cyc",
+  "ibex_core.sv:567 [port] -7cyc",
+  "ibex_top.sv:354 [port] -7cyc"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 255,
+ "op": "and_or",
+ "start": 73,
+ "end": 74,
+ "new": "|",
+ "before": "  assign rf_ren_a = instr_valid_i & ~instr_fetch_err_i & ~illegal_insn_o & rf_ren_a_dec;",
+ "id": "m038",
+ "after": "  assign rf_ren_a = instr_valid_i & ~instr_fetch_err_i & ~illegal_insn_o | rf_ren_a_dec;",
+ "status": "survived"
+}

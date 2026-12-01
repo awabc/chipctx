@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_cs_registers.sv",
+ "line": 550,
+ "op": "const",
+ "start": 22,
+ "end": 26,
+ "new": "1'b0",
+ "before": "        illegal_csr = 1'b1;",
+ "id": "m186",
+ "after": "        illegal_csr = 1'b0;",
+ "status": "survived"
+}

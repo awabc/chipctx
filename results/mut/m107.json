@@ -1,0 +1,19 @@
+{
+ "file": "rtl/ibex_multdiv_fast.sv",
+ "line": 332,
+ "op": "const",
+ "start": 27,
+ "end": 31,
+ "new": "1'b0",
+ "before": "            mult_valid   = 1'b1;",
+ "id": "m107",
+ "after": "            mult_valid   = 1'b0;",
+ "status": "killed_nosymptom",
+ "prog": "p1.elf",
+ "divergence": {
+  "index": 181,
+  "cycle": null,
+  "expected": null,
+  "got": null
+ }
+}

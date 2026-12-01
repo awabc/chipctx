@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/lib/axis/rtl/axis_async_fifo.v",
+ "line": 701,
+ "op": "land_lor",
+ "start": 24,
+ "end": 26,
+ "new": "||",
+ "before": "        if (m_frame_reg && (!m_axis_tvalid_pipe || (m_axis_tvalid_pipe && !m_axis_tlast_pipe)) &&",
+ "id": "e076",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e076/src/axis_async_fifo.v",
+ "status": "killed"
+}

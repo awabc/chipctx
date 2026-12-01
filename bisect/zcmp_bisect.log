@@ -1,0 +1,18 @@
+# bad: [527ee4dd4099f9790e3dc61862ab4ba97f241de9] [rtl] Annotate traces with expanded instruction information
+# good: [38c070939183cc10940b66c8e9e04eeca6b65470] [rtl] Remove ECC related data_rdata_i -> instr_X_o feedthroughs
+git bisect start 'aad1b84728^' 'v2.1.0'
+# good: [125445f692d5dc91892a7852112ad3633f44969f] [dv/formal] Warning fixes
+git bisect good 125445f692d5dc91892a7852112ad3633f44969f
+# good: [479750353fdf2a74d507ec436028349ded1b951a] Fixes to testbench environment to support elaboration with Verific + INVIO
+git bisect good 479750353fdf2a74d507ec436028349ded1b951a
+# good: [80a2e64d98286c89634c19efb05002cd54efad54] [rtl] Drop empty ifdef pair
+git bisect good 80a2e64d98286c89634c19efb05002cd54efad54
+# good: [f817e96cbfe1818808ab25765dc8aae01e87063e] [rtl] Implement the Zcb extension
+git bisect good f817e96cbfe1818808ab25765dc8aae01e87063e
+# bad: [87fd843d2950910776ad65a9e93793c2b5c53a8d] [rtl] Parametrize Zcb and Zcmp extensions
+git bisect bad 87fd843d2950910776ad65a9e93793c2b5c53a8d
+# bad: [36ee62074380a53ada2ea4abba710949a5174b38] [rvfi] Output expanded instructions (except for the last one)
+git bisect bad 36ee62074380a53ada2ea4abba710949a5174b38
+# bad: [c42aab7a85eb3c6d66e1078330247b08b21bbf2e] [rtl] Implement Zcmp extension
+git bisect bad c42aab7a85eb3c6d66e1078330247b08b21bbf2e
+# first bad commit: [c42aab7a85eb3c6d66e1078330247b08b21bbf2e] [rtl] Implement Zcmp extension

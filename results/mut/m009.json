@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 218,
+ "op": "and_or",
+ "start": 35,
+ "end": 36,
+ "new": "&",
+ "before": "  assign exc_req_lsu = store_err_i | load_err_i;",
+ "id": "m009",
+ "after": "  assign exc_req_lsu = store_err_i & load_err_i;",
+ "status": "survived"
+}

@@ -1,0 +1,66 @@
+{
+ "id": "e049",
+ "op": "neg_if",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 694,
+  "input_divergence_edge": 694,
+  "checked_through": 693,
+  "patched_units": 1,
+  "changed_values": 52,
+  "runs": 723,
+  "seconds": 4.9
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.4
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "xgmii_txd",
+    694
+   ],
+   [
+    "xgmii_txc",
+    694
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 139,
+  "seconds": 5.2
+ },
+ "wrong": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 694,
+  "input_divergence_edge": 694,
+  "checked_through": 693,
+  "patched_units": 1,
+  "changed_values": 0,
+  "runs": 694,
+  "seconds": 4.8
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "xgmii_txd",
+    694
+   ],
+   [
+    "xgmii_txc",
+    694
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 139,
+  "seconds": 4.9
+ },
+ "wrong_edit": "line 454: if (!(ifg_count_next > 8'd7)) begin"
+}

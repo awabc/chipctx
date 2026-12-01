@@ -1,0 +1,12 @@
+{
+ "file": "/Users/awabchoudhury/Downloads/ext/verilog-ethernet/lib/axis/rtl/axis_async_fifo.v",
+ "line": 555,
+ "op": "const",
+ "start": 24,
+ "end": 28,
+ "new": "1'b1",
+ "before": "        overflow_reg <= 1'b0;",
+ "id": "e071",
+ "mutated_file": "/Users/awabchoudhury/Downloads/ext/ethmut/e071/src/axis_async_fifo.v",
+ "status": "killed"
+}

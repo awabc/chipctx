@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 315,
+ "op": "const",
+ "start": 28,
+ "end": 32,
+ "new": "1'b1",
+ "before": "      default: shift_left = 1'b0;",
+ "id": "m191",
+ "after": "      default: shift_left = 1'b1;",
+ "status": "killed",
+ "prog": "p1.elf",
+ "divergence": {
+  "index": 39,
+  "cycle": 54,
+  "expected": [
+   "x",
+   13,
+   4294967280
+  ],
+  "got": [
+   "x",
+   13,
+   3758096384
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/rand/p1.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

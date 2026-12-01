@@ -1,0 +1,57 @@
+{
+ "id": "e076",
+ "op": "land_lor",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 14,
+  "input_divergence_edge": 14,
+  "checked_through": 13,
+  "patched_units": 2,
+  "changed_values": 68,
+  "runs": 69,
+  "seconds": 1.6
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.3
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "xgmii_txd",
+    14
+   ],
+   [
+    "xgmii_txc",
+    14
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 2,
+  "changed_values": 90,
+  "seconds": 1.7
+ },
+ "wrong": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 14,
+  "input_divergence_edge": 14,
+  "checked_through": 13,
+  "patched_units": 2,
+  "changed_values": 68,
+  "runs": 69,
+  "seconds": 1.6
+ },
+ "wrong_ref": {
+  "ok": true,
+  "first_mismatch": [],
+  "checked_through": 3129,
+  "patched_units": 2,
+  "changed_values": 0,
+  "seconds": 31.7
+ },
+ "wrong_edit": "if (m_frame_reg || (!m_axis_tvalid_pipe && (m_axis_tvalid_pipe && !m_axis_tlast_pipe)) &&"
+}

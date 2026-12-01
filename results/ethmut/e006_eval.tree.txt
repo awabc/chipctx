@@ -1,0 +1,41 @@
+[+0] tx_axis_tready = tx_fifo.s_axis_tready = tx_fifo.pre_fifo_axis_tready = ... is 0x1, should be 0x0
+      eth_mac_10g_fifo.v:409: .s_axis_tready(tx_axis_tready),
+      axis_async_fifo_adapter.v:247: assign s_axis_tready = pre_fifo_axis_tready;
+      axis_async_fifo_adapter.v:286: .s_axis_tready(pre_fifo_axis_tready),
+      axis_async_fifo.v:306: assign s_axis_tready = (FRAME_FIFO ? (!full || (full_wr && DROP_OVERSIZE_FRAME) || DROP_WHEN_FULL) : (!full || MARK_WHEN_FULL)) && !s_rst_sync3_reg;
+  [+0..-2] tx_fifo.fifo_inst.s_rst_sync3_reg = tx_fifo.fifo_inst.s_rst_sync2_reg is 0x0, should be 0x1
+      axis_async_fifo.v:366: s_rst_sync3_reg <= s_rst_sync2_reg;
+      axis_async_fifo.v:365: s_rst_sync2_reg <= s_rst_sync1_reg;
+  [+0] tx_fifo.fifo_inst.full is 0x0, should be 0x1   <== nothing upstream explains it
+      axis_async_fifo.v:264: wire full = wr_ptr_gray_reg == (rd_ptr_gray_sync2_reg ^ {2'b11, {ADDR_WIDTH-1{1'b0}}});
+    [+0] tx_fifo.fifo_inst.wr_ptr_gray_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:413: if (FRAME_FIFO) begin
+      axis_async_fifo.v:415: if (s_axis_tready && s_axis_tvalid) begin
+      axis_async_fifo.v:464: end else if (s_axis_tvalid && full_wr && FRAME_FIFO && !DROP_OVERSIZE_FRAME) begin
+      axis_async_fifo.v:541: if (s_rst) begin
+      axis_async_fifo.v:544: wr_ptr_gray_reg <= {ADDR_WIDTH+1{1'b0}};
+      [-1] tx_fifo.fifo_inst.s_axis_tready is 0x0  (influences the above; expected value unknown)
+        [-1] tx_fifo.fifo_inst.full is 0x0  (influences the above; expected value unknown)
+          [-2] tx_fifo.fifo_inst.wr_ptr_gray_reg is 0x0  (influences the above; expected value unknown)
+          [-2] tx_fifo.fifo_inst.rd_ptr_gray_sync2_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:575: if (s_rst) begin
+      axis_async_fifo.v:577: rd_ptr_gray_sync2_reg <= {ADDR_WIDTH+1{1'b0}};
+        [-2] tx_fifo.fifo_inst.s_rst_sync3_reg is 0x1  (influences the above; expected value unknown)
+      [-1] tx_fifo.fifo_inst.full_wr is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:268: wire full_wr = wr_ptr_reg == (wr_ptr_commit_reg ^ {1'b1, {ADDR_WIDTH{1'b0}}});
+        [-2] tx_fifo.fifo_inst.wr_ptr_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:542: wr_ptr_reg <= {ADDR_WIDTH+1{1'b0}};
+          [-3] tx_fifo.fifo_inst.s_axis_tready = tx_fifo.fifo_inst.full is 0x0  (influences the above; expected value unknown)
+          [-3] tx_fifo.fifo_inst.full_wr is 0x0  (influences the above; expected value unknown)
+          [-3] tx_fifo.fifo_inst.s_axis_tvalid = tx_fifo.pre_fifo_axis_tvalid = tx_fifo.s_axis_tvalid is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo_adapter.v:285: .s_axis_tvalid(pre_fifo_axis_tvalid),
+      axis_async_fifo_adapter.v:246: assign pre_fifo_axis_tvalid = s_axis_tvalid;
+      eth_mac_10g_fifo.v:408: .s_axis_tvalid(tx_axis_tvalid),
+          [-3] tx_fifo.fifo_inst.s_rst = tx_fifo.s_rst is 0x1  (influences the above; expected value unknown)
+      axis_async_fifo_adapter.v:282: .s_rst(s_rst),
+      eth_mac_10g_fifo.v:405: .s_rst(logic_rst),
+        [-2] tx_fifo.fifo_inst.wr_ptr_commit_reg is 0x0  (influences the above; expected value unknown)
+      axis_async_fifo.v:543: wr_ptr_commit_reg <= {ADDR_WIDTH+1{1'b0}};
+      [-1] tx_fifo.fifo_inst.s_axis_tvalid = tx_fifo.pre_fifo_axis_tvalid = tx_fifo.s_axis_tvalid is 0x0  (influences the above; expected value unknown)
+      [-1] tx_fifo.fifo_inst.s_rst = tx_fifo.s_rst is 0x1  (influences the above; expected value unknown)
+    [+0] tx_fifo.fifo_inst.rd_ptr_gray_sync2_reg is 0x0  (influences the above; expected value unknown)

@@ -1,0 +1,16 @@
+{
+ "found": true,
+ "file": "eth_mac_10g_fifo.v",
+ "line": 202,
+ "rank": 9,
+ "edit": "if ((rx_rst) || logic_rst) begin",
+ "original": "if (rx_rst) begin",
+ "checks": 72,
+ "seconds": 110.8,
+ "symptom_edge": 23,
+ "id": "e012",
+ "op": "const",
+ "true_line": 440,
+ "true_file": "axis_xgmii_rx_64.v",
+ "at_true_line": false
+}

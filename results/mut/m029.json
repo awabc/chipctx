@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 284,
+ "op": "neg_if",
+ "start": 19,
+ "end": 28,
+ "new": "!(ebrk_insn)",
+ "before": "      end else if (ebrk_insn) begin",
+ "id": "m029",
+ "after": "      end else if (!(ebrk_insn)) begin",
+ "status": "survived"
+}

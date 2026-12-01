@@ -1,0 +1,11 @@
+{
+ "found": false,
+ "checks": 3,
+ "lines_tried": 15,
+ "seconds": 6.4,
+ "id": "e067",
+ "op": "const",
+ "true_line": 172,
+ "true_file": "eth_mac_10g_fifo.v",
+ "at_true_line": false
+}

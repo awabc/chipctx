@@ -1,0 +1,16 @@
+{
+ "found": true,
+ "file": "axis_async_fifo.v",
+ "line": 611,
+ "rank": 11,
+ "edit": "good_frame_sync1_reg <= (good_frame_sync1_reg ^ good_frame_reg) & ~m_rst;",
+ "original": "good_frame_sync1_reg <= good_frame_sync1_reg ^ good_frame_reg;",
+ "checks": 59,
+ "seconds": 101.5,
+ "symptom_edge": 23,
+ "id": "e007",
+ "op": "const",
+ "true_line": 616,
+ "true_file": "axis_async_fifo.v",
+ "at_true_line": false
+}

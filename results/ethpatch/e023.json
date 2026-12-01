@@ -1,0 +1,87 @@
+{
+ "id": "e023",
+ "op": "neg_if",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 141,
+  "input_divergence_edge": 3130,
+  "checked_through": 181,
+  "patched_units": 1,
+  "changed_values": 3107,
+  "runs": 7166,
+  "seconds": 4.6
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.4
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_axis_tkeep",
+    141
+   ],
+   [
+    "rx_axis_tlast",
+    141
+   ],
+   [
+    "rx_axis_tuser",
+    141
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 240,
+  "seconds": 2.1
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_axis_tkeep",
+    141
+   ],
+   [
+    "rx_axis_tkeep",
+    142
+   ],
+   [
+    "rx_axis_tkeep",
+    143
+   ]
+  ],
+  "symptom_edge": 141,
+  "input_divergence_edge": 3130,
+  "checked_through": 181,
+  "patched_units": 1,
+  "changed_values": 12,
+  "runs": 396,
+  "seconds": 2.0
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_axis_tkeep",
+    141
+   ],
+   [
+    "rx_axis_tlast",
+    141
+   ],
+   [
+    "rx_axis_tuser",
+    141
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 1,
+  "changed_values": 228,
+  "seconds": 2.2
+ },
+ "wrong_edit": "line 252: reset_crc = 1'b0;"
+}

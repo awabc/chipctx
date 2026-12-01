@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_cs_registers.sv",
+ "line": 796,
+ "op": "const",
+ "start": 27,
+ "end": 31,
+ "new": "1'b0",
+ "before": "          mepc_en        = 1'b1;",
+ "id": "m184",
+ "after": "          mepc_en        = 1'b0;",
+ "status": "survived"
+}

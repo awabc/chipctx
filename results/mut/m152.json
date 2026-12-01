@@ -1,0 +1,30 @@
+{
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 408,
+ "op": "neg_if",
+ "start": 19,
+ "end": 37,
+ "new": "!(imd_val_we_ex_i[i])",
+ "before": "      end else if (imd_val_we_ex_i[i]) begin",
+ "id": "m152",
+ "after": "      end else if (!(imd_val_we_ex_i[i])) begin",
+ "status": "killed",
+ "prog": "p1.elf",
+ "divergence": {
+  "index": 66,
+  "cycle": 120,
+  "expected": [
+   "x",
+   7,
+   1
+  ],
+  "got": [
+   "x",
+   7,
+   0
+  ]
+ },
+ "prog_path": "/Users/awabchoudhury/Downloads/chipctx/bisect/rand/p1.elf",
+ "why_ok": true,
+ "repair_ok": true
+}

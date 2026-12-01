@@ -1,0 +1,19 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 577,
+ "op": "neg_if",
+ "start": 12,
+ "end": 23,
+ "new": "!(special_req)",
+ "before": "        if (special_req) begin",
+ "id": "m151",
+ "after": "        if (!(special_req)) begin",
+ "status": "killed_nosymptom",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": null,
+  "expected": null,
+  "got": null
+ }
+}

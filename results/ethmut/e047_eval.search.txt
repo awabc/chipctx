@@ -1,0 +1,13 @@
+[+0] rx_fifo_bad_frame is 0x1, should be 0x0
+      eth_mac_10g_fifo.v:482: .m_status_bad_frame(rx_fifo_bad_frame),
+[+0] rx_fifo.m_status_bad_frame is 0x1, should be 0x0
+      axis_async_fifo_adapter.v:316: .m_status_bad_frame(m_status_bad_frame),
+[+0] rx_fifo.fifo_inst.m_status_bad_frame is 0x1, should be 0x0
+      axis_async_fifo.v:352: assign m_status_bad_frame = bad_frame_sync3_reg ^ bad_frame_sync4_reg;
+[+0] rx_fifo.fifo_inst.bad_frame_sync3_reg is 0x0, should be 0x1   <== nothing upstream explains it
+      axis_async_fifo.v:631: if (m_rst) begin
+      axis_async_fifo.v:636: bad_frame_sync3_reg <= 1'b0;
+[-1] rx_fifo.fifo_inst.m_rst is 0x1  (influences it; expected value unknown)
+      axis_async_fifo_adapter.v:293: .m_rst(m_rst),
+[-1] rx_fifo.m_rst is 0x1  (influences it; expected value unknown)
+      eth_mac_10g_fifo.v:468: .m_rst(logic_rst),

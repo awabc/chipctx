@@ -1,0 +1,19 @@
+{
+ "file": "rtl/ibex_id_stage.sv",
+ "line": 718,
+ "op": "and_or",
+ "start": 47,
+ "end": 48,
+ "new": "|",
+ "before": "  assign jump_set        = jump_set_raw        & ~branch_jump_set_done_q;",
+ "id": "m116",
+ "after": "  assign jump_set        = jump_set_raw        | ~branch_jump_set_done_q;",
+ "status": "killed_nosymptom",
+ "prog": "zcmp_lost.elf",
+ "divergence": {
+  "index": 0,
+  "cycle": null,
+  "expected": null,
+  "got": null
+ }
+}

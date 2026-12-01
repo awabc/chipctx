@@ -1,0 +1,1 @@
+{"filelist": "/Users/awabchoudhury/Downloads/chipctx/tests/limits/files.f", "top": "dut", "vcd_prefix": "tb.d", "golden_vcd": "/Users/awabchoudhury/Downloads/chipctx/tests/limits/golden.vcd", "failing_vcd": "/Users/awabchoudhury/Downloads/chipctx/tests/limits/bug.vcd", "defines": ["BUG"]}

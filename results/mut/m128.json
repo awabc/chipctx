@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_controller.sv",
+ "line": 231,
+ "op": "drop_or",
+ "start": 54,
+ "end": 66,
+ "new": "",
+ "before": "  assign special_req_pc_change = mret_insn | dret_insn | exc_req_d | exc_req_lsu;",
+ "id": "m128",
+ "after": "  assign special_req_pc_change = mret_insn | dret_insn | exc_req_lsu;",
+ "status": "survived"
+}

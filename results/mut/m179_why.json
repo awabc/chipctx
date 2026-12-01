@@ -1,0 +1,129 @@
+{
+ "vcd": "fail.vcd",
+ "design_tokens": 198906,
+ "fix_lines": [
+  "ibex_compressed_decoder.sv:648"
+ ],
+ "fix_drivers": 1,
+ "symptom": {
+  "index": 21,
+  "cycle": 42,
+  "expected": [
+   "x",
+   8,
+   286331153
+  ],
+  "got": [
+   "x",
+   9,
+   572662306
+  ],
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_addr",
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+  ],
+  "n_ref": 213,
+  "n_rtl": 5979,
+  "iss_error": null
+ },
+ "iface_symptom": {
+  "cycle": 41,
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.gen_regfile_ff.register_file_i.wdata_a_i",
+   "ibex_simple_system.u_top.u_ibex_top.gen_regfile_ff.register_file_i.waddr_a_i"
+  ]
+ },
+ "why": {
+  "drivers": 848,
+  "total_tokens": 38128,
+  "tokens_until_fix": null,
+  "fix_rank": null,
+  "fix_cycle_back": null,
+  "fix_depth": null,
+  "runs": 17036,
+  "fallback_runs": 0,
+  "values_vcd": 24485,
+  "values_computed": 3,
+  "values_unknown": 112,
+  "nodes": 18920,
+  "seconds": 7.6,
+  "novel_tokens_until_fix": null,
+  "novel_drivers": 33,
+  "prune": true,
+  "reads": 24257,
+  "reads_kept": 19945,
+  "trusted_cuts": 0,
+  "order": "bfs",
+  "symptom": "iface",
+  "trust": false
+ },
+ "static": {
+  "k0": {
+   "drivers": 142,
+   "total_tokens": 12795,
+   "tokens_until_fix": null,
+   "fix_in_cone": false
+  },
+  "k1": {
+   "drivers": 2102,
+   "total_tokens": 71737,
+   "tokens_until_fix": null,
+   "fix_in_cone": false
+  },
+  "k2": {
+   "drivers": 3296,
+   "total_tokens": 111228,
+   "tokens_until_fix": null,
+   "fix_in_cone": false
+  },
+  "k3": {
+   "drivers": 3454,
+   "total_tokens": 115484,
+   "tokens_until_fix": 87624,
+   "fix_in_cone": true
+  }
+ },
+ "seconds_total": 18.0,
+ "chain_head": [
+  "ibex_top.sv:481 [port] -0cyc",
+  "ibex_top.sv:480 [port] -0cyc",
+  "ibex_top.sv:382 [port] -0cyc",
+  "ibex_top.sv:380 [port] -0cyc",
+  "ibex_core.sv:950 [assign] -0cyc",
+  "ibex_core.sv:901 [assign] -0cyc",
+  "ibex_core.sv:861 [port] -0cyc",
+  "ibex_core.sv:860 [port] -0cyc",
+  "ibex_wb_stage.sv:245 [assign] -0cyc",
+  "ibex_wb_stage.sv:137 [assign] -0cyc",
+  "ibex_wb_stage.sv:241 [assign] -0cyc",
+  "ibex_wb_stage.sv:139 [assign] -0cyc",
+  "ibex_wb_stage.sv:169 [assign] -0cyc",
+  "ibex_wb_stage.sv:138 [assign] -0cyc",
+  "ibex_wb_stage.sv:124 [ff] -0cyc",
+  "ibex_core.sv:855 [port] -0cyc",
+  "ibex_wb_stage.sv:124 [ff] -0cyc",
+  "ibex_core.sv:856 [port] -0cyc",
+  "ibex_wb_stage.sv:124 [ff] -0cyc",
+  "ibex_core.sv:849 [port] -1cyc",
+  "ibex_core.sv:833 [port] -1cyc",
+  "ibex_core.sv:801 [port] -0cyc",
+  "ibex_core.sv:851 [port] -1cyc",
+  "ibex_core.sv:883 [assign] -0cyc",
+  "ibex_core.sv:850 [port] -1cyc",
+  "ibex_core.sv:693 [port] -1cyc",
+  "ibex_core.sv:703 [port] -1cyc",
+  "ibex_load_store_unit.sv:514 [assign] -0cyc",
+  "ibex_core.sv:695 [port] -1cyc",
+  "ibex_core.sv:802 [port] -0cyc",
+  "ibex_core.sv:694 [port] -1cyc",
+  "ibex_id_stage.sv:481 [port] -1cyc",
+  "ibex_id_stage.sv:1091 [assign] -1cyc",
+  "ibex_load_store_unit.sv:321 [comb] -0cyc",
+  "ibex_id_stage.sv:421 [assign] -1cyc",
+  "ibex_load_store_unit.sv:510 [assign] -0cyc",
+  "ibex_id_stage.sv:424 [comb] -1cyc",
+  "ibex_decoder.sv:177 [assign] -1cyc",
+  "ibex_id_stage.sv:889 [assign] -1cyc",
+  "ibex_load_store_unit.sv:199 [ff] -0cyc"
+ ]
+}

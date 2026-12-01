@@ -1,0 +1,82 @@
+[+0] rvfi_pc_rdata = 0x100080, should be 0x1000e6
+      ibex_top.sv:427: .rvfi_pc_rdata,
+[+0] u_ibex_core.rvfi_pc_rdata = 0x100080, should be 0x1000e6
+      ibex_core.sv:1348: assign rvfi_pc_rdata  = rvfi_stage_pc_rdata [RVFI_STAGES-1];
+[+0] u_ibex_core.rvfi_stage_pc_rdata[1] = 0x100080, should be 0x1000e6
+      ibex_core.sv:1712: rvfi_stage_pc_rdata[i]  <= rvfi_stage_pc_rdata[i-1];
+[-1] u_ibex_core.rvfi_stage_pc_rdata[0] = 0x100080, should be 0x1000e6
+      ibex_core.sv:1648: rvfi_stage_pc_rdata[i]                <= pc_id;
+[-2] u_ibex_core.pc_id = 0x100080, should be 0x1000e6
+      ibex_core.sv:490: .pc_id_o                 (pc_id),
+[-2] u_ibex_core.if_stage_i.pc_id_o = 0x100080, should be 0x1000e6
+      ibex_if_stage.sv:555: pc_id_o                  <= pc_if_o;
+[-3] u_ibex_core.if_stage_i.pc_if_o = 0x100080, should be 0x1000e6
+      ibex_if_stage.sv:393: assign pc_if_o     = if_instr_addr;
+[-3] u_ibex_core.if_stage_i.if_instr_addr = 0x100080, should be 0x1000e6
+      ibex_if_stage.sv:705: assign if_instr_addr  = fetch_addr;
+[-3] u_ibex_core.if_stage_i.fetch_addr = 0x100080, should be 0x1000e6
+      ibex_if_stage.sv:339: .addr_o              ( fetch_addr                 ),
+[-3] u_ibex_core.if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.addr_o = 0x100080, should be 0x1000e6
+      ibex_prefetch_buffer.sv:106: .out_addr_o            ( addr_o            ),
+[-3] u_ibex_core.if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i.out_addr_o = 0x100080, should be 0x1000e6
+      ibex_fetch_fifo.sv:169: assign out_addr_o      = {instr_addr_q, 1'b0};
+[-3] u_ibex_core.if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i.instr_addr_q = 0x80040, should be 0x80073
+      ibex_fetch_fifo.sv:163: instr_addr_q <= instr_addr_d;
+[-4] u_ibex_core.if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i.instr_addr_d = 0x80040, should be 0x80073
+      ibex_fetch_fifo.sv:149: assign instr_addr_d = clear_i ? in_addr_i[31:1] :
+      ibex_fetch_fifo.sv:150: instr_addr_next;
+[-4] u_ibex_core.if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_i.in_addr_i = 0x100080, should be 0x1000e6 (bits 0xfffffffe)
+      ibex_prefetch_buffer.sv:99: .in_addr_i             ( fifo_addr         ),
+[-4] u_ibex_core.if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.fifo_addr = 0x100080, should be 0x1000e6 (bits 0xfffffffe)
+      ibex_prefetch_buffer.sv:237: assign fifo_addr = addr_i;
+[-4] u_ibex_core.if_stage_i.gen_prefetch_buffer.prefetch_buffer_i.addr_i = 0x100080, should be 0x1000e6 (bits 0xfffffffe)
+      ibex_if_stage.sv:334: .addr_i              ( prefetch_addr              ),
+[-4] u_ibex_core.if_stage_i.prefetch_addr = 0x100080, should be 0x1000e6 (bits 0xfffffffe)
+      ibex_if_stage.sv:263: assign prefetch_addr   = branch_req ? {fetch_addr_n[31:1], 1'b0} : nt_branch_addr_i;
+[-4] u_ibex_core.if_stage_i.fetch_addr_n = 0x100080, should be 0x1000e6 (bits 0xfffffffe)  <== no single input explains this (error introduced here?)
+      ibex_if_stage.sv:217: unique case (pc_mux_internal)
+      ibex_if_stage.sv:218: PC_BOOT: fetch_addr_n = { boot_addr_i[31:8], 8'h80 };
+[-4] u_ibex_core.if_stage_i.pc_mux_internal = 0x0, should be None
+      ibex_if_stage.sv:212: assign pc_mux_internal =
+      ibex_if_stage.sv:213: (BranchPredictor && predict_branch_taken && !pc_set_i) ? PC_BP : pc_mux_i;
+[-4] u_ibex_core.if_stage_i.boot_addr_i = 0x100000, should be None
+      ibex_core.sv:450: .boot_addr_i(boot_addr_i),
+[-4] u_ibex_core.if_stage_i.pc_set_i = 0x1, should be None
+      ibex_core.sv:496: .pc_set_i              (pc_set),
+[-4] u_ibex_core.if_stage_i.pc_mux_i = 0x0, should be None
+      ibex_core.sv:497: .pc_mux_i              (pc_mux_id),
+[-4] u_ibex_core.if_stage_i.predict_branch_taken = 0x0, should be None
+      ibex_if_stage.sv:700: assign predict_branch_taken = 1'b0;
+[-4] u_ibex_core.boot_addr_i = 0x100000, should be None
+      ibex_top.sv:357: .boot_addr_i,
+[-4] u_ibex_core.pc_set = 0x1, should be None
+      ibex_core.sv:590: .pc_set_o              (pc_set),
+[-4] u_ibex_core.pc_mux_id = 0x0, should be None
+      ibex_core.sv:591: .pc_mux_o              (pc_mux_id),
+[-4] u_ibex_core.id_stage_i.pc_set_o = 0x1, should be None
+      ibex_id_stage.sv:583: .pc_set_o              (pc_set_o),
+[-4] u_ibex_core.id_stage_i.pc_mux_o = 0x0, should be None
+      ibex_id_stage.sv:584: .pc_mux_o              (pc_mux_o),
+[-4] u_ibex_core.id_stage_i.controller_i.pc_set_o = 0x1, should be None
+      ibex_controller.sv:494: unique case (ctrl_fsm_cs)
+      ibex_controller.sv:502: BOOT_SET: begin
+      ibex_controller.sv:506: pc_set_o      = 1'b1;
+[-4] u_ibex_core.id_stage_i.controller_i.pc_mux_o = 0x0, should be None
+      ibex_controller.sv:505: pc_mux_o      = PC_BOOT;
+[-4] u_ibex_core.id_stage_i.controller_i.ctrl_fsm_cs = 0x1, should be None
+      ibex_controller.sv:875: if (!rst_ni) begin
+      ibex_controller.sv:886: ctrl_fsm_cs             <= ctrl_fsm_ns;
+[-5] u_ibex_core.id_stage_i.controller_i.rst_ni = 0x1, should be None
+      ibex_id_stage.sv:552: .rst_ni(rst_ni),
+[-5] u_ibex_core.id_stage_i.controller_i.ctrl_fsm_ns = 0x1, should be None
+      ibex_controller.sv:495: RESET: begin
+      ibex_controller.sv:499: ctrl_fsm_ns   = BOOT_SET;
+[-5] u_ibex_core.id_stage_i.rst_ni = 0x1, should be None
+      ibex_core.sv:567: .rst_ni(rst_ni),
+[-5] u_ibex_core.id_stage_i.controller_i.ctrl_fsm_cs = 0x0, should be None
+      ibex_controller.sv:876: ctrl_fsm_cs             <= RESET;
+[-5] u_ibex_core.rst_ni = 0x1, should be None
+      ibex_top.sv:354: .rst_ni,
+[-6] u_ibex_core.id_stage_i.controller_i.rst_ni = 0x0, should be None
+[-6] u_ibex_core.id_stage_i.rst_ni = 0x0, should be None
+[-6] u_ibex_core.rst_ni = 0x0, should be None

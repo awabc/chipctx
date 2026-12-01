@@ -1,0 +1,79 @@
+{
+ "id": "e028",
+ "op": "const",
+ "true": {
+  "ok": true,
+  "first_mismatch": [],
+  "symptom_edge": 141,
+  "input_divergence_edge": 3130,
+  "checked_through": 181,
+  "patched_units": 2,
+  "changed_values": 2001,
+  "runs": 1291,
+  "seconds": 2.8
+ },
+ "true_ref": {
+  "ok": true,
+  "reason": "identical to the reference design",
+  "seconds": 1.2
+ },
+ "buggy_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "rx_axis_tdata",
+    141
+   ],
+   [
+    "rx_axis_tkeep",
+    141
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 2,
+  "changed_values": 377,
+  "seconds": 2.1
+ },
+ "wrong": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "tx_fifo_overflow",
+    118
+   ],
+   [
+    "tx_fifo_overflow",
+    119
+   ],
+   [
+    "xgmii_txd",
+    128
+   ]
+  ],
+  "symptom_edge": 141,
+  "input_divergence_edge": 3130,
+  "checked_through": 181,
+  "patched_units": 2,
+  "changed_values": 14410,
+  "runs": 69776,
+  "seconds": 20.4
+ },
+ "wrong_ref": {
+  "ok": false,
+  "first_mismatch": [
+   [
+    "tx_fifo_overflow",
+    118
+   ],
+   [
+    "tx_fifo_good_frame",
+    118
+   ]
+  ],
+  "checked_through": 3129,
+  "patched_units": 2,
+  "changed_values": 4526,
+  "seconds": 8.7
+ },
+ "wrong_edit": "line 552: drop_frame_reg <= 1'b1;"
+}

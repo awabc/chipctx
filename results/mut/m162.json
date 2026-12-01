@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_alu.sv",
+ "line": 75,
+ "op": "const",
+ "start": 62,
+ "end": 66,
+ "new": "1'b0",
+ "before": "      ALU_SH1ADD: if (RV32B != RV32BNone) adder_op_a_shift1 = 1'b1;",
+ "id": "m162",
+ "after": "      ALU_SH1ADD: if (RV32B != RV32BNone) adder_op_a_shift1 = 1'b0;",
+ "status": "survived"
+}

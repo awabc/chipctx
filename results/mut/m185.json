@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_wb_stage.sv",
+ "line": 178,
+ "op": "neg_if",
+ "start": 23,
+ "end": 30,
+ "new": "!(en_wb_i)",
+ "before": "          end else if (en_wb_i) begin",
+ "id": "m185",
+ "after": "          end else if (!(en_wb_i)) begin",
+ "status": "survived"
+}

@@ -1,0 +1,16 @@
+{
+ "found": true,
+ "file": "eth_mac_10g_fifo.v",
+ "line": 179,
+ "rank": 2,
+ "edit": "if ((logic_rst) && logic_clk) begin",
+ "original": "if (logic_rst) begin",
+ "checks": 6,
+ "seconds": 12.3,
+ "symptom_edge": 21,
+ "id": "e075",
+ "op": "const",
+ "true_line": 180,
+ "true_file": "eth_mac_10g_fifo.v",
+ "at_true_line": false
+}

@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_multdiv_fast.sv",
+ "line": 186,
+ "op": "and_or",
+ "start": 42,
+ "end": 43,
+ "new": "|",
+ "before": "    assign accum[33:18] = {16{signed_mult & imd_val_q_i[0][33]}};",
+ "id": "m074",
+ "after": "    assign accum[33:18] = {16{signed_mult | imd_val_q_i[0][33]}};",
+ "status": "survived"
+}

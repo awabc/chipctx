@@ -1,0 +1,12 @@
+{
+ "file": "rtl/ibex_decoder.sv",
+ "line": 721,
+ "op": "neg_if",
+ "start": 12,
+ "end": 27,
+ "new": "!(BranchTargetALU)",
+ "before": "        if (BranchTargetALU) begin",
+ "id": "m177",
+ "after": "        if (!(BranchTargetALU)) begin",
+ "status": "survived"
+}
