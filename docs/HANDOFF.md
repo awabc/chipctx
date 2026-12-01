@@ -1,3 +1,42 @@
+# HANDOFF (updated 2026-12-01, round 5): read this first
+
+## State in one paragraph
+Round 5 (`docs/round5.md`) removes the golden run. The testbench is replayed together with the
+design. Processes replay cannot re-execute (stimulus, `#delay`, `$urandom`, I/O, DPI) come from the
+recording, and replay is exact until it changes a value one of them reads (the horizon). A spec
+(scoreboard, ISA model) judges the replayed run. Patch verdicts are REJECTED / CERTIFIED (both
+sound) or OPEN past the horizon. Exactness is tested by whole-design null replay, by a golden
+cross-check (the true fix replayed on the mutant's recording must reproduce the reference design's
+real recording) and by determinism. These found 15 engine semantics bugs, now fixed (table in round5.md).
+
+## Where the code is (new in round 5)
+- `chipctx/session.py`: case file -> design, recordings, spec, configured engines (`engine_hooks`
+  e.g. memory images). `chipctx/spec.py`: specs over traces. `chipctx/validate.py`: verdicts, `--resim`.
+- `chipctx/dyn.py`: `refresh_relevance` (the spec's cone of influence, horizon keys, sinks),
+  `replay(..., k_start=-1, monitor=...)` with `horizon`, `finished_at`, `replayed_through`.
+- `chipctx/graph.py`: `replay_obstacle` / `g.recorded` (which processes are recorded, and why).
+- `chipctx/symptom.py`: `IsaSpec`, `elf_word_image`. `chipctx/crosscheck.py`: golden cross-check.
+- Ethernet v2: `experiments/eth/{tb_eth.sv, spec_eth.py, eth2_build.py, eth2_cases.py, eth2_validate.py,
+  eth2_localize.py, eth2_summary.py}`. Builds and recordings in `$CHIPCTX_EXT/eth2`.
+- Ibex: `experiments/ibex/{ibex2_validate.py, ibex2_summary.py}`.
+- Tests: `tests/test_replay.py` (null replay, verdicts on a reactive handshake testbench, structural
+  patch, golden-run case). `tests/handshake/`.
+
+## Next steps
+1. Replay of declaration / parameter / generate changes (now OPEN).
+2. Automatic OPEN -> re-simulation in repair search; run `repair_search.search_session` on Ethernet v2
+   and Ibex and measure overfitting against the four-test suite.
+3. Speed: replay is Python (about 5k unit executions/s). Parallelise tests; compile hot units.
+4. Real bugs with their testbench's own checker (HWE-Bench failing tests), then the agent A/B.
+
+## Gotchas
+- Never rewrite a candidate patch in place and re-elaborate it in the same process: pyslang caches
+  sources by path (`validate.materialize` handles it).
+- `Engine._bits` must render wide values with `SVInt.toString` (str() abbreviates).
+- The v1 Ethernet testbench (`tb_eth_v1.sv`) is kept only to reproduce `results/ethmut` etc.
+
+---
+
 # HANDOFF (updated 2026-11-30): read this first
 
 ## State in one paragraph

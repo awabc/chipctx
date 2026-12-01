@@ -10,6 +10,8 @@
        - a fix that changes a value the stimulus process waits on (in_ready): OPEN, with the horizon
          at the first edge where that value changes, never a false certificate or rejection
        - golden-run reference (limits case): true fix CERTIFIED, wrong fix REJECTED
+       - a memory written by two processes (dual-port RAM): fix CERTIFIED, wrong REJECTED
+  3. Replay is deterministic: identical under different Python hash seeds.
 """
 import os, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -75,9 +77,37 @@ def main():
     assert validate_patch(sl, true, target=ls)["verdict"] == "CERTIFIED"
     wrong = patched(ls, "scramble ^ 8'h04", "scramble ^ 8'h08", d)
     assert validate_patch(sl, wrong, target=ls)["verdict"] == "REJECTED"
+    # 2d. a memory written by two processes: each word comes from its latest write, by either port
+    sp2 = Session.from_case(os.path.join(HERE, "dualport", "case.json"))
+    null_replay(sp2, sp2.failing_vcd)
+    dps = sp2.files[0]
+    assert validate_patch(sp2, patched(dps, "mem[b_addr] <= b_data + 8'd1;", "mem[b_addr] <= b_data;", d), target=dps)["verdict"] == "CERTIFIED"
+    assert validate_patch(sp2, patched(dps, "mem[b_addr] <= b_data + 8'd1;", "mem[b_addr] <= b_data + 8'd2;", d), target=dps)["verdict"] == "REJECTED"
+    # 3. determinism: verdicts and replayed values do not depend on Python's hash seed
+    import subprocess, json as _j
+    outs = set()
+    for seed in ("1", "2", "3"):
+        r = subprocess.run([sys.executable, __file__, "--digest"], capture_output=True, text=True,
+                           env=dict(os.environ, PYTHONHASHSEED=seed), check=True)
+        outs.add(r.stdout.strip().splitlines()[-1])
+    assert len(outs) == 1, outs
+    print("dual-port memory: null replay exact, fix CERTIFIED, wrong REJECTED; replay identical under 3 hash seeds")
     print(f"patch verdicts: data fix CERTIFIED (also as a structural patch with a new signal), wrong REJECTED, unpatched REJECTED; ready fix OPEN at edge {first_full} "
           f"(stimulus reads in_ready); limits fix CERTIFIED, wrong REJECTED")
 
 
+def digest():
+    """hash of a patched replay's changes (for the determinism check)"""
+    import hashlib
+    sp2 = Session.from_case(os.path.join(HERE, "dualport", "case.json"))
+    dps = sp2.files[0]
+    pt = patched(dps, "mem[b_addr] <= b_data + 8'd1;", "mem[b_addr] <= b_data;", tempfile.mkdtemp())
+    from chipctx.validate import changed_lines, materialize
+    pt = materialize(pt)
+    e = sp2.engine(sp2.failing_vcd, files=[pt], fresh_vcd=True)
+    ch = e.replay({}, e.vcd.ncycles - 1, always=e.patched_units(pt, changed_lines(dps, pt)), k_start=-1, max_runs=10 ** 7)
+    print(hashlib.sha1(repr(sorted((k, key, str(v)) for k in ch for key, v in ch[k].items())).encode()).hexdigest())
+
+
 if __name__ == "__main__":
-    main()
+    digest() if "--digest" in sys.argv else main()

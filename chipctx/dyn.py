@@ -195,6 +195,13 @@ class Run:
                 ow, ov, ox = self.ev2(o)
                 v = (v << ow) | ov; xm = (xm << ow) | ox; tw += ow
             return tw, v, xm
+        if k == EK.Replication:
+            n = Engine._bits(self.ev(x.count))[1]
+            iw, iv, ix = self.ev2(x.concat)
+            v = xm = 0
+            for _ in range(n):
+                v = (v << iw) | iv; xm = (xm << iw) | ix
+            return iw * n, v, xm
         if k == EK.UnaryOp:
             ow, ov, ox = self.ev2(x.operand)
             op = str(x.op).split(".")[-1]
@@ -219,10 +226,16 @@ class Run:
                  "LogicalAnd": lambda a, b: int(bool(a) and bool(b)), "LogicalOr": lambda a, b: int(bool(a) or bool(b)),
                  "LessThan": lambda a, b: int(a < b), "LessThanEqual": lambda a, b: int(a <= b),
                  "GreaterThan": lambda a, b: int(a > b), "GreaterThanEqual": lambda a, b: int(a >= b),
-                 "LogicalShiftLeft": lambda a, b: a << b, "LogicalShiftRight": lambda a, b: a >> b}.get(op)
+                 "LogicalShiftLeft": lambda a, b: a << b, "LogicalShiftRight": lambda a, b: a >> b,
+                 "ArithmeticShiftLeft": lambda a, b: a << b,
+                 "ArithmeticShiftRight": lambda a, b: ((a - (1 << lw) if getattr(x.left.type, "isSigned", False) and a >> (lw - 1) & 1 else a) >> b),
+                 "Divide": lambda a, b: a // b if b else None, "Mod": lambda a, b: a % b if b else None}.get(op)
             if f is None:
                 raise _Unknown()
-            return w, f(lv, rv) & M, 0
+            r = f(lv, rv)
+            if r is None:
+                raise _Unknown()
+            return w, r & M, 0
         raise _Unknown()
 
     # --- reads with binding -------------------------------------------------------
@@ -482,11 +495,28 @@ class Run:
                 cv = pyslang.ConstantValue(pyslang.SVInt(f"{w}'h{v:x}"))
                 if keys[0][0] is None:
                     rv = cv                      # element <- element (e.g. pipeline stage arrays)
-                else:
+                    if a.left.kind in (EK.RangeSelect, EK.ElementSelect) and not Run._is_unp_sel(a.left):
+                        rv = self._merge_elem_partial(a.left, keys[0][1], rv, nb)
+                elif a.left.kind in (EK.NamedValue, EK.HierarchicalValue):
                     tw = keys[0][0].type.bitWidth
                     if tw and tw != w:
                         cv = pyslang.ConstantValue(pyslang.SVInt(f"{tw}'h{v & ((1 << tw) - 1):x}"))
                     self.ctx.createLocal(keys[0][0], cv)
+                elif a.left.kind in (EK.RangeSelect, EK.ElementSelect) and \
+                        a.left.value.kind in (EK.NamedValue, EK.HierarchicalValue):
+                    # x[sel] = arr[i]...: merge into x
+                    s0 = keys[0][0]
+                    lo, width = self._sel_range(a.left)
+                    old = self.ctx.findLocal(s0)
+                    if old is None:
+                        raise _Unknown()
+                    ow, ov, ox, oz = Engine._bits(pyslang.ConstantValue(old) if not isinstance(old, pyslang.ConstantValue) else old)
+                    if ox or oz or lo < 0 or lo + width > ow:
+                        raise _Unknown()
+                    m = ((1 << width) - 1) << lo
+                    self.ctx.createLocal(s0, pyslang.ConstantValue(pyslang.SVInt(f"{ow}'h{(ov & ~m) | ((v << lo) & m):x}")))
+                else:
+                    raise _Unknown()
             elif simple and not ext and not loc and keys and keys[0][0] is not None \
                     and a.left.kind in (EK.NamedValue, EK.HierarchicalValue):
                 # reads no signal: a constant (e.g. a mask computed by a design function); cache it
@@ -1370,6 +1400,12 @@ class Engine:
     @staticmethod
     def _bits(cv):
         s = str(cv)
+        if "..." in s and not isinstance(cv, str):
+            # wide values print abbreviated: render every digit
+            try:
+                s = cv.value.toString(pyslang.LiteralBase.Hex, True, 1 << 24)
+            except Exception:
+                s = cv.toString(pyslang.LiteralBase.Hex, True, 1 << 24)
         if "'" not in s:
             v = int(s); return 32, v & 0xFFFFFFFF, 0, 0
         if s.startswith("-"):                       # negative signed literal: two's complement
@@ -1425,7 +1461,7 @@ class Engine:
             except Exception:
                 cv = None
             self.stats["v_vcd"] += 1
-        elif mk not in self._computing and k >= 0:
+        elif mk not in self._computing and k >= -1:          # -1: the initial state, before the first edge
             self._computing.add(mk)
             try:
                 for uid in self.writer_units(key):
@@ -1448,7 +1484,9 @@ class Engine:
         the last cycle where its writer actually wrote it. Memories never need to be dumped."""
         u = self.units[uid]
         if u["seq"] and "[" in key and not self.vcd.has(key):
-            return self._mem_value(uid, key, k)
+            # a memory word: the latest write by ANY of its writers (e.g. two RAM ports), not just this one
+            ws = sorted((w for w in self.writer_units(key) if self.units[w]["seq"]), key=str) or [uid]
+            return self._mem_value(ws, key, k)
         j, path = k, []
         cv = None
         while j >= 0 and len(path) < limit:
@@ -1473,29 +1511,33 @@ class Engine:
         self.stats["scan_steps"] += len(path)
         return cv
 
-    def _mem_value(self, uid, key, k):
-        """Memory word `key` at state k: the value its writer last wrote at an edge <= k. Uses a write log
-        per writer unit (one execution per edge, built once) instead of scanning back per query."""
+    def _mem_value(self, uids, key, k):
+        """Memory word `key` at state k: the value written by the latest write at an edge <= k among its
+        writer units. Uses a write log per writer unit (one execution per edge, built once)."""
         import bisect as _b
-        log = self._wlog.get(uid)
-        if log is None:
-            log = self._wlog[uid] = {"upto": 1, "keys": collections.defaultdict(list)}
-        j = log["upto"]
-        while j <= k:
-            if self.ticks(uid, j):
-                r = self.run(uid, j - 1)
-                if not r.fallback:
-                    for kk in r.final:
-                        if "[" in kk:
-                            log["keys"][kk].append(j)
-            j += 1
-        log["upto"] = max(log["upto"], j)
+        best = None                                  # (edge, uid)
+        for uid in uids:
+            log = self._wlog.get(uid)
+            if log is None:
+                log = self._wlog[uid] = {"upto": 1, "keys": collections.defaultdict(list)}
+            j = log["upto"]
+            while j <= k:
+                if self.ticks(uid, j):
+                    r = self.run(uid, j - 1)
+                    if not r.fallback:
+                        for kk in r.final:
+                            if "[" in kk:
+                                log["keys"][kk].append(j)
+                j += 1
+            log["upto"] = max(log["upto"], j)
+            js = log["keys"].get(key)
+            i = _b.bisect_right(js, k) - 1 if js else -1
+            if i >= 0 and (best is None or js[i] > best[0]):
+                best = (js[i], uid)
         self.stats["scan_steps"] += 1
-        js = log["keys"].get(key)
-        i = _b.bisect_right(js, k) - 1 if js else -1
-        if i < 0:
+        if best is None:
             return self.mem_initial(key)
-        return self.run(uid, js[i] - 1).values.get(key)
+        return self.run(best[1], best[0] - 1).values.get(key)
 
     def init_memory(self, key, image, width, depth=None):
         """Initial contents of memory `key` (loaded before time 0 by $readmemh / DPI / a backdoor, which
@@ -2204,25 +2246,30 @@ class Engine:
                          and not self.units[u].get("rec")}
             # variables written slice-by-slice by several clocked processes: re-run every writer and
             # combine their changes (each run only knows its own slice)
+            multi = {}
             for uid in list(cand):
+                if not self.units[uid]["seq"]:
+                    continue
                 for key in self._wr.get(uid, ()):
                     ws = self.writers.get(key, ())
-                    if len(ws) > 1 and "[" not in key:
-                        cand |= {w for w in ws if self.units[w]["seq"] and not self.units[w].get("rec")}
-            multi = {}
-            for uid in cand:
+                    if len(ws) > 1 and "[" not in key and not self._is_unpacked(key) and not self.is_automatic(key) \
+                            and all(self.units[w]["seq"] for w in ws):
+                        cand |= {w for w in ws if not self.units[w].get("rec")}
+                        multi.setdefault(key, [])          # next state = hold + each writer's changed bits
+            # two phases: a value WRITTEN at this edge by any process wins over a HOLD by another
+            # process that shares the variable (e.g. two RAM ports and one memory word)
+            written, held = {}, {}
+            for uid in sorted(cand, key=str):
                 u = self.units[uid]
                 mine = [key for key in ch[k] if uid in self.writer_units(key)]
                 if not u["seq"]:                   # latch: hold the changed value, re-evaluate in state k+1
                     for key in mine:
-                        if (key, k + 1) not in fk:
-                            ch[k + 1][key] = ch[k][key]
+                        held.setdefault(key, ch[k][key])
                     latch_rerun.add(uid)
                     continue
                 if not self.ticks(uid, k + 1):
                     for key in mine:
-                        if (key, k + 1) not in fk:
-                            ch[k + 1][key] = ch[k][key]
+                        held.setdefault(key, ch[k][key])
                     continue
                 r = Run(self, uid, k if u["seq"] else k + 1, override=dict(ch[k])); runs += 1
                 if r.finished and (self.finished_at is None or k + 1 < self.finished_at):
@@ -2238,33 +2285,38 @@ class Engine:
                 # (hold rule only where this unit is the sole writer: several processes may share a variable)
                 keys = set(r.values) | set(mine) | {x for x in self._wr.get(uid, ())
                                                     if not self._is_unpacked(x) and len(self.writers.get(x, ())) == 1}
-                if u["seq"]:
-                    r0 = self.run(uid, k)              # what the RECORDED execution wrote at this edge
-                    keys |= {x for x in r0.final if "[" in x}   # memory words written then, maybe not now
+                r0 = self.run(uid, k)                  # what the RECORDED execution wrote at this edge
+                keys |= {x for x in r0.final if "[" in x}   # memory words written then, maybe not now
                 for key in keys:
-                    if (key, k + 1) in fk or self.is_automatic(key) or key in r.inexact_keys:
+                    if self.is_automatic(key) or key in r.inexact_keys:
                         continue
-                    if key in r.final and len(self.writers.get(key, ())) > 1 and "[" not in key:
-                        if r.values.get(key) is not None:
-                            multi.setdefault(key, []).append(r.values[key])
+                    if key in multi:
+                        if key in r.final and r.values.get(key) is not None:
+                            multi[key].append(r.values[key])
                         continue
                     if key in r.final:
-                        new = r.values.get(key)
-                    else:
-                        new = ch[k].get(key)
-                        if new is None:
-                            new = self.value(key, k)
-                        if new is None and "[" in key:
-                            # a memory word never written before: its initial image, else zero
-                            # (simulators such as Verilator are 2-state)
-                            new = self.mem_initial(key)
-                            ref = self.value(key, k + 1) if new is None else None
-                            if ref is not None:
-                                new = pyslang.ConstantValue(pyslang.SVInt(f"{Engine._bits(ref)[0]}'h0"))
-                    if new is None:
+                        if r.values.get(key) is not None:
+                            written[key] = r.values[key]
                         continue
-                    if differs(key, k + 1, new):
-                        ch[k + 1][key] = new
+                    new = ch[k].get(key)
+                    if new is None:
+                        new = self.value(key, k)
+                    if new is None and "[" in key:
+                        # a memory word never written before: its initial image, else zero
+                        # (simulators such as Verilator are 2-state)
+                        new = self.mem_initial(key)
+                        ref = self.value(key, k + 1) if new is None else None
+                        if ref is not None:
+                            new = pyslang.ConstantValue(pyslang.SVInt(f"{Engine._bits(ref)[0]}'h0"))
+                    if new is not None:
+                        held.setdefault(key, new)
+            for key, new in list(held.items()) + list(written.items()):
+                if (key, k + 1) in fk or (key in written and new is not written[key]):
+                    continue
+                if differs(key, k + 1, new):
+                    ch[k + 1][key] = new
+                elif key in ch[k + 1]:
+                    del ch[k + 1][key]
             for key, vals in multi.items():
                 if (key, k + 1) in fk:
                     continue
@@ -2277,7 +2329,8 @@ class Engine:
                         nv ^= Engine._bits(v)[1] ^ ov          # each writer's changed bits
                     new = pyslang.ConstantValue(pyslang.SVInt(f"{w}'h{nv & ((1 << w) - 1):x}"))
                 except Exception:
-                    lost = lost or (k + 1, f"cannot combine the writers of {key}")
+                    if self.relevant(key):
+                        lost = lost or (k + 1, f"cannot combine the writers of {key}")
                     continue
                 if differs(key, k + 1, new):
                     ch[k + 1][key] = new
@@ -2324,13 +2377,26 @@ class Engine:
         return out
 
     def patched_units(self, path, lines):
-        """units of this engine whose statements touch `lines` of file `path`."""
+        """units of this engine whose statements touch `lines` of file `path`, or that call (transitively)
+        a function whose body does."""
         import os
         rp = os.path.realpath(path)
+        hit = lambda d: any(os.path.realpath(f) == rp and l in lines for f, l in d.lines)
+        fns = set()
+        for d in self.g.drivers:
+            if d.kind == "fn" and hit(d):
+                fns |= d.lhs
+        changed = bool(fns)
+        while changed:                                  # functions that call changed functions
+            changed = False
+            for d in self.g.drivers:
+                if d.kind == "fn" and d.deps & fns and not d.lhs <= fns:
+                    fns |= d.lhs; changed = True
         out = set()
         for uid, u in self.units.items():
             for d in u["drv"]:
-                if any(os.path.realpath(f) == rp and l in lines for f, l in self.g.drivers[d].lines):
+                dr = self.g.drivers[d]
+                if hit(dr) or (fns and dr.deps & fns):
                     out.add(uid); break
         return out
 

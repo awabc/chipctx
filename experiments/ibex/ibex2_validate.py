@@ -11,6 +11,7 @@ from chipctx.session import Session
 from chipctx.symptom import IsaSpec, elf_word_image, TOP
 from chipctx.validate import validate_patch
 from chipctx.edits import wrong_edit
+from chipctx.crosscheck import exactness
 EXT = os.environ.get("CHIPCTX_EXT", os.path.abspath(os.path.join(ROOT, "..", "ext")))
 OUT = os.path.join(ROOT, "results", "ibex2", "validate")
 MEM = "ibex_simple_system.u_ram.u_ram.mem"
@@ -46,9 +47,14 @@ def one(mid, max_runs):
         r = validate_patch(s, pf, target=buggy, max_runs=max_runs)
         r["edit"] = desc
         res["patches"][name] = r
+        gv = os.path.join(EXT, "vcd", f"rand_fixed_{m['prog'][:-4]}.vcd")
+        if name == "true" and os.path.exists(gv):        # real recording of the reference design, same program
+            r["exactness"] = exactness(s, pf, buggy, s.failing_vcd, gv, max_runs=max_runs)
         t = r["tests"]["failing"]
         print(mid, name, r["verdict"], r["seconds"], "s", t.get("replayed_through"), "/", t.get("edges"),
-              (t.get("failure") or {}).get("msg", "")[:70], t.get("reason", "")[:60], flush=True)
+              (t.get("failure") or {}).get("msg", "")[:70], t.get("reason", "")[:60],
+              ("exactness mismatches=%s over %s edges" % (r["exactness"]["mismatches"], r["exactness"]["edges"])) if "exactness" in r else "",
+              flush=True)
     json.dump(res, open(os.path.join(OUT, f"{mid}.json"), "w"), indent=1, default=str)
 
 

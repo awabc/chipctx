@@ -10,47 +10,9 @@ sys.path.insert(0, ROOT)
 from chipctx.session import Session
 from chipctx.validate import validate_patch, resimulate
 from chipctx.edits import wrong_edit
+from chipctx.crosscheck import exactness
 EXT = os.environ.get("CHIPCTX_EXT", os.path.abspath(os.path.join(ROOT, "..", "ext")))
 OUT = os.path.join(ROOT, "results", "eth2", "validate")
-
-
-def exactness(s, patched, target, test_vcd, golden_vcd, max_runs=3_000_000):
-    """Ground truth without re-simulation: the true fix IS the reference design, so replaying it on the
-    buggy recording must reproduce the reference design's own recording of the same test, signal for
-    signal, over the replay's exact range. Returns the number of (signal, edge) mismatches."""
-    from chipctx.validate import changed_lines, materialize
-    from chipctx.vcd import VCD
-    pt = materialize(patched)
-    files = [pt if os.path.realpath(f) == os.path.realpath(target) else f for f in s.files]
-    e = s.engine(test_vcd, files=files, fresh_vcd=True)
-    gold = VCD(golden_vcd, clock=None); gold.set_clocks(e.clocks())
-    gold.early = {gold.code_of[n] for n, c in e.vcd.code_of.items() if c in e.vcd.early and n in gold.code_of}
-    ch = e.replay({}, e.vcd.ncycles - 1, always=e.patched_units(pt, changed_lines(target, pt)), k_start=-1, max_runs=max_runs)
-    through = e.replayed_through if e.finished_at is None else min(e.replayed_through, e.finished_at - 1)
-    names = [n for n in e.vcd.code_of if n in gold.code_of and not e.is_automatic(n)]
-    bad, first = 0, None
-    for k in range(0, through + 1):
-        chk = ch.get(k, {})
-        for n in names:
-            g = gold.raw(n, k)
-            if g is None or "x" in g:
-                continue
-            v = chk.get(n)
-            if v is None:
-                r = e.vcd.raw(n, k)
-                if r is None or r == g or "x" in r:
-                    continue
-                bad += 1
-            else:
-                try:
-                    if e._bits(v)[1] == int(g, 2):
-                        continue
-                except Exception:
-                    continue
-                bad += 1
-            if first is None:
-                first = (n, k)
-    return dict(edges=through + 1, signals=len(names), mismatches=bad, first=first, horizon=e.horizon)
 
 
 def old_overfits(mid):

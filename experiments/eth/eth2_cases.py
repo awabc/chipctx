@@ -17,7 +17,7 @@ def case_for(d, failing):
     return dict(filelist="files_tb.f", top="tb", dut="tb.dut", failing_vcd=f"{failing}.vcd", checker=SPEC,
                 tests=[dict(name=t, vcd=f"{t}.vcd") for t in TESTS if os.path.exists(f"{d}/{t}.vcd")],
                 defines=DEFINES,
-                resim=dict(build=f"{HERE}/build.sh {{filelist}} {{outdir}}",
+                resim=dict(build=f"{HERE}/build.sh {{filelist}} {{outdir}} none",
                            run=f"{HERE}/run.sh {{outdir}} {{name}} {{args}}",
                            tests=[dict(name="sim", args=""), dict(name="seed2", args="+verilator+seed+2"),
                                   dict(name="seed3", args="+verilator+seed+3"), dict(name="inj", args="+errinj=00a50a52")]))
