@@ -93,6 +93,16 @@ class Run:
         if key in self.bound or key in self.final or key in self.declared:
             return
         self.bound.add(key)
+        if self.seq and self.e.is_clock(key):
+            # a clocked process reads its clock (or another clock) as data: at the edge it sees the
+            # post-edge value, not the state before the edge
+            cv = self.e.value(key, self.k + 1, sym)
+            if cv is not None:
+                try:
+                    self.ctx.createLocal(sym, cv)
+                except Exception:
+                    pass
+            return
         cv = self.override[key] if key in self.override else self.e.value(key, self.k, sym)
         if cv is not None:
             try:
@@ -1065,6 +1075,7 @@ class Engine:
         self.cycle_window = cycle_window
         self._computing = set()
         self._src_memo = {}
+        self._clock_codes, self._clock_epoch = set(), None
         self._auto, self._sinks = {}, None
         self.mem_init = {}
         self._wlog, self._tick_sets, self._tick_epoch = {}, {}, None
@@ -1173,6 +1184,13 @@ class Engine:
             self._sinks = {u for u in self.units if not self.units[u].get("rec")
                            and not any(self.relevant(k) for k in self._wr.get(u, ()))}
         return self._sinks
+
+    def is_clock(self, key):
+        """is `key` (or an alias sharing its waveform) one of the timeline's clocks?"""
+        if self._clock_epoch is not self.vcd.edge_of:
+            self._clock_codes = {self.vcd.code_of.get(c) for c in self.vcd.clocks} - {None} if hasattr(self.vcd, "clocks") else set()
+            self._clock_epoch = self.vcd.edge_of
+        return self.vcd.code_of.get(key) in self._clock_codes
 
     def _unit_name(self, uid):
         try:

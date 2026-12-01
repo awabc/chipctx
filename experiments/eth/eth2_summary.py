@@ -40,6 +40,17 @@ def main():
         hz = [min((t.get("horizon") or 10**9) for t in tests.values() if t["verdict"] == "open") for _, tests in opens]
         print(f"  true-fix OPEN: {len(opens)} (horizon edge median {statistics.median(hz)}); reasons:",
               dict(collections.Counter(next(t.get('reason', '')[:40] for t in tests.values() if t['verdict'] == 'open') for _, tests in opens)))
+    S = [json.load(open(f)) for f in sorted(glob.glob(f"{R}/resim/e*.json"))]
+    if S:
+        rows = [(x["id"], n, p) for x in S for n, p in x["patches"].items()]
+        dec = [r for r in rows if r[2]["agree"] is not None]
+        bad = [(i, n, p["replay"], p["resim"]) for i, n, p in dec if not p["agree"]]
+        print(f"\nground truth by re-simulation (Verilator rebuild + 4 tests), {len(S)} mutants, {len(rows)} patches:")
+        print(f"  REJECTED/CERTIFIED verdicts that agree with re-simulation: {len(dec) - len(bad)}/{len(dec)}" + (f"  DISAGREE: {bad}" if bad else ""))
+        op = [(i, n, p["resim"]) for i, n, p in rows if p["agree"] is None]
+        print(f"  OPEN verdicts decided by re-simulation: {len(op)}: " + ", ".join(f"{i} {n} -> {r}" for i, n, r in op))
+        rs = [p["resim_seconds"] for _, _, p in rows]
+        print(f"  re-simulation time: median {statistics.median(rs):.0f}s (build + 4 runs)")
     L = [json.load(open(f)) for f in sorted(glob.glob(f"{R}/localize/e*.json"))]
     if L:
         print(f"\nlocalization: tokens until the mutated line is visible (n = {len(L)}); hits = reached the line")

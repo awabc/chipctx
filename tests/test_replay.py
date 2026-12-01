@@ -57,6 +57,13 @@ def main():
     wrong = patched(src, "q <= in_data + 8'd2;", "q <= in_data + 8'd3;", d)
     assert validate_patch(sd, wrong, target=src)["verdict"] == "REJECTED"
     assert validate_patch(sd, src, target=src)["verdict"] == "REJECTED"
+    # a clocked process reading its own clock as data sees the post-edge value (1 at a rising edge)
+    ck = patched(src, "q <= in_data + 8'd2;", "q <= in_data + 8'd1;", d)
+    t2 = open(ck).read().replace("else if (in_valid && in_ready) begin", "else if (in_valid && in_ready && clk) begin")
+    open(ck, "w").write(t2)
+    assert validate_patch(sd, ck, target=src)["verdict"] == "CERTIFIED"
+    open(ck, "w").write(t2.replace("in_ready && clk)", "in_ready && !clk)"))
+    assert validate_patch(sd, ck, target=src)["verdict"] == "REJECTED"
     # structural patch: a new signal (absent from the recording) and a new continuous assignment
     sp = patched(src, "  logic [7:0] q;\n", "  logic [7:0] q;\n  logic [7:0] inc;\n  assign inc = in_data + 8'd1;\n", d)
     text = open(sp).read().replace("q <= in_data + 8'd2;", "q <= inc;")
