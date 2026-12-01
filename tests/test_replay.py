@@ -1,0 +1,83 @@
+"""Forward replay and reference-free patch validation (committed VCDs; no simulator needed).
+
+  1. Null replay is exact: re-executing every replayable unit of the design and testbench over a
+     recording reproduces it with zero differences (multi-clock + latch + untraced RAM; reactive
+     testbench).
+  2. Patch verdicts are sound and decided where they can be:
+       - a fix that never changes what the testbench reads: CERTIFIED over the whole run, also when
+         the patch adds a signal and a continuous assignment the recording does not have
+       - a wrong fix: REJECTED; the unpatched design: REJECTED
+       - a fix that changes a value the stimulus process waits on (in_ready): OPEN, with the horizon
+         at the first edge where that value changes, never a false certificate or rejection
+       - golden-run reference (limits case): true fix CERTIFIED, wrong fix REJECTED
+"""
+import os, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from chipctx.session import Session
+from chipctx.validate import validate_patch
+
+
+def null_replay(s, vcd):
+    e = s.engine(vcd, fresh_vcd=True)
+    ch = e.replay({}, e.vcd.ncycles - 1, always=[u for u, x in e.units.items() if not x.get("rec")], k_start=0,
+                  max_runs=10 ** 8)
+    assert e.replayed_through == e.vcd.ncycles - 1, (vcd, e.replayed_through, e.horizon)
+    n = sum(len(x) for x in ch.values())
+    assert n == 0, f"null replay of {os.path.basename(vcd)} changed {n} values, e.g. {sorted(ch.items())[:1]}"
+    return e.vcd.ncycles
+
+
+def patched(src, old, new, d):
+    text = open(src).read()
+    assert text.count(old) == 1, old
+    p = os.path.join(d, os.path.basename(src))
+    open(p, "w").write(text.replace(old, new))
+    return p
+
+
+def main():
+    d = tempfile.mkdtemp(prefix="chipctx_test_")
+    hs = os.path.join(HERE, "handshake")
+    sd = Session.from_case(os.path.join(hs, "case_data.json"))
+    sr = Session.from_case(os.path.join(hs, "case_ready.json"))
+    sl = Session.from_case(os.path.join(HERE, "limits", "case.json"))
+    # 1. null replay
+    n = null_replay(sd, sd.failing_vcd) + null_replay(sr, sr.failing_vcd) + null_replay(sl, sl.failing_vcd)
+    sg = Session(sd.files, "tb", os.path.join(hs, "golden.vcd"), dut="tb.d", defines=['VCDFILE=\\"x.vcd\\"'])
+    n += null_replay(sg, sg.failing_vcd)
+    print(f"null replay exact on 4 recordings ({n} edges)")
+    # 2a. data bug: the fix never changes the handshake -> whole-run certificate
+    src = sd.files[0]
+    true = patched(src, "q <= in_data + 8'd2;", "q <= in_data + 8'd1;", d)
+    r = validate_patch(sd, true, target=src)
+    assert r["verdict"] == "CERTIFIED", r
+    wrong = patched(src, "q <= in_data + 8'd2;", "q <= in_data + 8'd3;", d)
+    assert validate_patch(sd, wrong, target=src)["verdict"] == "REJECTED"
+    assert validate_patch(sd, src, target=src)["verdict"] == "REJECTED"
+    # structural patch: a new signal (absent from the recording) and a new continuous assignment
+    sp = patched(src, "  logic [7:0] q;\n", "  logic [7:0] q;\n  logic [7:0] inc;\n  assign inc = in_data + 8'd1;\n", d)
+    text = open(sp).read().replace("q <= in_data + 8'd2;", "q <= inc;")
+    open(sp, "w").write(text)
+    assert validate_patch(sd, sp, target=src)["verdict"] == "CERTIFIED"
+    open(sp, "w").write(text.replace("assign inc = in_data + 8'd1;", "assign inc = in_data + 8'd5;"))
+    assert validate_patch(sd, sp, target=src)["verdict"] == "REJECTED"
+    # 2b. ready bug: the fix changes in_ready, which the stimulus waits on -> OPEN at that edge
+    r = validate_patch(sr, patched(src, "assign in_ready = 1'b1;", "assign in_ready = !full || out_ready;", d), target=src)
+    t = r["tests"]["failing"]
+    assert r["verdict"] == "OPEN" and "in_ready" in t["reason"], r
+    e = sr.engine()
+    first_full = next(k for k in range(e.vcd.ncycles) if e.vcd.int("tb.d.full", k) == 1 and e.vcd.int("tb.d.out_ready", k) == 0)
+    assert t["horizon"] == first_full, (t["horizon"], first_full)
+    # 2c. golden-run reference (limits case)
+    ls = sl.files[0]
+    true = patched(ls, "wdata = din[7] ? (scramble ^ 8'h04) : scramble;", "wdata = scramble;", d)
+    assert validate_patch(sl, true, target=ls)["verdict"] == "CERTIFIED"
+    wrong = patched(ls, "scramble ^ 8'h04", "scramble ^ 8'h08", d)
+    assert validate_patch(sl, wrong, target=ls)["verdict"] == "REJECTED"
+    print(f"patch verdicts: data fix CERTIFIED (also as a structural patch with a new signal), wrong REJECTED, unpatched REJECTED; ready fix OPEN at edge {first_full} "
+          f"(stimulus reads in_ready); limits fix CERTIFIED, wrong REJECTED")
+
+
+if __name__ == "__main__":
+    main()

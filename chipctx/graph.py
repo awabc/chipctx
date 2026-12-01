@@ -46,6 +46,7 @@ class Driver:
     # AST handles for dynamic (execution) slicing; not used by the static cone
     unit: tuple | None = None     # ("proc", ProceduralBlock) | ("assign", ContinuousAssign) | ("port", ...) | ("netinit", ...)
     ast: object = None            # the AssignmentExpression this driver came from (procedural/assign)
+    recorded: str = ""            # non-empty: the process cannot be re-executed (reason); replay uses the recording
 
 
 @dataclass
@@ -121,6 +122,9 @@ class DesignGraph:
         self.files: set[str] = set()
         self.unsupported: collections.Counter = collections.Counter()
         self.symbols: dict = {}                    # key -> slang symbol (for dynamic evaluation)
+        # processes replay cannot re-execute (initial blocks, #delays, $urandom, file I/O, DPI, negedge-only):
+        # [{"inst", "lines", "reads", "writes", "reason"}]. Replay is exact only until a value they read changes.
+        self.recorded: list[dict] = []
 
     # --- construction helpers -------------------------------------------------
     def add_node(self, key, **kw):
@@ -195,6 +199,7 @@ class Builder:
         self.comp, self.sm = comp, sm
         self.g = DesignGraph()
         self._fn_cache = {}
+        self._realpath = {}
 
     # --- source locations --------------------------------------------------------
     def _loc(self, loc):
@@ -205,7 +210,11 @@ class Builder:
             f = sm.getFullPath(loc.buffer)
             if not f:
                 return None
-            return os.path.realpath(str(f)), sm.getLineNumber(loc)
+            f = str(f)
+            rp = self._realpath.get(f)
+            if rp is None:
+                rp = self._realpath[f] = os.path.realpath(f)     # one lstat walk per file, not per location
+            return rp, sm.getLineNumber(loc)
         except Exception:
             return None
 
@@ -534,7 +543,7 @@ class Builder:
         data = set(deps)
         d = Driver(0, ctx["kind"], ctx["inst"], lhs=set(lhs), deps=data | set(cond),
                    lines=set(lines) | ctx["head"], seq=ctx["seq"], dead=ctx.get("dead", False),
-                   unit=ctx.get("unit"), ast=getattr(self, "_cur_ast", None))
+                   unit=ctx.get("unit"), ast=getattr(self, "_cur_ast", None), recorded=ctx.get("recorded", ""))
         d.cdeps = set(cond) - data        # reached only through an enclosing condition / event control
         if ctx["seq"]:
             # a flop holds its value when not assigned: next state depends on itself
@@ -585,6 +594,10 @@ class Builder:
                     kind = "ff" if seq else ("latch" if "Latch" in pk else "comb")
                 ctx = dict(kind=kind, inst=inst_path, seq=seq, unit=("proc", m),
                            head=self._head_line(m.syntax.sourceRange) if m.syntax else set())
+                obstacle = self.replay_obstacle(m, kind)
+                if obstacle:
+                    self._record_proc(m, inst_path, obstacle)
+                    ctx["recorded"] = obstacle
                 if kind == "init":
                     continue
                 # event control signals (clock, async reset) are control deps of every assignment
@@ -611,6 +624,117 @@ class Builder:
                 pass
             elif k == SK.Subroutine:
                 pass   # added lazily when called
+
+    # system calls whose result is not a function of the design's values (or that do I/O):
+    # a process that calls one cannot be re-executed from the recording
+    NONDET_CALLS = {"$urandom", "$random", "$urandom_range", "$dist_uniform", "$dist_normal", "$dist_exponential",
+                    "$dist_poisson", "$dist_chi_square", "$dist_t", "$dist_erlang", "$time", "$stime", "$realtime",
+                    "$fopen", "$fread", "$fscanf", "$sscanf", "$fgets", "$fgetc", "$ungetc", "$feof", "$ftell",
+                    "$readmemh", "$readmemb", "$value$plusargs", "$test$plusargs", "$system", "$get_initial_random_seed"}
+
+    ENDS_RUN = {"$finish", "$stop", "$fatal"}
+
+    def replay_obstacle(self, m, kind):
+        """Why procedural block `m` cannot be re-executed edge by edge from recorded values ('' if it can)."""
+        if kind == "init":
+            return "initial/final block"
+        body = m.body
+        top_timing = body.kind == ST.Timed
+        if top_timing:
+            tk = str(body.timing.kind).split(".")[-1]
+            if "Delay" in tk:
+                return "#delay timing"
+            edges = []
+            def walk(tm):
+                k = str(tm.kind).split(".")[-1]
+                if k == "SignalEvent":
+                    edges.append(str(tm.edge).split(".")[-1])
+                elif k == "EventList":
+                    for ev in tm.events:
+                        walk(ev)
+            try:
+                walk(body.timing)
+            except Exception:
+                pass
+            if edges and not any(e in ("PosEdge", "BothEdges") for e in edges):
+                return "negedge-only event control"
+        found = []
+        inner = body.stmt if top_timing else body
+        def cb(x):
+            try:
+                k = x.kind
+            except Exception:
+                return True
+            if isinstance(k, ST) and k in (ST.Timed, ST.Wait, ST.WaitFork, ST.WaitOrder):
+                found.append("timing control inside the block")
+            elif isinstance(k, EK) and k == EK.Call:
+                try:
+                    if x.isSystemCall:
+                        nm = x.subroutineName
+                        if nm in self.NONDET_CALLS:
+                            found.append(f"calls {nm}")
+                        # $finish / $stop in a clocked process: replayable (replay notes where it fires)
+                    elif x.subroutine is not None and "DPI" in str(getattr(x.subroutine, "flags", "")):
+                        found.append("calls a DPI import")
+                except Exception:
+                    pass
+            return True
+        try:
+            inner.visit(cb)
+        except Exception:
+            pass
+        return found[0] if found else ""
+
+    def _record_proc(self, m, inst_path, reason):
+        """reads = None when they cannot be determined (the block did not elaborate): replay must then
+        treat any change in the block's scope as visible to it."""
+        reads, fns, writes = set(), set(), set()
+        bad = []
+        try:
+            self._stmt_reads_all(m.body, reads, fns)
+        except Exception:
+            bad.append("visit")
+        def cb(x):
+            try:
+                k = x.kind
+                if "Invalid" in str(k):
+                    bad.append(str(k))
+                elif isinstance(k, EK) and k == EK.Assignment:
+                    self.lvals(x.left, writes, set(), set())
+            except Exception:
+                pass
+            return True
+        try:
+            m.body.visit(cb)
+        except Exception:
+            bad.append("visit")
+        if "Invalid" in str(m.body.kind):
+            bad.append("body")
+        timing, ends = [], []
+        def cb2(x):
+            try:
+                k = x.kind
+                if isinstance(k, ST) and k in (ST.Timed, ST.Wait, ST.WaitFork, ST.WaitOrder):
+                    timing.append(1)
+                elif isinstance(k, EK) and k == EK.Call and x.isSystemCall and x.subroutineName in self.ENDS_RUN:
+                    ends.append(1)
+            except Exception:
+                pass
+            return True
+        try:
+            m.body.visit(cb2)
+        except Exception:
+            timing.append(1)
+        pk = str(m.procedureKind)
+        if "Final" in pk:
+            affects = False                       # runs after the last edge
+        elif "Initial" in pk and not timing and m.body.kind != ST.Timed:
+            affects = False                       # runs once at time 0, before any replayed change
+        else:
+            affects = bool(writes) or bool(ends) or bool(bad)
+        lines = self._lines(m.syntax.sourceRange) if m.syntax else set()
+        self.g.recorded.append(dict(inst=inst_path, lines=sorted(lines)[:1], reads=None if bad else reads,
+                                    writes=writes, reason=reason, affects=affects, ends_run=bool(ends)))
 
     def _ev(self, x, out):
         try:

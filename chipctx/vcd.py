@@ -89,8 +89,9 @@ class VCD:
         code = self.code_of.get(name)
         if code is None:
             return None
-        if k < 0:
+        if k < -1:
             return "x" * self.width[code]
+        # k = -1: the initial state, before the first edge (the simulator's time-0 values)
         tlim = self.edges[k + 1] if k + 1 < self.ncycles else float("inf")
         ts = self.times[code]
         # testbench inputs that change exactly at an edge's timestamp are seen by that edge

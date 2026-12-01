@@ -36,3 +36,24 @@ def ops_for(line):
     for m in re.finditer(r"1'b[01]", s):
         out.append(("const", m.start(), m.end(), "1'b1" if m.group() == "1'b0" else "1'b0"))
     return out
+
+
+def wrong_edit(m, lines, seed=None):
+    """A plausible WRONG fix for single-line mutant m (dict with line, start, new, before, id): a different
+    single-token edit of the mutated line that does not touch the mutated span (so it cannot undo the
+    mutation), else an edit of a nearby line. Returns (line number, new text) or None."""
+    import random
+    ops = ops_for(lines[m["line"] - 1])
+    random.Random(seed if seed is not None else m["id"]).shuffle(ops)
+    for op in ops:
+        if op[1] <= m["start"] + len(m["new"]) and op[2] >= m["start"]:
+            continue
+        s = lines[m["line"] - 1]; new = s[:op[1]] + op[3] + s[op[2]:]
+        if new.strip() != m["before"].strip() and new != s:
+            return m["line"], new
+    for dl in (1, -1, 2, -2, 3, -3):
+        ln = m["line"] + dl
+        if 0 < ln <= len(lines) and ops_for(lines[ln - 1]):
+            op = ops_for(lines[ln - 1])[0]; s = lines[ln - 1]
+            return ln, s[:op[1]] + op[3] + s[op[2]:]
+    return None

@@ -1,0 +1,204 @@
+"""Reference-free patch validation by replay, with a proven validity horizon.
+
+For every recording of the design (the failing run and any other tests), the patched statements are
+re-executed from time 0 on the recorded values, the change propagates event by event through the
+design AND the replayable part of the testbench (loopbacks, monitors, memories), and the spec is
+evaluated on the replayed run as it goes. Per test:
+
+  fail        the spec fails at a state before the horizon. Sound refutation: replay is exact
+              there, so the real re-simulation fails the same way.
+  pass        the replay covered the whole run exactly and the spec passed. Sound certificate.
+  open        no failure up to state H, but at H the patch changes a value that a process replay
+              cannot re-execute reads (e.g. testbench stimulus waiting on ready), or the replay
+              budget ran out. Undecided after H: re-simulate (resim) to decide.
+
+Overall: INVALID if the patched design does not elaborate, REJECTED if any test fails, CERTIFIED
+if every test passes, otherwise OPEN (with the horizons), or decided by re-simulation when the
+session has a `resim` recipe.
+
+  python -m chipctx.validate <case.json> <patched file> [--resim]
+"""
+import difflib, json, os, subprocess, sys, tempfile, time
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+
+def changed_lines(orig, new):
+    a, b = open(orig, errors="ignore").read().split("\n"), open(new, errors="ignore").read().split("\n")
+    out = set()
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b).get_opcodes():
+        if tag != "equal":
+            out |= set(range(j1 + 1, max(j2, j1 + 1) + 1))
+    return out
+
+
+def _target(session, patched_file, target=None):
+    if target:
+        return target
+    t = [f for f in session.files if os.path.basename(f) == os.path.basename(patched_file)]
+    if len(t) != 1:
+        raise ValueError(f"{patched_file}: {len(t)} design files have that name; pass target=")
+    return t[0]
+
+
+def materialize(patched_file):
+    """Copy a candidate to a path unique to its content: the elaborator caches sources by path, so a
+    file rewritten in place (the next candidate) must never reuse a path."""
+    import hashlib, shutil
+    data = open(patched_file, "rb").read()
+    d = os.path.join(tempfile.gettempdir(), "chipctx_patches", hashlib.sha1(data).hexdigest()[:16])
+    p = os.path.join(d, os.path.basename(patched_file))
+    if not os.path.exists(p):
+        os.makedirs(d, exist_ok=True)
+        tmp = p + ".tmp"
+        open(tmp, "wb").write(data)
+        os.replace(tmp, p)
+    return p
+
+
+def validate_on(session, vcd_path, patched_file, target, max_runs=3_000_000, every=64):
+    """Replay the patched design on one recording. Returns a per-test verdict dict."""
+    from chipctx.spec import Trace
+    t0 = time.time()
+    if os.path.realpath(patched_file) != os.path.realpath(target):
+        patched_file = materialize(patched_file)
+    files = [patched_file if os.path.realpath(f) == os.path.realpath(target) else f for f in session.files]
+    lines = changed_lines(target, patched_file)
+    g = session.graph(files)
+    if g.n_errors > session.graph().n_errors:      # new elaboration errors (the original may have its own)
+        return dict(verdict="invalid", reason="the patched design does not elaborate: " + (g.errors[0][:300] if g.errors else ""),
+                    seconds=round(time.time() - t0, 1))
+    e = session.engine(vcd_path, files=files, fresh_vcd=True)
+    if not lines:                                  # the recorded design itself: judge the recording
+        f = session.checker()(Trace(e))
+        r = dict(edges=e.vcd.ncycles, replayed_through=e.vcd.ncycles - 1, reason="identical to the recorded design",
+                 seconds=round(time.time() - t0, 1))
+        r.update(verdict="fail", failure=f[0].to_json()) if f else r.update(verdict="pass")
+        return r
+    units = e.patched_units(patched_file, lines)
+    if not units:
+        return dict(verdict="open", reason="the patch changes no executable statement (declarations, ports or "
+                    "new processes are not replayed): re-simulate", seconds=round(time.time() - t0, 1))
+    spec = session.checker()
+    n = e.vcd.ncycles
+    found = {}
+
+    def monitor(ch, k):
+        f = spec(Trace(e, ch, k_end=k), k, complete=False)
+        if f:
+            found["f"] = f[0]
+            return True
+        return False
+
+    # from the initial state (before the first edge), so a patch that acts at the very first edge is replayed too
+    ch = e.replay({}, n - 1, always=units, k_start=-1, max_runs=max_runs, monitor=monitor, monitor_every=every)
+    through = e.replayed_through
+    finished = e.finished_at is not None and e.horizon is None
+    if finished:
+        through = min(through, e.finished_at - 1)      # the patched run is complete: it ends here
+    elif through >= n - 1 and _outlives_recording(e, ch, n):
+        e.horizon = (n - 1, "the recording ends with $finish, which the patched design no longer executes there")
+        through = n - 2
+    res = dict(edges=n, replayed_through=through, patched_units=len(units),
+               changed_values=sum(len(v) for v in ch.values()), runs=e.stats["replay_runs"])
+    complete = finished or (through >= n - 1)
+    if "f" not in found and through is not None and through >= 0:
+        # the last monitor call may predate the horizon / budget stop: check exactly what is exact
+        f = spec(Trace(e, ch, k_end=through), through, complete=complete)
+        if f:
+            found["f"] = f[0]
+    if "f" in found and found["f"].k <= through:
+        res.update(verdict="fail", failure=found["f"].to_json())
+    elif complete:
+        res.update(verdict="pass")
+        if finished:
+            res["finished_at"] = e.finished_at
+    else:
+        h = e.horizon[1] if e.horizon else ""
+        why = (h if h.startswith(("cannot", "the recording")) else
+               f"the patch changes {h} at edge {e.horizon[0]}, which a non-replayable process reads" if e.horizon
+               else "replay budget exhausted")
+        res.update(verdict="open", horizon=e.horizon[0] if e.horizon else through + 1, reason=why)
+    res["seconds"] = round(time.time() - t0, 1)
+    return res
+
+
+def _outlives_recording(e, ch, n):
+    """Did the recording end because a replayable process ran $finish at its last edge, while in the
+    patched replay that process does not finish there? Then the patched run continues past the end of
+    the recording."""
+    from chipctx.dyn import Run
+    k = n - 2
+    if k < 0:
+        return False
+    for uid, u in e.units.items():
+        if not u["seq"] or u.get("rec") or not e.ticks(uid, k + 1):
+            continue
+        r0 = e.run(uid, k)
+        if r0.finished:
+            r = Run(e, uid, k, override=dict(ch.get(k, {})))
+            if not r.finished:
+                return True
+    return False
+
+
+def validate_patch(session, patched_file, target=None, tests=None, resim=False, stop_on_fail=True, **kw):
+    target = _target(session, patched_file, target)
+    out, t0 = dict(patch=os.path.basename(patched_file), tests={}), time.time()
+    for name, vcd in (tests or session.all_tests()):
+        r = validate_on(session, vcd, patched_file, target, **kw)
+        out["tests"][name] = r
+        if r["verdict"] in ("fail", "invalid") and stop_on_fail:
+            break
+    vs = [r["verdict"] for r in out["tests"].values()]
+    out["verdict"] = ("INVALID" if "invalid" in vs else "REJECTED" if "fail" in vs else
+                      "CERTIFIED" if all(v == "pass" for v in vs) else "OPEN")
+    if out["verdict"] == "OPEN" and resim and session.resim:
+        out["resim"] = resimulate(session, patched_file, target)
+        out["verdict"] = "REJECTED (resim)" if not out["resim"]["ok"] else "CERTIFIED (resim)"
+    out["seconds"] = round(time.time() - t0, 1)
+    return out
+
+
+def resimulate(session, patched_file, target):
+    """Escalation: rebuild with the patch and re-run every test, then apply the same spec to the new
+    recordings. Slow (a full build), but decides what replay leaves open."""
+    from chipctx.session import Session
+    from chipctx.spec import Trace
+    t0 = time.time()
+    r = session.resim
+    d = tempfile.mkdtemp(prefix="chipctx_resim_")
+    patched_file = materialize(patched_file)
+    fl = os.path.join(d, "files.f")
+    open(fl, "w").write("\n".join(patched_file if os.path.realpath(f) == os.path.realpath(target) else f
+                                  for f in session.files) + "\n")
+    out = os.path.join(d, "out")
+    subprocess.run(r["build"].format(filelist=fl, outdir=out), shell=True, cwd=session.base, capture_output=True)
+    res = dict(tests={})
+    ok = True
+    for t in r.get("tests", [{"name": "sim", "args": ""}]):
+        if t["name"] != "sim":
+            subprocess.run(r["run"].format(outdir=out, name=t["name"], args=t.get("args", "")), shell=True,
+                           cwd=session.base, capture_output=True)
+        vcd = r.get("vcd", "{outdir}/{name}.vcd").format(outdir=out, name=t["name"])
+        if not os.path.exists(vcd):
+            res["tests"][t["name"]] = "no waveform (build or run failed)"; ok = False; continue
+        s2 = Session(session.files, session.top, vcd, dut=session.dut, vcd_prefix=session.vcd_prefix,
+                     defines=session.defines, incdirs=session.incdirs, params=session.params,
+                     checker=session.checker(), base=session.base)
+        s2._graphs = session._graphs
+        f = s2.checker()(Trace(s2.engine(vcd, fresh_vcd=True)))
+        res["tests"][t["name"]] = f[0].to_json() if f else "pass"
+        ok = ok and not f
+    res.update(ok=ok, seconds=round(time.time() - t0, 1), dir=d)
+    return res
+
+
+def main():
+    from chipctx.session import Session
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    s = Session.from_case(a[0])
+    print(json.dumps(validate_patch(s, a[1], resim="--resim" in sys.argv), indent=1, default=str))
+
+
+if __name__ == "__main__":
+    main()

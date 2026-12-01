@@ -1,1 +1,1 @@
-{"filelist": "files.f", "top": "dut", "vcd_prefix": "tb.d", "golden_vcd": "golden.vcd", "failing_vcd": "bug.vcd", "defines": ["BUG"]}
+{"filelist": "files.f", "top": "dut", "vcd_prefix": "tb.d", "golden_vcd": "golden.vcd", "failing_vcd": "bug.vcd", "defines": ["BUG", "VCDFILE=\\\"x.vcd\\\""]}

@@ -1,4 +1,5 @@
-"""Automatic localization by validated repair: walk the execution why-slice's statements in causal
+"""Automatic localization by validated repair (search_session: reference-free, spec + testbench-in-the-loop
+replay; search: the original golden-run version, kept to reproduce results/ethrepair): walk the execution why-slice's statements in causal
 order, try small edits, validate each by replay (failing run + reference run), stop at the
 first edit that passes. Output: a localized line, a candidate fix, and its replay certificate.
 
@@ -104,10 +105,79 @@ def search(files, top, prefix, golden, failing, ref_files, families=("ops", "non
     return dict(found=False, checks=checks, lines_tried=min(len(lines), max_lines), seconds=round(time.time() - t0, 1))
 
 
+def search_session(session, families=("ops", "nonin"), max_lines=25, max_checks=400, workdir=None, resim=False):
+    """Reference-free repair search: statements of the execution why-slice from the spec's symptom, in
+    causal order (DUT code only); small edits of each, validated by testbench-in-the-loop replay of every
+    recorded test (chipctx.validate). Stops at the first CERTIFIED edit; OPEN edits (undecided beyond a
+    horizon) are collected and, with resim=True, decided by re-simulation."""
+    from chipctx.validate import validate_patch
+    import tempfile
+    t0 = time.time()
+    workdir = workdir or tempfile.mkdtemp(prefix="chipctx_repair_")
+    sym = session.symptom()
+    if sym is None or not sym.targets:
+        return dict(found=False, reason="no signal-level symptom", seconds=round(time.time() - t0, 1))
+    g = session.graph()
+    e = session.engine(prune=True)
+    order, _ = e.why([t for t, _ in sym.targets], sym.k)
+    design = {os.path.realpath(f) for f in session.files}
+    lines, seen, mod_sigs = [], set(), {}
+    for d in order:
+        dr = g.drivers[d]
+        if not (dr.inst == session.dut or dr.inst.startswith(session.dut + ".")):
+            continue                               # never edit the testbench
+        for f, l in sorted(dr.lines):
+            if (f, l) in seen or os.path.realpath(f) not in design:
+                continue
+            seen.add((f, l)); lines.append((f, l, dr.inst))
+        for n in dr.deps:
+            info = g.nodes.get(n)
+            if info and info.type_str in ("logic", "reg", "wire", "bit", "logic[0:0]") and n.startswith(dr.inst + "."):
+                mod_sigs.setdefault(dr.inst, []).append(n[len(dr.inst) + 1:])
+    checks, opens, verdicts = 0, [], {}
+    for rank, (f, l, inst) in enumerate(lines[:max_lines]):
+        src = open(f, errors="ignore").read().split("\n")
+        line = src[l - 1]
+        edits = []
+        if "ops" in families:
+            edits += [line[:o[1]] + o[3] + line[o[2]:] for o in ops_for(line)]
+        if "nonin" in families:
+            sigs = [x for x in dict.fromkeys(mod_sigs.get(inst, [])) if "." not in x and x not in line][:6]
+            edits += ternary_edits(line) + term_edits(line, sigs)
+        for new in dict.fromkeys(edits):
+            if new == line or checks >= max_checks:
+                continue
+            P = list(src); P[l - 1] = new
+            pf = os.path.join(workdir, f"c{checks:04d}_" + os.path.basename(f)); open(pf, "w").write("\n".join(P))
+            checks += 1
+            r = validate_patch(session, pf, target=f, stop_on_fail=True)
+            verdicts[r["verdict"]] = verdicts.get(r["verdict"], 0) + 1
+            cand = dict(file=os.path.basename(f), line=l, rank=rank, edit=new.strip(), original=line.strip(), patch=pf,
+                        seconds_to_decide=r["seconds"])
+            if r["verdict"] == "CERTIFIED":
+                return dict(found=True, certified=True, **cand, checks=checks, verdicts=verdicts, opens=opens,
+                            seconds=round(time.time() - t0, 1), symptom_edge=sym.k)
+            if r["verdict"] == "OPEN":
+                opens.append(dict(cand, horizons={t: x.get("horizon") for t, x in r["tests"].items()}))
+                if resim:
+                    from chipctx.validate import resimulate
+                    rs = resimulate(session, pf, f)
+                    opens[-1]["resim_ok"] = rs["ok"]
+                    if rs["ok"]:
+                        return dict(found=True, certified=True, by_resim=True, **cand, checks=checks, verdicts=verdicts,
+                                    opens=opens, seconds=round(time.time() - t0, 1), symptom_edge=sym.k)
+    return dict(found=False, checks=checks, verdicts=verdicts, opens=opens, lines_tried=min(len(lines), max_lines),
+                seconds=round(time.time() - t0, 1))
+
+
 if __name__ == "__main__":
     c = load_case(sys.argv[1])
-    files = read_filelist(c["filelist"])
-    ref = read_filelist(c.get("reference_filelist", c["filelist"]))
     fam = tuple(sys.argv[2].split(",")) if len(sys.argv) > 2 else ("ops", "nonin")
-    print(json.dumps(search(files, c["top"], c.get("vcd_prefix", "tb.dut"), c["golden_vcd"], c["failing_vcd"], ref, fam,
-                            defines=c.get("defines", [])), indent=1))
+    if c.get("checker") or not c.get("golden_vcd"):
+        from chipctx.session import Session
+        print(json.dumps(search_session(Session.from_case(sys.argv[1]), fam, resim="--resim" in sys.argv), indent=1))
+    else:                                          # legacy: golden-run reference (check A + check B)
+        files = read_filelist(c["filelist"])
+        ref = read_filelist(c.get("reference_filelist", c["filelist"]))
+        print(json.dumps(search(files, c["top"], c.get("vcd_prefix", "tb.dut"), c["golden_vcd"], c["failing_vcd"], ref, fam,
+                                defines=c.get("defines", [])), indent=1))

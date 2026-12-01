@@ -1,0 +1,1 @@
+{"filelist": "files.f", "top": "tb", "dut": "tb.d", "failing_vcd": "bug_ready.vcd", "checker": "spec_hs.py:checker", "defines": ["BUG_READY", "VCDFILE=\\\"x.vcd\\\""]}

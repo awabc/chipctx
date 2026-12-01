@@ -66,6 +66,9 @@ class Run:
         self.values = {}                    # key -> ConstantValue (final, this run)
         self.declared = set()
         self.ctrl = []
+        self.finished = False
+        self.inexact = False                # a statement's value was taken from the recording, not computed
+        self.inexact_keys = set()
         self.fallback = False
         self.ctx = None
         sym = u["sym"]
@@ -115,10 +118,12 @@ class Run:
                 and getattr(x.value.symbol.type, "isUnpackedArray", False))
 
     def _has_unpacked(self, expr):
+        """does the expression need the fallback evaluator: unpacked-array element reads, or hierarchical
+        references (slang's constant evaluator does not resolve those through bound locals)?"""
         found = []
         def cb(x):
             try:
-                if Run._is_unp_sel(x):
+                if Run._is_unp_sel(x) or x.kind == EK.HierarchicalValue:
                     found.append(1)
             except Exception:
                 pass
@@ -139,6 +144,14 @@ class Run:
         M = (1 << w) - 1 if w else -1
         if not self._has_unpacked(x):
             bw, bv, bx, bz = Engine._bits(self.ev(x))
+            return bw, bv, bx | bz
+        if k == EK.HierarchicalValue:
+            key = x.symbol.hierarchicalPath
+            self.bound.add(key)
+            cv = self.override[key] if key in self.override else self.e.value(key, self.k, x.symbol)
+            if cv is None:
+                raise _Unknown()
+            bw, bv, bx, bz = Engine._bits(cv)
             return bw, bv, bx | bz
         if Run._is_unp_sel(x):
             ek = self._elem(x.value.symbol.hierarchicalPath, x.selector)
@@ -341,11 +354,17 @@ class Run:
         return len(self.defs) - 1
 
     def _src(self, *exprs):
+        memo = self.e._src_memo
         out = set()
         b = getattr(self.e.g, "_builder", None)
         for x in exprs:
             try:
-                out |= b._lines(x.sourceRange)
+                rng = x.sourceRange
+                lid = (locid(rng.start), locid(rng.end))
+                ls = memo.get(lid)
+                if ls is None:
+                    ls = memo[lid] = frozenset(b._lines(rng))
+                out |= ls
             except Exception:
                 pass
         return frozenset(out)
@@ -391,6 +410,8 @@ class Run:
         return self.e.writes_of(st)
 
     def assign(self, a):
+        if self._assign_whole_unpacked(a):
+            return
         keys, iext, iloc = self.lhs_keys(a.left)
         ext, loc, rk = self.reads_rk(a.right)
         if self.e.prune and not a.isCompound:
@@ -479,10 +500,27 @@ class Run:
                 if r0 is None or str(r0) == "<unset>":
                     if len(keys) == 1 and a.left.kind in (EK.NamedValue, EK.HierarchicalValue):
                         self.ctx.createLocal(keys[0][0], self.ev(a.right))
+                    elif len(keys) == 1 and a.left.kind in (EK.RangeSelect, EK.ElementSelect) \
+                            and a.left.value.kind in (EK.NamedValue, EK.HierarchicalValue) and not a.isCompound:
+                        # x[sel] = expr where expr needs the fallback evaluator: merge by hand
+                        s0 = keys[0][0]
+                        lo, width = self._sel_range(a.left)
+                        old = self.ctx.findLocal(s0)
+                        if old is None:
+                            raise _Unknown()
+                        ow, ov, ox, oz = Engine._bits(pyslang.ConstantValue(old) if not isinstance(old, pyslang.ConstantValue) else old)
+                        _, v, vx, vz = Engine._bits(self.ev(a.right))
+                        if ox or oz or vx or vz or lo < 0 or lo + width > ow:
+                            raise _Unknown()
+                        m = ((1 << width) - 1) << lo
+                        self.ctx.createLocal(s0, pyslang.ConstantValue(pyslang.SVInt(f"{ow}'h{(ov & ~m) | ((v << lo) & m):x}")))
                     else:
                         raise _Unknown()
             else:
                 rv = self.ev(a.right)
+                if len(keys) == 1 and keys[0][0] is None and a.left.kind in (EK.RangeSelect, EK.ElementSelect) \
+                        and not Run._is_unp_sel(a.left):
+                    rv = self._merge_elem_partial(a.left, keys[0][1], rv, nb)
         except _Unknown:
             val_ok = False
         drv = self.e.asg2drv.get((self.inst, locid(a.sourceRange)))
@@ -494,6 +532,8 @@ class Run:
         for s, key in keys:
             self.final[key] = d
             if not val_ok:
+                self.inexact = True            # replay cannot trust this run's values for these keys
+                self.inexact_keys.add(key)
                 # value unknown (e.g. reads an unpacked array): use the recorded value
                 cv = self.e.value(key, self.k + (1 if self.seq else 0), s)
                 if cv is not None and s is not None:
@@ -566,7 +606,8 @@ class Run:
             if x.kind == EK.Assignment:
                 self.assign(x)
             elif x.kind == EK.Call and x.isSystemCall:
-                pass
+                if x.subroutineName in ("$finish", "$stop", "$fatal"):
+                    self.finished = True           # the simulation ends at this edge
             else:
                 raise _Unknown()
         elif k == ST.Conditional:
@@ -683,6 +724,17 @@ class Run:
             drv = self.e.unit_drv(self.uid)
             if direction == "In":
                 key = isym.hierarchicalPath
+                rng = self._whole_unpacked(isym, x)
+                if rng is not None:                  # whole unpacked array: element by element
+                    src = x.symbol.hierarchicalPath
+                    d = self.new_def(drv, {src}, set())
+                    for i in rng:
+                        sk, dk = f"{src}[{i}]", f"{key}[{i}]"
+                        v = self.override[sk] if sk in self.override else self.e.value(sk, self.k)
+                        self.final[dk] = d
+                        if v is not None:
+                            self.values[dk] = v
+                    return
                 ext, loc = self.reads(x)
                 d = self.new_def(drv, ext, loc)
                 self.final[key] = d
@@ -692,17 +744,194 @@ class Run:
                     pass
             else:
                 ikey = isym.hierarchicalPath
+                rng = self._whole_unpacked(isym, x)
+                if rng is not None:                  # whole unpacked array: element by element
+                    dst = x.symbol.hierarchicalPath
+                    d = self.new_def(drv, {ikey}, set())
+                    for i in rng:
+                        sk, dk = f"{ikey}[{i}]", f"{dst}[{i}]"
+                        v = self.override[sk] if sk in self.override else self.e.value(sk, self.k)
+                        self.final[dk] = d
+                        if v is not None:
+                            self.values[dk] = v
+                    return
                 self.bind(isym, ikey)
                 keys, iext, iloc = self.lhs_keys(x)
                 d = self.new_def(drv, {ikey} | iext, iloc)
                 for s, key in keys:
                     self.final[key] = d
-                    if s is not None and len(keys) == 1:
-                        v = self.override[ikey] if ikey in self.override else self.e.value(ikey, self.k, isym)
-                        if v is not None:
-                            self.values[key] = v
+                v = self.override[ikey] if ikey in self.override else self.e.value(ikey, self.k, isym)
+                if v is not None:
+                    self._port_out_values(x, keys, v)
         else:
             raise _Unknown()
+
+    def _sel_range(self, sel):
+        """(lo, width) of a one-level packed select (x[i], x[a:b], x[a +: w], x[a -: w]) relative to the
+        lowest bit of the selected value's packed range."""
+        t = sel.value.type
+        rng = t.getFixedRange() if hasattr(t, "getFixedRange") else t.range
+        lower = min(rng.left, rng.right)
+        if sel.kind == EK.ElementSelect:
+            w = sel.type.bitWidth
+            i = Engine._bits(self.ev(sel.selector))[1]
+            return (i - lower) * w, w
+        sk = str(sel.selectionKind).split(".")[-1]
+        a, b = Engine._bits(self.ev(sel.left))[1], Engine._bits(self.ev(sel.right))[1]
+        if sk == "Simple":
+            return min(a, b) - lower, abs(a - b) + 1
+        if sk == "IndexedUp":
+            return a - lower, b
+        return a - b + 1 - lower, b
+
+    def _merge_elem_partial(self, lhs, key, rv, nb):
+        """x[a][sel] <= v for an unpacked element x[a]: merge v into the element's value. Successive
+        nonblocking partial writes in one block (byte lanes) accumulate on the pending value."""
+        x = lhs.value
+        while x.kind == EK.Conversion:
+            x = x.operand
+        if not Run._is_unp_sel(x):
+            raise _Unknown()                          # deeper select chains: not modelled
+        lo, width = self._sel_range(lhs)
+        if nb and key in self.nb_pending:
+            old = self.nb_pending[key][1]
+        elif key in self.values:
+            old = self.values[key]
+        else:
+            old = self.override[key] if key in self.override else self.e.value(key, self.k)
+        if old is None:
+            raise _Unknown()
+        ew, ov, ox, oz = Engine._bits(old)
+        _, v, vx, vz = Engine._bits(rv)
+        if vx or vz or lo < 0 or lo + width > ew:
+            raise _Unknown()
+        m = ((1 << width) - 1) << lo
+        nv = (ov & ~m) | ((v << lo) & m)
+        return pyslang.ConstantValue(pyslang.SVInt(f"{ew}'h{nv:x}"))
+
+    def _assign_whole_unpacked(self, a):
+        """dst = src for two whole unpacked arrays: element by element (blocking or nonblocking)."""
+        l, r = a.left, a.right
+        while r.kind == EK.Conversion:
+            r = r.operand
+        if a.isCompound or l.kind not in (EK.NamedValue, EK.HierarchicalValue):
+            return False
+        rng = Run._whole_unpacked(None, l)
+        if rng is None:
+            return False
+        nb = bool(getattr(a, "isNonBlocking", False))
+        drv = self.e.asg2drv.get((self.inst, locid(a.sourceRange)))
+        dst = l.symbol.hierarchicalPath
+        if r.kind == EK.SimpleAssignmentPattern:          # dst = '{e0, e1, ...} in declared index order
+            el = list(r.elements)
+            t = l.symbol.type.range
+            order = list(range(t.left, t.right + 1)) if t.left <= t.right else list(range(t.left, t.right - 1, -1))
+            if len(el) != len(order):
+                return False
+            ext, loc = set(), set()
+            for x in el:
+                e_, l_ = self.reads(x); ext |= e_; loc |= l_
+            d = self.new_def(drv, ext, loc, lines=self._src(a))
+            for i, x in zip(order, el):
+                v = self.ev(x)
+                dk = f"{dst}[{i}]"
+                if nb:
+                    self.nb_pending[dk] = (None, _copy_cv(v)); self.nb_final[dk] = d
+                else:
+                    self.values[dk] = v; self.final[dk] = d
+            return True
+        if r.kind not in (EK.NamedValue, EK.HierarchicalValue) or Run._whole_unpacked(None, r) != rng:
+            return False
+        src = r.symbol.hierarchicalPath
+        d = self.new_def(drv, {f"{src}[{i}]" for i in rng}, set(), lines=self._src(a))
+        for i in rng:
+            sk, dk = f"{src}[{i}]", f"{dst}[{i}]"
+            if sk in self.values and not nb:
+                v = self.values[sk]
+            else:
+                v = self.override[sk] if sk in self.override else self.e.value(sk, self.k)
+            if v is None:
+                raise _Unknown()
+            if nb:
+                self.nb_pending[dk] = (None, _copy_cv(v)); self.nb_final[dk] = d
+            else:
+                self.values[dk] = v; self.final[dk] = d
+        return True
+
+    @staticmethod
+    def _whole_unpacked(isym, x):
+        """element indices when a port of unpacked-array type is connected to a whole array variable"""
+        try:
+            if x.kind not in (EK.NamedValue, EK.HierarchicalValue) or not x.symbol.type.isUnpackedArray:
+                return None
+            r = x.symbol.type.range
+            lo, hi = min(r.left, r.right), max(r.left, r.right)
+            return range(lo, hi + 1) if hi - lo < 4096 else None
+        except Exception:
+            return None
+
+    def _port_out_values(self, x, keys, v):
+        """Values an output-port binding writes into its connection expression `x`: a whole variable,
+        a whole unpacked-array element, a constant part-select of a vector (merged into the vector), or a
+        concatenation of whole variables (split by width). Anything else: unknown."""
+        k = x.kind
+        unp_elem = False
+        if k == EK.ElementSelect and x.value.kind in (EK.NamedValue, EK.HierarchicalValue):
+            try:
+                unp_elem = bool(x.value.symbol.type.isUnpackedArray)
+            except Exception:
+                unp_elem = False
+        if len(keys) == 1 and (k in (EK.NamedValue, EK.HierarchicalValue) or unp_elem):
+            self.values[keys[0][1]] = v
+            return
+        if k == EK.Conversion and len(keys) == 1:
+            self.values[keys[0][1]] = v
+            return
+        try:
+            w, val, xm, zm = Engine._bits(v)
+        except Exception:
+            raise _Unknown()
+        if k in (EK.ElementSelect, EK.RangeSelect) and len(keys) == 1 and keys[0][0] is not None \
+                and x.value.kind in (EK.NamedValue, EK.HierarchicalValue):
+            sym, key = keys[0]
+            try:
+                rng = sym.type.getFixedRange() if hasattr(sym.type, "getFixedRange") else sym.type.range
+                lower = min(rng.left, rng.right)
+                if k == EK.ElementSelect:
+                    i = Engine._bits(self.ev(x.selector))[1]
+                    lo, width = i - lower, 1
+                else:
+                    sk = str(x.selectionKind).split(".")[-1]
+                    a, b = Engine._bits(self.ev(x.left))[1], Engine._bits(self.ev(x.right))[1]
+                    if sk == "Simple":
+                        lo, width = min(a, b) - lower, abs(a - b) + 1
+                    elif sk == "IndexedUp":
+                        lo, width = a - lower, b
+                    else:
+                        lo, width = a - b + 1 - lower, b
+                if xm or zm or width != w or lo < 0:
+                    raise _Unknown()
+                cur = self.override[key] if key in self.override else self.e.value(key, self.k, sym)
+                cw, cval, cx, cz = Engine._bits(cur)
+                if cx or cz or lo + width > cw:
+                    raise _Unknown()
+                m = ((1 << width) - 1) << lo
+                nv = (cval & ~m) | ((val << lo) & m)
+                self.values[key] = pyslang.ConstantValue(pyslang.SVInt(f"{cw}'h{nv:x}"))
+                return
+            except _Unknown:
+                raise
+            except Exception:
+                raise _Unknown()
+        if k == EK.Concatenation and all(s is not None for s, _ in keys) and not (xm or zm):
+            ws = [s.type.bitWidth for s, _ in keys]
+            if sum(ws) == w and all(o.kind in (EK.NamedValue, EK.HierarchicalValue) for o in x.operands):
+                off = w
+                for (s, key), bw in zip(keys, ws):
+                    off -= bw
+                    self.values[key] = pyslang.ConstantValue(pyslang.SVInt(f"{bw}'h{(val >> off) & ((1 << bw) - 1):x}"))
+                return
+        raise _Unknown()
 
     def value_of(self, key):
         """value of `key` produced by this run (held flops keep their bound value)."""
@@ -805,6 +1034,10 @@ class Engine:
         self.stats = collections.Counter()
         self.cycle_window = cycle_window
         self._computing = set()
+        self._src_memo = {}
+        self._auto, self._sinks = {}, None
+        self.mem_init = {}
+        self._wlog, self._tick_sets, self._tick_epoch = {}, {}, None
         self._prim = {}
         self._obs = {}
         self._const = {}
@@ -818,7 +1051,8 @@ class Engine:
                 t = d.unit
                 sym = t[1] if t[0] in ("proc", "assign", "netinit") else t[2]
                 u = self.units[uid] = dict(t=t, seq=d.seq, drv=set(), reads=set(), sym=sym, inst=scope,
-                                           kind=d.kind, clk=self._clock_of(t) if d.seq else None)
+                                           kind=d.kind, clk=self._clock_of(t) if d.seq else None,
+                                           rec=getattr(d, "recorded", ""))
             u["drv"].add(d.id)
             u["reads"] |= {base_key(x) for x in d.deps if not x.startswith(("inst:", "fn:"))}
             for n in d.lhs:
@@ -830,6 +1064,99 @@ class Engine:
             ek = self._const_elem(lhs_x)
             if ek:
                 self.elem_writers[ek].add(uid)
+        # validity horizon of replay and the spec's cone of influence (see refresh_relevance)
+        self.recorded = list(getattr(g, "recorded", []))
+        self.refresh_relevance()
+        self.horizon = None
+
+    def is_automatic(self, key):
+        """Automatic (loop-local / block-local) variables have no value between executions: replay
+        never tracks them as changed state (and same-named loop variables share one VCD signal)."""
+        r = self._auto.get(key)
+        if r is None:
+            sym = self.g.symbols.get(base_key(key))
+            try:
+                r = "Automatic" in str(sym.lifetime) if sym is not None else False
+            except Exception:
+                r = False
+            self._auto[key] = r
+        return r
+
+    def refresh_relevance(self):
+        """The spec's cone of influence, at assignment granularity: R = what the spec reads (declared
+        spec_keys, else the DUT's ports) plus the testbench's top-level signals, closed backwards over the
+        dependences of every assignment that writes something in R, and over the reads of every recorded
+        process whose writes are in R (or that can end the run: those reads become horizon keys).
+        Units writing nothing in R are sinks; values outside R may be unknown without losing exactness."""
+        dp = getattr(self, "dut_path", None)
+        declared = getattr(self, "spec_keys", None)
+        R = set(k.split("[")[0] for k in declared) if declared else set()
+        if not declared:
+            for path, inst in self.g.instances.items():
+                if path == dp or (dp is None and "." not in path):
+                    R |= {k2 for _, _, k2 in inst["ports"] if k2}
+        tops = [p for p in self.g.instances if "." not in p]
+        for key in self.g.nodes:
+            if any(key.startswith(t + ".") and "." not in key[len(t) + 1:] for t in tops):
+                R.add(key)
+        drivers = [d for d in self.g.drivers if d.kind not in ("param", "fn", "inst")]
+        rec = [r for r in self.recorded if r.get("affects", True)]
+        affecting = set()
+        changed = True
+        while changed:
+            changed = False
+            for d in drivers:
+                if any(base_key(x).split("[")[0] in R for x in d.lhs):
+                    new = {base_key(x).split("[")[0] for x in d.deps if not x.startswith(("inst:", "fn:"))} - R
+                    if new:
+                        R |= new; changed = True
+            for i, r in enumerate(rec):
+                if i in affecting:
+                    continue
+                if r.get("ends_run") or r["reads"] is None or any(base_key(w).split("[")[0] in R for w in r["writes"]):
+                    affecting.add(i); changed = True
+                    R |= {base_key(x).split("[")[0] for x in (r["reads"] or ())}
+        self._relevant = R
+        self._hz_keys, self._hz_scopes = set(), set()
+        for i in affecting:
+            r = rec[i]
+            if r["reads"] is None:
+                self._hz_scopes.add(r["inst"] + ".")
+            else:
+                self._hz_keys |= {base_key(x).split("[")[0] for x in r["reads"]}
+        self._sinks = None
+        self._auto = getattr(self, "_auto", {})
+
+    def relevant(self, key):
+        return key.split("[")[0] in self._relevant
+
+    def run_trusted(self, uid, r):
+        """Can replay use run r of unit uid? Not if a value it could not compute is in the spec's cone."""
+        if r.fallback:
+            return uid in self.sink_units()
+        return not any(self.relevant(k) for k in r.inexact_keys)
+
+    def sink_units(self):
+        """Units that write nothing in the spec's cone of influence (trace printers, unused RVFI fields)."""
+        if self._sinks is None:
+            self._readers()
+            self._sinks = {u for u in self.units if not self.units[u].get("rec")
+                           and not any(self.relevant(k) for k in self._wr.get(u, ()))}
+        return self._sinks
+
+    def _unit_name(self, uid):
+        try:
+            f, l = sorted(self.g.drivers[self.unit_drv(uid)].lines)[0]
+            return f"{f.rsplit('/', 1)[-1]}:{l}"
+        except Exception:
+            return str(uid[:2])
+
+    def horizon_hit(self, key):
+        """is `key` read by a process replay cannot re-execute?"""
+        b = base_key(key).split("[")[0]
+        if b in self._hz_keys:
+            return True
+        return any(b.startswith(sc) and "." not in b[len(sc):] for sc in self._hz_scopes)
 
     @staticmethod
     def _clock_of(t):
@@ -866,8 +1193,14 @@ class Engine:
 
     def ticks(self, uid, k):
         """did the clock of clocked unit `uid` rise at edge k?"""
-        c = self.units[uid].get("clk")
-        return True if c is None else self.vcd.ticks(c, k)
+        if self._tick_epoch is not self.vcd.edge_of:          # set_clocks() rebuilt the timeline
+            self._tick_sets, self._tick_epoch = {}, self.vcd.edge_of
+        es = self._tick_sets.get(uid, 0)
+        if es == 0:
+            c = self.units[uid].get("clk")
+            code = self.vcd.code_of.get(c) if c is not None else None
+            es = self._tick_sets[uid] = self.vcd.edge_of.get(code) if code is not None else None
+        return True if es is None else k in es
 
     def add_memory_port(self, rdata_key, addr_key, req_key, gnt_key, rvalid_key, image, word=4):
         """Model a testbench memory: rdata at a cycle with rvalid = image[addr] of the oldest
@@ -908,11 +1241,51 @@ class Engine:
         n = 0
         for _, d, k2 in self.g.instances[dp]["ports"]:
             if d == "In" and k2 in self.vcd.code_of and self.vcd.code_of[k2] not in clk | outc:
+                if not self._stimulus_only(k2):
+                    continue      # derived from DUT state through testbench logic: changes after edges
                 self.vcd.early.add(self.vcd.code_of[k2]); n += 1
                 for o in others:
                     if k2 in o.code_of:
                         o.early.add(o.code_of[k2])
+        # combinational functions of stimulus alone change at the stimulus' timestamps too
+        memo = {}
+        for key, uids in self.writers.items():
+            if not uids or key not in self.vcd.code_of or self.vcd.code_of[key] in clk | outc:
+                continue
+            us = [self.units[u] for u in uids]
+            if any(u.get("rec") or u["seq"] or u.get("kind") == "latch" for u in us):
+                continue
+            if self._stimulus_only(key, memo=memo):
+                self.vcd.early.add(self.vcd.code_of[key]); n += 1
+                for o in others:
+                    if key in o.code_of:
+                        o.early.add(o.code_of[key])
         return n
+
+    def _stimulus_only(self, key, depth=0, memo=None):
+        """Is `key` a function of testbench stimulus alone (recorded processes, constants), reached only
+        through combinational logic? Such values change at the stimulus' own timestamps, which may
+        coincide with an edge (the 'early' rule). Anything computed through a flop, latch or DUT
+        output changes after an edge instead."""
+        memo = {} if memo is None else memo
+        if key in memo:
+            return memo[key]
+        memo[key] = True                         # combinational cycles: assume stimulus until shown otherwise
+        res = True
+        if depth > 60:
+            res = False
+        else:
+            for uid in self.writer_units(key):
+                u = self.units[uid]
+                if u.get("rec"):
+                    continue
+                if u["seq"] or u.get("kind") == "latch":
+                    res = False; break
+                if not all(self._stimulus_only(r, depth + 1, memo) for r in u["reads"]
+                           if not r.startswith(("inst:", "fn:")) and r != key):
+                    res = False; break
+        memo[key] = res
+        return res
 
     def state_only(self):
         """Pretend the waveform holds only state (flop/latch outputs), primary inputs and clocks:
@@ -1074,6 +1447,8 @@ class Engine:
         """Value of a state element (flop, latch, memory word) that is not traced: walk back to
         the last cycle where its writer actually wrote it. Memories never need to be dumped."""
         u = self.units[uid]
+        if u["seq"] and "[" in key and not self.vcd.has(key):
+            return self._mem_value(uid, key, k)
         j, path = k, []
         cv = None
         while j >= 0 and len(path) < limit:
@@ -1097,6 +1472,58 @@ class Engine:
             self.vmemo[(key, jj)] = cv
         self.stats["scan_steps"] += len(path)
         return cv
+
+    def _mem_value(self, uid, key, k):
+        """Memory word `key` at state k: the value its writer last wrote at an edge <= k. Uses a write log
+        per writer unit (one execution per edge, built once) instead of scanning back per query."""
+        import bisect as _b
+        log = self._wlog.get(uid)
+        if log is None:
+            log = self._wlog[uid] = {"upto": 1, "keys": collections.defaultdict(list)}
+        j = log["upto"]
+        while j <= k:
+            if self.ticks(uid, j):
+                r = self.run(uid, j - 1)
+                if not r.fallback:
+                    for kk in r.final:
+                        if "[" in kk:
+                            log["keys"][kk].append(j)
+            j += 1
+        log["upto"] = max(log["upto"], j)
+        self.stats["scan_steps"] += 1
+        js = log["keys"].get(key)
+        i = _b.bisect_right(js, k) - 1 if js else -1
+        if i < 0:
+            return self.mem_initial(key)
+        return self.run(uid, js[i] - 1).values.get(key)
+
+    def init_memory(self, key, image, width, depth=None):
+        """Initial contents of memory `key` (loaded before time 0 by $readmemh / DPI / a backdoor, which
+        replay does not re-execute): image = {word index: int}. Words outside the image start at 0."""
+        self.mem_init[key] = (dict(image), width, depth)
+
+    def mem_initial(self, key):
+        """Value of a memory word before any write: its initial image, else zero (2-state simulators such
+        as Verilator zero-initialise; checked by null replay) for untraced unpacked arrays."""
+        base, _, idx = key.partition("[")
+        m = self.mem_init.get(base)
+        if m is None and idx and not self.vcd.has(key):
+            sym = self.g.symbols.get(base)
+            try:
+                if sym is not None and sym.type.isUnpackedArray:
+                    w = sym.type.elementType.bitWidth
+                    return pyslang.ConstantValue(pyslang.SVInt(f"{w}'h0"))
+            except Exception:
+                return None
+        if m is None or not idx:
+            return None
+        try:
+            i = int(idx.rstrip("]"))
+        except ValueError:
+            return None
+        image, w, depth = m
+        v = image.get(i % depth if depth else i, 0)
+        return pyslang.ConstantValue(pyslang.SVInt(f"{w}'h{v:x}"))
 
     def run(self, uid, kread):
         ck = (uid, kread)
@@ -1655,6 +2082,8 @@ class Engine:
         if getattr(self, "_rd", None) is None:
             rd = collections.defaultdict(set)
             for uid, u in self.units.items():
+                if u.get("rec"):
+                    continue                      # recorded process: never re-executed by replay
                 for x in u["reads"]:
                     rd[x].add(uid)
                 if u["t"][0] == "port" and u["t"][1] == "Out":
@@ -1678,36 +2107,63 @@ class Engine:
         rd = self._readers()
         return rd.get(key) or rd.get(key.split("[")[0], set())
 
-    def replay(self, forced, k_end, max_runs=60000, always=(), k_start=None, stop_keys=None):
+    def replay(self, forced, k_end, max_runs=60000, always=(), k_start=None, stop_keys=None, monitor=None,
+               monitor_every=64):
         """forced: {(key, k): ConstantValue}. `always`: units re-executed at every cycle (a patched
         design's changed statements). Returns {k: {key: new value}} for every value that differs
-        from the recorded run, for cycles start..k_end."""
+        from the recorded run, for cycles start..k_end.
+
+        Validity horizon: replay is exact for states k < self.horizon[0]. A process that cannot be
+        re-executed (testbench stimulus, $urandom, ...) is taken from the recording, which describes
+        its behaviour only while every value it reads is unchanged. At the first state where replay
+        changes such a value, replay stops and sets self.horizon = (k, key); None = the whole range
+        is exact.
+
+        monitor(ch, k) is called every `monitor_every` states (and at the end) with the changes so far;
+        returning True stops the replay there (self.stopped_at = k), e.g. at a checker failure."""
         self._readers()
+        self.horizon = None
+        self.stopped_at = None
+        self.finished_at = None          # state at which a re-executed process ran $finish
         ch = collections.defaultdict(dict)
         for (key, k), cv in forced.items():
             ch[k][key] = cv
         fk = set(forced)
         k0 = min([k for _, k in forced] + ([k_start] if k_start is not None else []))
-        always = set(always)
+        always = {u for u in always if not self.units[u].get("rec")}
+        # latches are level-sensitive: they run in every state's combinational fixpoint (always_comb holds
+        # them); the edge step only carries a changed latch value into the next state (held if closed)
         always_comb = [u for u in always if not self.units[u]["seq"]]
-        always_seq = [u for u in always if self.units[u]["seq"] or self.units[u].get("kind") == "latch"]
+        always_seq = [u for u in always if self.units[u]["seq"]]
+        latch_rerun = set()
         runs = 0
+        lost = None                        # (state, reason): a changed unit replay could not re-execute
+        k = k0 - 1
         def differs(key, k, new):
             old = self.value(key, k)
             return not Engine.same(new, old) if old is not None else True
         for k in range(k0, k_end + 1):
             # combinational fixpoint inside cycle k
             work = collections.deque(always_comb)
+            work.extend(u for u in latch_rerun if u not in always_comb)
+            latch_rerun = set()
             for key in list(ch[k]):
                 work.extend(u for u in self.readers_of(key) if not self.units[u]["seq"])
             queued = set(work)
             while work and runs < max_runs:
                 uid = work.popleft(); queued.discard(uid)
                 r = Run(self, uid, k, override=dict(ch[k])); runs += 1
-                if r.fallback:
-                    continue
+                if r.finished and self.finished_at is None:
+                    self.finished_at = k
+                if r.fallback or r.inexact:
+                    if not self.run_trusted(uid, r):
+                        lost = (k, f"cannot re-execute {self._unit_name(uid)}")
+                        break
+                    self.stats["replay_sink_fallback"] += 1
+                    if r.fallback:
+                        continue
                 for key, new in r.values.items():
-                    if (key, k) in fk:
+                    if (key, k) in fk or self.is_automatic(key) or key in r.inexact_keys:
                         continue
                     prev = ch[k].get(key)
                     if differs(key, k, new):
@@ -1721,6 +2177,20 @@ class Engine:
                         for u2 in self.readers_of(key):
                             if not self.units[u2]["seq"] and u2 not in queued:
                                 work.append(u2); queued.add(u2)
+            if lost is not None:
+                self.horizon = lost
+                self.stats["replay_horizon"] = k
+                break
+            hz = next((x for x in ch[k] if self.horizon_hit(x)), None)
+            if hz is not None:
+                self.horizon = (k, hz)
+                self.stats["replay_horizon"] = k
+                break
+            if self.finished_at is not None and self.finished_at <= k + 1:
+                break                              # the patched simulation ends at this edge
+            if monitor is not None and (k % monitor_every == 0 or k == k_end) and monitor(ch, k):
+                self.stopped_at = k
+                break
             if k == k_end or runs >= max_runs:
                 break
             if stop_keys and any(x in stop_keys for x in ch[k]):
@@ -1730,18 +2200,38 @@ class Engine:
             cand = set(always_seq)
             for key in ch[k]:
                 cand |= {u for u in self.readers_of(key) if self.units[u]["seq"]}
-                cand |= {u for u in self.writer_units(key) if self.units[u]["seq"] or self.units[u].get("kind") == "latch"}
+                cand |= {u for u in self.writer_units(key) if (self.units[u]["seq"] or self.units[u].get("kind") == "latch")
+                         and not self.units[u].get("rec")}
+            # variables written slice-by-slice by several clocked processes: re-run every writer and
+            # combine their changes (each run only knows its own slice)
+            for uid in list(cand):
+                for key in self._wr.get(uid, ()):
+                    ws = self.writers.get(key, ())
+                    if len(ws) > 1 and "[" not in key:
+                        cand |= {w for w in ws if self.units[w]["seq"] and not self.units[w].get("rec")}
+            multi = {}
             for uid in cand:
                 u = self.units[uid]
                 mine = [key for key in ch[k] if uid in self.writer_units(key)]
-                if u["seq"] and not self.ticks(uid, k + 1):
+                if not u["seq"]:                   # latch: hold the changed value, re-evaluate in state k+1
+                    for key in mine:
+                        if (key, k + 1) not in fk:
+                            ch[k + 1][key] = ch[k][key]
+                    latch_rerun.add(uid)
+                    continue
+                if not self.ticks(uid, k + 1):
                     for key in mine:
                         if (key, k + 1) not in fk:
                             ch[k + 1][key] = ch[k][key]
                     continue
                 r = Run(self, uid, k if u["seq"] else k + 1, override=dict(ch[k])); runs += 1
-                if r.fallback:
-                    continue
+                if r.finished and (self.finished_at is None or k + 1 < self.finished_at):
+                    self.finished_at = k + 1
+                if r.fallback or r.inexact:
+                    if not self.run_trusted(uid, r):
+                        lost = (k + 1, f"cannot re-execute {self._unit_name(uid)}")
+                    if r.fallback or not self.run_trusted(uid, r):
+                        continue
                 # every state element this unit can write: written now -> new value; not written in
                 # this (re-)execution -> it HOLDS its value from k (which may differ from what the
                 # recording wrote at k+1, e.g. a write the corrected logic no longer performs)
@@ -1752,7 +2242,11 @@ class Engine:
                     r0 = self.run(uid, k)              # what the RECORDED execution wrote at this edge
                     keys |= {x for x in r0.final if "[" in x}   # memory words written then, maybe not now
                 for key in keys:
-                    if (key, k + 1) in fk:
+                    if (key, k + 1) in fk or self.is_automatic(key) or key in r.inexact_keys:
+                        continue
+                    if key in r.final and len(self.writers.get(key, ())) > 1 and "[" not in key:
+                        if r.values.get(key) is not None:
+                            multi.setdefault(key, []).append(r.values[key])
                         continue
                     if key in r.final:
                         new = r.values.get(key)
@@ -1761,16 +2255,36 @@ class Engine:
                         if new is None:
                             new = self.value(key, k)
                         if new is None and "[" in key:
-                            # a memory word never written before: simulators (Verilator, 2-state)
-                            # start it at zero
-                            ref = self.value(key, k + 1)
+                            # a memory word never written before: its initial image, else zero
+                            # (simulators such as Verilator are 2-state)
+                            new = self.mem_initial(key)
+                            ref = self.value(key, k + 1) if new is None else None
                             if ref is not None:
                                 new = pyslang.ConstantValue(pyslang.SVInt(f"{Engine._bits(ref)[0]}'h0"))
                     if new is None:
                         continue
                     if differs(key, k + 1, new):
                         ch[k + 1][key] = new
+            for key, vals in multi.items():
+                if (key, k + 1) in fk:
+                    continue
+                old = ch[k].get(key)
+                old = old if old is not None else self.value(key, k)
+                try:
+                    w, ov, ox, oz = Engine._bits(old)
+                    nv = ov
+                    for v in vals:
+                        nv ^= Engine._bits(v)[1] ^ ov          # each writer's changed bits
+                    new = pyslang.ConstantValue(pyslang.SVInt(f"{w}'h{nv & ((1 << w) - 1):x}"))
+                except Exception:
+                    lost = lost or (k + 1, f"cannot combine the writers of {key}")
+                    continue
+                if differs(key, k + 1, new):
+                    ch[k + 1][key] = new
         self.stats["replay_runs"] += runs
+        self.replay_budget_hit = runs >= max_runs
+        # last state that is fully and exactly computed
+        self.replayed_through = k - 1 if (self.replay_budget_hit or self.horizon is not None) else k
         return ch
 
     def certify(self, check, k0, k_end, max_tests=160, max_width=4, nodes=None):

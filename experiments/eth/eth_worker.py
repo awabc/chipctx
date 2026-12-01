@@ -1,4 +1,5 @@
-"""Ethernet MAC mutants: build, diff against the golden run, explain (dyn_generic).
+"""Ethernet MAC mutants, benchmark v1 (testbench tb_eth_v1.sv, golden-diff reference): build, diff against
+the golden run, explain (dyn_generic). Benchmark v2: eth2_*.py.
   python3 experiments/eth/eth_worker.py WID NW"""
 import json, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -21,7 +22,8 @@ def main(wid, nw):
         fl = f"{d}/files.f"
         open(fl, "w").write("\n".join(q if f == m["file"] else f for f in files) + "\n")
         rec = dict(m, mutated_file=q)
-        r = subprocess.run([f"{HERE}/build.sh", fl, f"{d}/sim"], capture_output=True, text=True, env=dict(os.environ, JOBS="4"))
+        r = subprocess.run([f"{HERE}/build.sh", fl, f"{d}/sim", f"{HERE}/tb_eth_v1.sv"], capture_output=True, text=True,
+                           env=dict(os.environ, JOBS="4"))     # v1 testbench: reproduces results/ethmut
         vcd = f"{d}/sim/sim.vcd"
         if not os.path.exists(vcd):
             rec["status"] = "build_or_run_fail"

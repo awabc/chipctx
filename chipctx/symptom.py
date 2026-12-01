@@ -150,3 +150,64 @@ def control_targets(div, vcd):
             out.append((div["signals"][1], mk(5, e[1])))
         return out
     return None
+
+
+class _TraceView:
+    """rvfi_events() reads .int(name, k) and .ncycles: let it read a (replayed) chipctx.spec.Trace."""
+
+    def __init__(self, tr, k_end):
+        self.tr, self.ncycles = tr, k_end + 1
+
+    def int(self, name, k):
+        return self.tr.int(name, k)
+
+
+class IsaSpec:
+    """The ISA model as the spec of a CPU run: the retired-instruction stream (RVFI) must match the ISS
+    executing the same program, event by event (register writes and stores, then the PC). Works on
+    recorded and replayed traces, so it can judge a patched CPU without a golden RTL run."""
+
+    def __init__(self, elf, top=TOP):
+        self.top = top
+        self.ref, self.err, self.ref_pc = iss_events(elf, with_pc=True)
+        self.observes = {f"{top}.rvfi_{x}" for x in ("valid", "rd_addr", "rd_wdata", "pc_rdata", "mem_wmask",
+                                                      "mem_addr", "mem_wdata")}
+
+    def __call__(self, tr, k_end=None, complete=True):
+        from chipctx.spec import Failure, cv_of
+        k_end = tr.k_end if k_end is None else k_end
+        rtl = rvfi_events(_TraceView(tr, k_end), self.top)
+        t = self.top
+        for i, (r, h) in enumerate(zip(self.ref, rtl)):
+            if r[:3] == h[:3] and self.ref_pc[i] == h[4]:
+                continue
+            k = h[3]
+            if self.ref_pc[i] != h[4]:
+                return [Failure(k, f"instruction {i}: retired pc {h[4]:#x}, the ISA model retires {self.ref_pc[i]:#x}",
+                                [(f"{t}.rvfi_pc_rdata", cv_of(32, self.ref_pc[i]))])]
+            if r[0] != h[0]:
+                return [Failure(k, f"instruction {i}: event {h[:3]}, the ISA model has {r}", [])]
+            if h[0] == "x":
+                tg = ([(f"{t}.rvfi_rd_addr", cv_of(5, r[1]))] if r[1] != h[1] else []) + \
+                     ([(f"{t}.rvfi_rd_wdata", cv_of(32, r[2]))] if r[2] != h[2] else [])
+                return [Failure(k, f"instruction {i} (pc {h[4]:#x}): writes x{h[1]}={h[2]:#x}, the ISA model x{r[1]}={r[2]:#x}", tg)]
+            tg = [(f"{t}.rvfi_mem_addr", cv_of(32, r[1]))] if r[1] != h[1] else []
+            return [Failure(k, f"instruction {i} (pc {h[4]:#x}): stores {h[1:3]}, the ISA model {r[1:3]}", tg)]
+        n = len(rtl)
+        if n > len(self.ref) and not self.err:
+            return [Failure(rtl[len(self.ref)][3], f"retires {n - len(self.ref)} more events than the ISA model", [])]
+        if complete and n < len(self.ref):
+            return [Failure(k_end, f"retired {n} of the ISA model's {len(self.ref)} events by the end of the run", [])]
+        return []
+
+
+def elf_word_image(elf, base=0x100000):
+    """{word index: 32-bit word} of an ELF's loadable bytes, relative to `base` (the simple system's RAM)."""
+    from chipctx.iss import load_elf
+    mem = load_elf(elf)
+    img = {}
+    for a, b in mem.items():
+        if a >= base:
+            w = (a - base) >> 2
+            img[w] = img.get(w, 0) | (b << (8 * ((a - base) & 3)))
+    return img
