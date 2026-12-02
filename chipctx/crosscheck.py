@@ -16,7 +16,10 @@ def exactness(s, patched, target, test_vcd, golden_vcd, max_runs=3_000_000):
     e = s.engine(test_vcd, files=files, fresh_vcd=True)
     gold = VCD(golden_vcd, clock=None); gold.set_clocks(e.clocks())
     gold.early = {gold.code_of[n] for n, c in e.vcd.code_of.items() if c in e.vcd.early and n in gold.code_of}
-    ch = e.replay({}, e.vcd.ncycles - 1, always=e.patched_units(pt, changed_lines(target, pt)), k_start=-1, max_runs=max_runs)
+    units = e.patched_units(pt, changed_lines(target, pt))
+    if not units:
+        return dict(skipped="the patch changes no executable statement: not replayed, nothing to cross-check")
+    ch = e.replay({}, e.vcd.ncycles - 1, always=units, k_start=-1, max_runs=max_runs)
     through = e.replayed_through if e.finished_at is None else min(e.replayed_through, e.finished_at - 1)
     through = min(through, e.vcd.ncycles - 2, gold.ncycles - 2)   # a recording's final state has no successor edge
     names = [n for n in e.vcd.code_of if n in gold.code_of and not e.is_automatic(n) and e.relevant(n)]

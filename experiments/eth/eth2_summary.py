@@ -29,7 +29,7 @@ def main():
             ss = [r["seconds"] for r in rs if r["verdict"] == verdict]
             if ss:
                 print(f"      {verdict:9s} median {statistics.median(ss):.1f}s  max {max(ss):.1f}s")
-    ex = [v["patches"]["true"]["exactness"] for v in V if "exactness" in v["patches"].get("true", {})]
+    ex = [v["patches"]["true"]["exactness"] for v in V if "mismatches" in v["patches"].get("true", {}).get("exactness", {})]
     if ex:
         bad = [x for x in ex if x["mismatches"]]
         print(f"  exactness (true fix replay vs the reference design's own recording, signals in the spec's cone): "

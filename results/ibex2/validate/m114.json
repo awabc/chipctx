@@ -29,14 +29,7 @@
    "seconds": 2.9,
    "edit": "if (RV32M != RV32MNone) begin : gen_multdiv_m",
    "exactness": {
-    "edges": 510,
-    "signals": 1817,
-    "mismatches": 201393,
-    "first": [
-     "ibex_simple_system.u_top.u_ibex_top.u_ibex_core.imd_val_we_ex",
-     81
-    ],
-    "horizon": null
+    "skipped": "the patch changes no executable statement: not replayed, nothing to cross-check"
    }
   },
   "wrong": {

@@ -1,38 +1,45 @@
 # chipctx: context for LLM agents verifying chip designs
 
 chipctx turns **one failing simulation** of a SystemVerilog/Verilog design into a small causal
-explanation an LLM agent can read, and **validates a proposed fix by replaying the recorded run
-in seconds**, without recompiling. It is built on [slang](https://github.com/MikePopoloski/slang)
-and works on any design with a golden (previous good) run or an ISA reference.
+explanation an LLM agent can read, and **judges a proposed fix by replaying the recorded run**,
+without recompiling and **without a golden (previous good) design**: the testbench is replayed
+together with the design, and the testbench's own spec (a scoreboard, an ISA model) decides.
+Verdicts are sound: REJECTED and CERTIFIED agree with real re-simulation, and anything replay cannot
+decide is reported as OPEN at a computed horizon. Built on [slang](https://github.com/MikePopoloski/slang).
 
 Status: research prototype. Every number below is measured, and the limits are listed.
 
-## Results at a glance
+## Results at a glance (round 5: no golden run)
 
-Tokens an agent reads until the buggy line is visible (o200k tokenizer):
+Patch validation by testbench-in-the-loop replay ([`docs/round5.md`](docs/round5.md)):
 
-| | design size | static cone | why-slice (replay) | fix-file oracle |
-|---|---|---|---|---|
-| 3 real Ibex bugs | ≈199k | 46k–91k | counterfactual tree: **0.7k–2.3k** | 2.7k–11.7k |
-| 37 Ibex mutants | 199k | 47k (37/37) | 24.6k (29/37); hybrid 11.8k (37/37) | 7.7k |
-| 56 Ethernet MAC mutants (2 clocks) | 39k | 3.0k (46/56) | **1.3k (51/56)** | 6.0k |
+| | true fixes | wrong single-token edits | ground truth |
+|---|---|---|---|
+| 10G Ethernet MAC, 46 mutants, 4 tests each (2 clocks, seeds, error injection) | 45 CERTIFIED, 1 OPEN, 0 rejected | 35 REJECTED (median 1.4 s), 3 CERTIFIED, 4 INVALID, 1 OPEN | re-simulation agrees with all 97 REJECTED / CERTIFIED verdicts |
+| Ibex CPU system, 39 mutants, ISA model as the spec | 28 CERTIFIED, 11 OPEN, 0 rejected | 23 REJECTED (median 2.8 s), 1 CERTIFIED, 1 INVALID, 3 OPEN | all 23 rejected edits fail in real simulation, the certified one passes; true-fix replays reproduce real recordings exactly (11/11) |
 
-Patch validation by replay on 56 Ethernet mutants: **55/56 true fixes accepted, 50/51 wrong
-patches rejected, median 3.1 s** (vs 1.5–4 min to rebuild and re-simulate with Verilator).
+- The scoreboard spec found a bug in the round-4 Ethernet testbench (every beat accepted twice)
+  that the golden diff had hidden for a whole round, because the golden run had it too.
+- 8 of 14 "fixes" that round 4's repair search accepted (masking an error flag) are now rejected.
+- Localization from the spec's symptom, no reference run: the why-slice reaches the mutated line in
+  40/45 Ethernet mutants at 1.7k tokens (geomean), vs 6.3k for the file containing the bug and
+  39k for the design; a golden diff gives 1.2k.
+- Exactness is tested, not assumed: whole-design null replay, a golden cross-check against real
+  recordings, and determinism across hash seeds found 18+ replay semantics bugs, now fixed.
 
-Details, method and caveats: [`docs/round4.md`](docs/round4.md). The earlier static-slicing rounds
-(learned ordering, change-window slicing over 61 real Ibex fixes) are in
-[`docs/history.md`](docs/history.md).
+Earlier results (round 4, golden-run reference; 3 real Ibex bugs explained in 0.7k–2.3k tokens of a
+199k-token design): [`docs/round4.md`](docs/round4.md). Rounds 1–3 (static slicing, learned
+ordering, change windows over 61 real Ibex fixes): [`docs/history.md`](docs/history.md).
 
-**Not shown yet:** no LLM agent has been run with these tools; mutants are simpler than real bugs;
-there are only 3 real bugs.
+**Not shown yet:** no LLM agent has been run with these tools; mutants are simpler than real bugs.
+Certifying a fix costs about a minute of Python replay, comparable to rebuilding these small designs.
 
 ## Quick start
 
 ```
 pip install -e .                       # pyslang, numpy, scipy, scikit-learn
 (cd tok && npm ci)                     # offline o200k token counting (needs node)
-python3 tests/test_tiny.py && python3 tests/test_fields.py && python3 tests/test_limits.py
+python3 tests/test_tiny.py && python3 tests/test_fields.py && python3 tests/test_limits.py && python3 tests/test_replay.py
 ```
 
 Explain a failing run and check patches from an agent (Claude Code shown):
@@ -47,10 +54,12 @@ claude mcp add chipctx -- python3 -m chipctx.mcp_server
 | `chipctx_explain` | counterfactual explanation of the first output mismatch vs the reference |
 | `chipctx_why` | one causal step: the executed statement, its inputs, and which input change would fix it |
 | `chipctx_value` | a signal's value at an edge (failing and reference run) |
-| `chipctx_check_patch` | replay-validate a patched source file |
+| `chipctx_symptom` | what failed first per the spec, with expected values |
+| `chipctx_validate_patch` | REJECTED / CERTIFIED / OPEN for a patched source file |
 
-A **case file** names the filelist, top module, VCD scope, golden and failing VCDs, and
-defines. Relative paths resolve against the case file; see `chipctx/reference.py`.
+A **case file** names the design, the failing run, other recorded tests and the spec (a checker,
+or a golden run); see `chipctx/session.py` and `tests/handshake/case_data.json`. From the shell:
+`python -m chipctx.validate <case.json> <patched file> [--resim]`.
 
 Static cone slicing (rounds 1–3) on Ibex:
 ```
@@ -65,7 +74,10 @@ chipctx/                 the library
   graph.py               slang AST -> statement-level dependency graph
   slice.py               cycle-bounded static cone, orderings, rendering, token counting
   vcd.py                 multi-clock VCD reader
-  reference.py           case files, filelists, first divergence from the golden run
+  session.py             case file -> design, recordings, spec, configured engines
+  spec.py                specs over recorded or replayed traces (scoreboard, pulse counts, golden diff)
+  validate.py            sound patch verdicts by testbench-in-the-loop replay (+ re-simulation)
+  reference.py           filelists, case paths, first divergence from a golden run
   patchcheck.py          replay-based patch validation (failing run + reference run)
   repair_search.py       small edits along the why-slice, each validated by replay
   edits.py               single-token RTL edit operators (shared with mutation analysis)

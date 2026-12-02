@@ -105,7 +105,27 @@ was possible for patches in round 4.
 
 ## Results
 
-Raw output of `experiments/eth/eth2_summary.py` and `experiments/ibex/ibex2_summary.py` (Ibex was still re-running when this was written; re-run the summary for final numbers):
+| | true fixes | wrong single-token edits | old repair-search "fixes" | ground truth |
+|---|---|---|---|---|
+| Ethernet v2, 46 mutants x 4 tests | 45 CERTIFIED, 1 OPEN, 0 rejected | 35 REJECTED (median 1.4 s), 3 CERTIFIED, 4 INVALID, 1 OPEN | 8/14 REJECTED | re-simulation agrees with **97/97** decided verdicts; OPEN ones decided |
+| Ibex system, 39 mutants, ISA spec | 28 CERTIFIED, 11 OPEN, 0 rejected | 23 REJECTED (median 2.8 s), 1 CERTIFIED, 1 INVALID, 3 OPEN | – | all 23 rejected edits fail in real simulation; the certified one passes |
+
+- **Exactness against real recordings:** replaying the true fix on the mutant's recording reproduces
+  the reference design's own recording, every traced signal in the spec's cone, for 45/46 Ethernet
+  mutants (97k edges) and 11/11 Ibex ones that have a reference recording. The exception, e030, is
+  48 values of one combinational intermediate one edge before its clock ticks: Verilator's trace
+  shows the value early, and the register it feeds matches at every edge.
+- **Certified wrong edits are real fixes for these tests**, not replay errors: re-simulation passes
+  them all. Equivalently good edits exist; whether they are right is a test-adequacy question.
+- **OPEN, and why:** Ethernet e006 (the fix changes `tx_tready`, which the stimulus waits on, at
+  edge 3); Ibex: 9 recordings end with the buggy program's `$finish` before the fixed program would,
+  2 patches change a `generate` condition (not replayed).
+- **Localization without a reference** (Ethernet v2, 45 mutants with a symptom): why-slice 40/45 at
+  1.7k tokens (geomean), counterfactual tree 24/45 at 4.4k; with a golden diff instead 40/45 at 1.2k
+  and 28/45 at 1.8k. Fix-file oracle 6.3k, design 39k. 3 failures by absence (an error flag that
+  never rises) give no signal-level symptom.
+
+Raw summaries (`experiments/eth/eth2_summary.py`, `experiments/ibex/ibex2_summary.py`):
 
 ```
 mutants: 90  killed by the spec: 46  survived: 43  build fail: 1
@@ -125,10 +145,10 @@ patch validation (n = 46 killed mutants)
   exactness (true fix replay vs the reference design's own recording, signals in the spec's cone): 45/46 with 0 mismatches over 97516 edges x signals checked; mismatching: [('e030', 48)]
   true-fix OPEN: 1 (horizon edge median 3); reasons: {'the patch changes tb.tx_tready at edge 3': 1}
 
-ground truth by re-simulation (Verilator rebuild + 4 tests), 39 mutants, 83 patches:
-  REJECTED/CERTIFIED verdicts that agree with re-simulation: 81/81
+ground truth by re-simulation (Verilator rebuild + 4 tests), 46 mutants, 99 patches:
+  REJECTED/CERTIFIED verdicts that agree with re-simulation: 97/97
   OPEN verdicts decided by re-simulation: 2: e006 true -> pass, e006 wrong -> pass
-  re-simulation time: median 90s (build + 4 runs)
+  re-simulation time: median 78s (build + 4 runs)
 
 localization: tokens until the mutated line is visible (n = 46); hits = reached the line
   checker (no reference)   counterfactual tree  hits 25/46  geomean of hits    4010
@@ -140,21 +160,20 @@ localization: tokens until the mutated line is visible (n = 46); hits = reached 
   no signal-level checker symptom: ['e005', 'e006', 'e031']
   fix-file oracle geomean: 5565  design: 38952
 
-Ibex mutants validated: 11 (spec = ISA model on replayed RVFI; whole simple system replayed)
-  true   n= 11  CERTIFIED=8  OPEN=3
-      CERTIFIED median   36.8s  max   44.0s
-      OPEN      median    5.2s  max   28.9s
-      OPEN reasons: {'the patch changes no executable statement (declarations, por': 1, 'the recording ends with $finish, which the patched design no': 2}
-  wrong  n=  7  INVALID=1  OPEN=1  REJECTED=5
+Ibex mutants validated: 39 (spec = ISA model on replayed RVFI; whole simple system replayed)
+  true   n= 39  CERTIFIED=28  OPEN=11
+      CERTIFIED median   33.0s  max   44.0s
+      OPEN      median   11.4s  max   48.4s
+      OPEN reasons: {'the patch changes no executable statement (declarations, por': 2, 'the recording ends with $finish, which the patched design no': 9}
+  wrong  n= 28  CERTIFIED=1  INVALID=1  OPEN=3  REJECTED=23
+      CERTIFIED median   40.2s  max   40.2s
       INVALID   median    0.4s  max    0.4s
-      OPEN      median    5.8s  max    5.8s
-      REJECTED  median    4.9s  max   10.3s
-      OPEN reasons: {'the recording ends with $finish, which the patched design no': 1}
-  exactness vs real recordings of the reference design (random programs): 2/2 with 0 mismatches in the spec's cone, 1388 edges
+      OPEN      median    5.8s  max   67.7s
+      REJECTED  median    2.8s  max   10.3s
+      OPEN reasons: {'the recording ends with $finish, which the patched design no': 1, 'replay budget exhausted': 1, 'the patch changes no executable statement (declarations, por': 1}
+  exactness vs real recordings of the reference design (random programs): 11/11 with 0 mismatches in the spec's cone, 6341 edges
   true fixes rejected (must be none): []
 ```
-
-e030's 48 cross-check mismatches are all in one combinational intermediate (`m_axis_tvalid_next`) one edge before its clock ticks: Verilator's trace shows the value early; the register it feeds matches at every edge.
 
 ## Limits
 

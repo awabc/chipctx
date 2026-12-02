@@ -1,0 +1,113 @@
+{
+ "id": "e071",
+ "patches": {
+  "true": {
+   "replay": "CERTIFIED",
+   "resim": "pass",
+   "agree": true,
+   "resim_seconds": 49.7,
+   "tests": {
+    "sim": "pass",
+    "seed2": "pass",
+    "seed3": "pass",
+    "inj": "pass"
+   }
+  },
+  "wrong": {
+   "replay": "REJECTED",
+   "resim": "fail",
+   "agree": true,
+   "resim_seconds": 49.2,
+   "tests": {
+    "sim": {
+     "edge": 1,
+     "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.tx_fifo_overflow"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed2": {
+     "edge": 1,
+     "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.tx_fifo_overflow"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed3": {
+     "edge": 1,
+     "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.tx_fifo_overflow"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "inj": {
+     "edge": 1,
+     "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.tx_fifo_overflow"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    }
+   }
+  },
+  "overfit_nonin": {
+   "replay": "REJECTED",
+   "resim": "fail",
+   "agree": true,
+   "resim_seconds": 49.8,
+   "tests": {
+    "sim": {
+     "edge": 1,
+     "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.tx_fifo_overflow"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed2": {
+     "edge": 1,
+     "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.tx_fifo_overflow"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "seed3": {
+     "edge": 1,
+     "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.tx_fifo_overflow"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    },
+    "inj": {
+     "edge": 1,
+     "msg": "tb.dut.tx_fifo_overflow rose 1 times, expected 0",
+     "signals": [
+      "tb.dut.tx_fifo_overflow"
+     ],
+     "expected": [
+      "1'b0"
+     ]
+    }
+   }
+  }
+ }
+}

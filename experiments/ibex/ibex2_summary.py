@@ -16,7 +16,7 @@ def main():
         reasons = collections.Counter((r["tests"]["failing"].get("reason") or "")[:60] for r in rs if r["verdict"] == "OPEN")
         if reasons:
             print("      OPEN reasons:", dict(reasons))
-    ex = [(v["id"], v["patches"]["true"]["exactness"]) for v in V if "exactness" in v["patches"].get("true", {})]
+    ex = [(v["id"], v["patches"]["true"]["exactness"]) for v in V if "mismatches" in v["patches"].get("true", {}).get("exactness", {})]
     if ex:
         bad = [(i, x["mismatches"], x["first"]) for i, x in ex if x["mismatches"]]
         print(f"  exactness vs real recordings of the reference design (random programs): "
