@@ -40,6 +40,15 @@ def _target(session, patched_file, target=None):
     return t[0]
 
 
+def patch_units(session, e, patched_file, lines):
+    """units of patched engine e that replay must re-execute: statements on changed lines, plus every
+    unit whose semantic signature differs from the original design's (chipctx/structdiff.py).
+    Returns (units, problems that make replay undecidable)."""
+    from chipctx import structdiff
+    changed, problems = structdiff.diff(session.original_engine(), e, session.original_signatures())
+    return e.patched_units(patched_file, lines) | changed, problems
+
+
 def materialize(patched_file):
     """Copy a candidate to a path unique to its content: the elaborator caches sources by path, so a
     file rewritten in place (the next candidate) must never reuse a path."""
@@ -74,10 +83,15 @@ def validate_on(session, vcd_path, patched_file, target, max_runs=3_000_000, eve
                  seconds=round(time.time() - t0, 1))
         r.update(verdict="fail", failure=f[0].to_json()) if f else r.update(verdict="pass")
         return r
-    units = e.patched_units(patched_file, lines)
-    if not units:
-        return dict(verdict="open", reason="the patch changes no executable statement (declarations, ports or "
-                    "new processes are not replayed): re-simulate", seconds=round(time.time() - t0, 1))
+    units, problems = patch_units(session, e, patched_file, lines)
+    if problems:
+        return dict(verdict="open", reason=f"{problems[0][0]}: {problems[0][1]}", seconds=round(time.time() - t0, 1))
+    if not units:                                  # no unit behaves differently: judge the recording
+        f = session.checker()(Trace(e))
+        r = dict(edges=e.vcd.ncycles, replayed_through=e.vcd.ncycles - 1, reason="no unit's semantics change",
+                 seconds=round(time.time() - t0, 1))
+        r.update(verdict="fail", failure=f[0].to_json()) if f else r.update(verdict="pass")
+        return r
     spec = session.checker()
     n = e.vcd.ncycles
     found = {}

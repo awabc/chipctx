@@ -138,6 +138,18 @@ class Session:
         return e
 
     # --- what "correct" means ----------------------------------------------------------------
+    def original_engine(self):
+        """an engine on the unpatched design (for structural diffs of patches)"""
+        if getattr(self, "_orig_e", None) is None:
+            self._orig_e = self.engine(fresh_vcd=True)
+        return self._orig_e
+
+    def original_signatures(self):
+        if getattr(self, "_orig_sigs", None) is None:
+            from chipctx import structdiff
+            self._orig_sigs = structdiff.signatures(self.original_engine())
+        return self._orig_sigs
+
     def checker(self):
         if self._checker is not None:
             return self._checker

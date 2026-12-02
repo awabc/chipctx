@@ -1297,6 +1297,10 @@ class Engine:
             r = self._rcache[ck] = self._exec(uid, kread, None) if self.fast else self.run(uid, kread)
         return r
 
+    def _wr_keys(self, uid):
+        self._readers()
+        return self._wr.get(uid, ())
+
     def _unit_name(self, uid):
         try:
             f, l = sorted(self.g.drivers[self.unit_drv(uid)].lines)[0]

@@ -16,9 +16,10 @@ def exactness(s, patched, target, test_vcd, golden_vcd, max_runs=3_000_000):
     e = s.engine(test_vcd, files=files, fresh_vcd=True)
     gold = VCD(golden_vcd, clock=None); gold.set_clocks(e.clocks())
     gold.early = {gold.code_of[n] for n, c in e.vcd.code_of.items() if c in e.vcd.early and n in gold.code_of}
-    units = e.patched_units(pt, changed_lines(target, pt))
-    if not units:
-        return dict(skipped="the patch changes no executable statement: not replayed, nothing to cross-check")
+    from chipctx.validate import patch_units
+    units, problems = patch_units(s, e, pt, changed_lines(target, pt))
+    if problems or not units:
+        return dict(skipped="nothing to replay (no unit changes semantics, or the patch removes a read driver)")
     ch = e.replay({}, e.vcd.ncycles - 1, always=units, k_start=-1, max_runs=max_runs)
     through = e.replayed_through if e.finished_at is None else min(e.replayed_through, e.finished_at - 1)
     through = min(through, e.vcd.ncycles - 2, gold.ncycles - 2)   # a recording's final state has no successor edge

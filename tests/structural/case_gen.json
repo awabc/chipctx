@@ -1,0 +1,1 @@
+{"filelist": "files.f", "top": "tb", "dut": "tb.d", "failing_vcd": "gen.vcd", "checker": "spec_st.py:checker", "defines": ["BUG_GEN", "VCDFILE=\\\"x.vcd\\\""]}

@@ -125,6 +125,7 @@ class DesignGraph:
         # processes replay cannot re-execute (initial blocks, #delays, $urandom, file I/O, DPI, negedge-only):
         # [{"inst", "lines", "reads", "writes", "reason"}]. Replay is exact only until a value they read changes.
         self.recorded: list[dict] = []
+        self.fn_text: dict = {}                    # "fn:path" -> source text of the function
 
     # --- construction helpers -------------------------------------------------
     def add_node(self, key, **kw):
@@ -359,6 +360,10 @@ class Builder:
         except Exception:
             pass
         fns.discard(key)
+        try:
+            self.g.fn_text[key] = str(sub.syntax) if sub.syntax else key
+        except Exception:
+            self.g.fn_text[key] = key
         self.g.add_driver(Driver(0, "fn", key[3:], lhs={key}, deps=deps | fns, lines=lines))
         return key
 

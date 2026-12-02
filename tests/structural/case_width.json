@@ -1,0 +1,1 @@
+{"filelist": "files.f", "top": "tb", "dut": "tb.d", "failing_vcd": "width.vcd", "checker": "spec_st.py:checker", "defines": ["BUG_WIDTH", "VCDFILE=\\\"x.vcd\\\""]}

@@ -11,6 +11,7 @@
          at the first edge where that value changes, never a false certificate or rejection
        - golden-run reference (limits case): true fix CERTIFIED, wrong fix REJECTED
        - a memory written by two processes (dual-port RAM): fix CERTIFIED, wrong REJECTED
+  2'. Structural patches (parameter value, generate condition, declaration width) are replayed.
   3. Replay is deterministic: identical under different Python hash seeds.
 """
 import os, sys, tempfile
@@ -33,6 +34,7 @@ def null_replay(s, vcd):
 def patched(src, old, new, d):
     text = open(src).read()
     assert text.count(old) == 1, old
+    os.makedirs(d, exist_ok=True)
     p = os.path.join(d, os.path.basename(src))
     open(p, "w").write(text.replace(old, new))
     return p
@@ -90,6 +92,14 @@ def main():
     dps = sp2.files[0]
     assert validate_patch(sp2, patched(dps, "mem[b_addr] <= b_data + 8'd1;", "mem[b_addr] <= b_data;", d), target=dps)["verdict"] == "CERTIFIED"
     assert validate_patch(sp2, patched(dps, "mem[b_addr] <= b_data + 8'd1;", "mem[b_addr] <= b_data + 8'd2;", d), target=dps)["verdict"] == "REJECTED"
+    # 2e. structural patches: a parameter value, a generate condition, a declaration width
+    for b, old, good, bad in (("param", "parameter logic [7:0] OFFSET = 8'd2", "parameter logic [7:0] OFFSET = 8'd1", "parameter logic [7:0] OFFSET = 8'd3"),
+                              ("gen", "if (MODE != 1) begin : g_inc", "if (MODE == 1) begin : g_inc", "if (MODE == 2) begin : g_inc"),
+                              ("width", "logic [3:0] cnt;", "logic [7:0] cnt;", "logic [4:0] cnt;")):
+        ss = Session.from_case(os.path.join(HERE, "structural", f"case_{b}.json")); st = ss.files[0]
+        assert validate_patch(ss, patched(st, old, good, os.path.join(d, b + "t")), target=st)["verdict"] == "CERTIFIED", b
+        assert validate_patch(ss, patched(st, old, bad, os.path.join(d, b + "w")), target=st)["verdict"] == "REJECTED", b
+    print("structural patches (parameter, generate condition, declaration width): fixes CERTIFIED, wrong ones REJECTED")
     # 3. determinism: verdicts and replayed values do not depend on Python's hash seed
     import subprocess, json as _j
     outs = set()
