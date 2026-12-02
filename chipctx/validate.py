@@ -141,10 +141,31 @@ def _outlives_recording(e, ch, n):
     return False
 
 
-def validate_patch(session, patched_file, target=None, tests=None, resim=False, stop_on_fail=True, **kw):
+def _validate_case_test(case_path, vcd, patched_file, target, kw):
+    """worker: one recorded test, in a fresh process"""
+    from chipctx.session import Session
+    return validate_on(Session.from_case(case_path), vcd, patched_file, target, **kw)
+
+
+def validate_patch(session, patched_file, target=None, tests=None, resim=False, stop_on_fail=True, jobs=1, **kw):
+    """jobs > 1: after the failing run (which usually decides a wrong patch within seconds), replay the
+    other recorded tests in parallel processes (sessions loaded from a case file only)."""
     target = _target(session, patched_file, target)
     out, t0 = dict(patch=os.path.basename(patched_file), tests={}), time.time()
-    for name, vcd in (tests or session.all_tests()):
+    todo = list(tests or session.all_tests())
+    if jobs > 1 and len(todo) > 2 and getattr(session, "case_path", None) and not session.engine_hooks:
+        name, vcd = todo[0]
+        r = validate_on(session, vcd, patched_file, target, **kw)
+        out["tests"][name] = r
+        if not (r["verdict"] in ("fail", "invalid") and stop_on_fail):
+            import concurrent.futures as cf, multiprocessing as mp
+            pf = materialize(patched_file)
+            with cf.ProcessPoolExecutor(min(jobs, len(todo) - 1), mp_context=mp.get_context("spawn")) as ex:
+                futs = {n: ex.submit(_validate_case_test, session.case_path, v, pf, target, kw) for n, v in todo[1:]}
+                for n, _ in todo[1:]:
+                    out["tests"][n] = futs[n].result()
+        todo = []
+    for name, vcd in todo:
         r = validate_on(session, vcd, patched_file, target, **kw)
         out["tests"][name] = r
         if r["verdict"] in ("fail", "invalid") and stop_on_fail:
@@ -197,7 +218,7 @@ def main():
     from chipctx.session import Session
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     s = Session.from_case(a[0])
-    print(json.dumps(validate_patch(s, a[1], resim="--resim" in sys.argv), indent=1, default=str))
+    print(json.dumps(validate_patch(s, a[1], resim="--resim" in sys.argv, jobs=os.cpu_count() or 1), indent=1, default=str))
 
 
 if __name__ == "__main__":

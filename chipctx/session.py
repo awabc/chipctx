@@ -74,6 +74,7 @@ class Session:
                 incdirs=[res(i) for i in c.get("incdirs", [])], params=c.get("params"),
                 golden_vcd=c.get("golden_vcd"), tests=tests, resim=c.get("resim"), base=base)
         s.case = c
+        s.case_path = os.path.abspath(path)
         if c.get("checker"):
             s._checker = load_checker(c["checker"], base)
         if c.get("reference_filelist"):
