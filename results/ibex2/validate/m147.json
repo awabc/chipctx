@@ -23,15 +23,15 @@
      "edges": 6000,
      "replayed_through": 326,
      "patched_units": 1,
-     "changed_values": 178300,
-     "runs": 333616,
+     "changed_values": 178362,
+     "runs": 349462,
      "verdict": "pass",
      "finished_at": 327,
-     "seconds": 25.1
+     "seconds": 30.1
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 25.1,
+   "seconds": 30.1,
    "edit": "3'b111: illegal_insn = 1'b0;"
   }
  }

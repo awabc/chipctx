@@ -1,0 +1,18 @@
+{
+ "commit": "9ef3c13f87",
+ "subject": "Fix control for interrupts, debug request and multicycle instr",
+ "date": "2019-07-05",
+ "patch_files": [
+  "rtl/ibex_controller.sv",
+  "rtl/ibex_id_stage.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

@@ -24,17 +24,17 @@
      "replayed_through": 634,
      "patched_units": 2,
      "changed_values": 20518,
-     "runs": 34795,
+     "runs": 33642,
      "verdict": "pass",
-     "seconds": 11.0
+     "seconds": 23.2
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 11.0,
+   "seconds": 23.2,
    "edit": "if (!rst_ni) begin",
    "exactness": {
     "edges": 634,
-    "signals": 1817,
+    "signals": 1815,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -60,11 +60,11 @@
        "32'd1"
       ]
      },
-     "seconds": 2.3
+     "seconds": 4.9
     }
    },
    "verdict": "REJECTED",
-   "seconds": 2.3,
+   "seconds": 4.9,
    "edit": "line 408: end else if (!(imd_val_we_ex_i[i])) begin"
   }
  }

@@ -15,7 +15,7 @@
      "changed_values": 532995,
      "runs": 41380,
      "verdict": "pass",
-     "seconds": 21.8
+     "seconds": 6.2
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 559883,
      "runs": 52464,
      "verdict": "pass",
-     "seconds": 30.2
+     "seconds": 5.8
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 565503,
      "runs": 63292,
      "verdict": "pass",
-     "seconds": 28.5
+     "seconds": 5.9
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 385849,
      "runs": 34333,
      "verdict": "pass",
-     "seconds": 20.4
+     "seconds": 4.7
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 101.2,
+   "seconds": 22.7,
    "edit": "assign crc_valid[4] = crc_next == ~32'h9d6cdf7e;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "1'b0"
       ]
      },
-     "seconds": 1.1
+     "seconds": 0.8
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.1,
+   "seconds": 0.8,
    "edit": "line 159: assign crc_valid[3] = crc_next != ~32'h6522df69;"
   },
   "unpatched": {
@@ -90,7 +90,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 1.6,
+     "seconds": 0.4,
      "verdict": "fail",
      "failure": {
       "edge": 205,
@@ -105,7 +105,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.6,
+   "seconds": 0.4,
    "edit": ""
   }
  }

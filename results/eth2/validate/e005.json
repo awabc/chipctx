@@ -15,7 +15,7 @@
      "changed_values": 7243,
      "runs": 11178,
      "verdict": "pass",
-     "seconds": 4.9
+     "seconds": 5.8
     },
     "sim": {
      "edges": 2167,
@@ -24,7 +24,7 @@
      "changed_values": 0,
      "runs": 2168,
      "verdict": "pass",
-     "seconds": 3.1
+     "seconds": 3.8
     },
     "seed2": {
      "edges": 2178,
@@ -33,7 +33,7 @@
      "changed_values": 0,
      "runs": 2179,
      "verdict": "pass",
-     "seconds": 2.9
+     "seconds": 3.8
     },
     "seed3": {
      "edges": 2203,
@@ -42,15 +42,15 @@
      "changed_values": 0,
      "runs": 2204,
      "verdict": "pass",
-     "seconds": 3.0
+     "seconds": 4.0
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 13.8,
+   "seconds": 17.4,
    "edit": "error_bad_frame_next = 1'b1;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -72,11 +72,11 @@
       "signals": [],
       "expected": []
      },
-     "seconds": 4.1
+     "seconds": 5.0
     }
    },
    "verdict": "REJECTED",
-   "seconds": 4.1,
+   "seconds": 5.0,
    "edit": "line 266: error_bad_fcs_next = 1'b0;"
   },
   "unpatched": {
@@ -86,7 +86,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.6,
+     "seconds": 0.8,
      "verdict": "fail",
      "failure": {
       "edge": 2166,
@@ -97,7 +97,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.6,
+   "seconds": 0.8,
    "edit": ""
   }
  }

@@ -1,0 +1,83 @@
+{
+ "commit": "b7d62a2438",
+ "subject": "[rtl] Fix speculative increment of `minstret`",
+ "date": "2026-06-05",
+ "config": "WritebackStage1",
+ "program": "minstret_stall.elf",
+ "rvfi_top": "ibex_simple_system.u_top",
+ "symptom": {
+  "edge": 110,
+  "msg": "instruction 38 (pc 0x10020e): writes x11=0x31, the ISA model x11=0x30",
+  "signals": [
+   "ibex_simple_system.u_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd48"
+  ]
+ },
+ "fix_files": [
+  "ibex_wb_stage.sv"
+ ],
+ "fix_line_count": 1,
+ "fix_drivers": 1,
+ "design_tokens": 200553,
+ "oracle_file": 2650,
+ "localize": {
+  "tree_tokens_until_fix": 754,
+  "why_tokens_until_fix": 22147
+ },
+ "true": {
+  "patch": "ibex_wb_stage.sv",
+  "tests": {
+   "failing": {
+    "edges": 178,
+    "replayed_through": 174,
+    "patched_units": 1,
+    "changed_values": 27109,
+    "runs": 55573,
+    "verdict": "pass",
+    "finished_at": 175,
+    "seconds": 18.5
+   }
+  },
+  "verdict": "CERTIFIED",
+  "seconds": 18.5
+ },
+ "exactness": {
+  "edges": 175,
+  "signals": 1822,
+  "mismatches": 0,
+  "register_mismatches": 0,
+  "first": null,
+  "horizon": null
+ },
+ "wrong": [
+  {
+   "patch": "ibex_wb_stage.sv",
+   "tests": {
+    "failing": {
+     "edges": 178,
+     "replayed_through": 128,
+     "patched_units": 1,
+     "changed_values": 0,
+     "runs": 130,
+     "verdict": "fail",
+     "failure": {
+      "edge": 110,
+      "msg": "instruction 38 (pc 0x10020e): writes x11=0x31, the ISA model x11=0x30",
+      "signals": [
+       "ibex_simple_system.u_top.rvfi_rd_wdata"
+      ],
+      "expected": [
+       "32'd48"
+      ]
+     },
+     "seconds": 26.4
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 26.4,
+   "edit": "ibex_wb_stage.sv:158: assign perf_instr_ret_wb_spec_o            = wb_count_q | wb_valid_q;"
+  }
+ ]
+}

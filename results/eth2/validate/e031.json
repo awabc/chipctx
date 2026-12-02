@@ -15,7 +15,7 @@
      "changed_values": 11672,
      "runs": 9945,
      "verdict": "pass",
-     "seconds": 4.4
+     "seconds": 3.4
     },
     "sim": {
      "edges": 2167,
@@ -24,7 +24,7 @@
      "changed_values": 2904,
      "runs": 4103,
      "verdict": "pass",
-     "seconds": 4.1
+     "seconds": 2.5
     },
     "seed2": {
      "edges": 2178,
@@ -33,7 +33,7 @@
      "changed_values": 2771,
      "runs": 4026,
      "verdict": "pass",
-     "seconds": 5.2
+     "seconds": 2.5
     },
     "seed3": {
      "edges": 2203,
@@ -42,15 +42,15 @@
      "changed_values": 2999,
      "runs": 4203,
      "verdict": "pass",
-     "seconds": 3.8
+     "seconds": 2.6
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 17.6,
+   "seconds": 10.9,
    "edit": "if (m_rst) begin",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -72,11 +72,11 @@
       "signals": [],
       "expected": []
      },
-     "seconds": 6.5
+     "seconds": 2.7
     }
    },
    "verdict": "REJECTED",
-   "seconds": 6.5,
+   "seconds": 2.7,
    "edit": "line 632: overflow_sync2_reg <= 1'b1;"
   },
   "unpatched": {

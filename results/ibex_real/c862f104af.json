@@ -1,0 +1,17 @@
+{
+ "commit": "c862f104af",
+ "subject": "[rtl] icache error signalling fix",
+ "date": "2020-04-29",
+ "patch_files": [
+  "rtl/ibex_icache.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

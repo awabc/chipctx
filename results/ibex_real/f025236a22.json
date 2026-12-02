@@ -1,0 +1,19 @@
+{
+ "commit": "f025236a22",
+ "subject": "[I-side] - Fix issues found in tracing example",
+ "date": "2019-09-09",
+ "patch_files": [
+  "rtl/ibex_fetch_fifo.sv",
+  "rtl/ibex_if_stage.sv",
+  "rtl/ibex_prefetch_buffer.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

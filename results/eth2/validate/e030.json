@@ -15,7 +15,7 @@
      "changed_values": 944144,
      "runs": 91128,
      "verdict": "pass",
-     "seconds": 43.3
+     "seconds": 15.1
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 944604,
      "runs": 87355,
      "verdict": "pass",
-     "seconds": 55.1
+     "seconds": 14.5
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 963663,
      "runs": 92617,
      "verdict": "pass",
-     "seconds": 37.1
+     "seconds": 14.1
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 857667,
      "runs": 82410,
      "verdict": "pass",
-     "seconds": 42.4
+     "seconds": 12.1
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 178.5,
+   "seconds": 55.8,
    "edit": "m_axis_tvalid_next = 1'b0;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 48,
     "first": [
      "tb.dut.eth_mac_10g_inst.genblk1.axis_xgmii_rx_inst.m_axis_tvalid_next",
@@ -79,11 +79,11 @@
        "1'b0"
       ]
      },
-     "seconds": 3.8
+     "seconds": 1.7
     }
    },
    "verdict": "REJECTED",
-   "seconds": 3.8,
+   "seconds": 1.7,
    "edit": "line 211: m_axis_tlast_next = 1'b1;"
   },
   "unpatched": {
@@ -93,7 +93,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 1.7,
+     "seconds": 0.7,
      "verdict": "fail",
      "failure": {
       "edge": 146,
@@ -108,7 +108,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.7,
+   "seconds": 0.7,
    "edit": ""
   }
  }

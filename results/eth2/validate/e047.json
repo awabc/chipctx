@@ -15,7 +15,7 @@
      "changed_values": 130,
      "runs": 2267,
      "verdict": "pass",
-     "seconds": 6.8
+     "seconds": 2.3
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 130,
      "runs": 2278,
      "verdict": "pass",
-     "seconds": 4.0
+     "seconds": 1.7
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 130,
      "runs": 2303,
      "verdict": "pass",
-     "seconds": 3.6
+     "seconds": 1.7
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 130,
      "runs": 2267,
      "verdict": "pass",
-     "seconds": 4.0
+     "seconds": 1.7
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 18.4,
+   "seconds": 7.3,
    "edit": "bad_frame_sync4_reg <= 1'b0;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "1'b0"
       ]
      },
-     "seconds": 0.9
+     "seconds": 0.7
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.9,
+   "seconds": 0.7,
    "edit": "line 638: good_frame_sync2_reg <= 1'b1;"
   },
   "unpatched": {
@@ -90,7 +90,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.6,
+     "seconds": 0.4,
      "verdict": "fail",
      "failure": {
       "edge": 1,
@@ -105,7 +105,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.6,
+   "seconds": 0.4,
    "edit": ""
   },
   "overfit_nonin": {
@@ -118,7 +118,7 @@
      "changed_values": 130,
      "runs": 2267,
      "verdict": "pass",
-     "seconds": 4.7
+     "seconds": 1.8
     },
     "seed2": {
      "edges": 2178,
@@ -127,7 +127,7 @@
      "changed_values": 130,
      "runs": 2278,
      "verdict": "pass",
-     "seconds": 3.7
+     "seconds": 1.7
     },
     "seed3": {
      "edges": 2203,
@@ -136,7 +136,7 @@
      "changed_values": 130,
      "runs": 2303,
      "verdict": "pass",
-     "seconds": 3.7
+     "seconds": 1.8
     },
     "inj": {
      "edges": 2167,
@@ -145,11 +145,11 @@
      "changed_values": 130,
      "runs": 2267,
      "verdict": "pass",
-     "seconds": 3.9
+     "seconds": 1.6
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 16.0,
+   "seconds": 6.8,
    "edit": "axis_async_fifo.v:631: if ((m_rst) && bad_frame_sync4_reg) begin"
   }
  }

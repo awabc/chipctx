@@ -20,29 +20,54 @@
    "patch": "true__ibex_ex_block.sv",
    "tests": {
     "failing": {
+     "edges": 511,
+     "replayed_through": 509,
+     "patched_units": 1,
+     "changed_values": 248076,
+     "runs": 456040,
      "verdict": "open",
-     "reason": "the patch changes no executable statement (declarations, ports or new processes are not replayed): re-simulate",
-     "seconds": 2.9
+     "horizon": 510,
+     "reason": "the recording ends with $finish, which the patched design no longer executes there",
+     "seconds": 53.2
     }
    },
    "verdict": "OPEN",
-   "seconds": 2.9,
+   "seconds": 53.2,
    "edit": "if (RV32M != RV32MNone) begin : gen_multdiv_m",
    "exactness": {
-    "skipped": "the patch changes no executable statement: not replayed, nothing to cross-check"
+    "edges": 510,
+    "signals": 1815,
+    "mismatches": 120,
+    "first": [
+     "ibex_simple_system.u_top.u_ibex_top.u_ibex_core.imd_val_we_ex",
+     81
+    ],
+    "horizon": null
    }
   },
   "wrong": {
    "patch": "wrong__ibex_ex_block.sv",
    "tests": {
     "failing": {
-     "verdict": "open",
-     "reason": "the patch changes no executable statement (declarations, ports or new processes are not replayed): re-simulate",
-     "seconds": 2.4
+     "edges": 511,
+     "replayed_through": 510,
+     "reason": "no unit's semantics change",
+     "seconds": 4.1,
+     "verdict": "fail",
+     "failure": {
+      "edge": 84,
+      "msg": "instruction 66 (pc 0x1001e4): writes x7=0x87d4becf, the ISA model x7=0x1",
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_wdata"
+      ],
+      "expected": [
+       "32'd1"
+      ]
+     }
     }
    },
-   "verdict": "OPEN",
-   "seconds": 2.4,
+   "verdict": "REJECTED",
+   "seconds": 4.1,
    "edit": "line 77: assign multdiv_sel = mult_sel_i;"
   }
  }

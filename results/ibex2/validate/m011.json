@@ -19,16 +19,16 @@
      "edges": 300,
      "replayed_through": 298,
      "patched_units": 1,
-     "changed_values": 141789,
-     "runs": 272208,
+     "changed_values": 142003,
+     "runs": 269545,
      "verdict": "open",
      "horizon": 299,
      "reason": "the recording ends with $finish, which the patched design no longer executes there",
-     "seconds": 28.9
+     "seconds": 51.6
     }
    },
    "verdict": "OPEN",
-   "seconds": 28.9,
+   "seconds": 51.6,
    "edit": "rlist = {1'b0, instr_rlist};"
   },
   "wrong": {
@@ -38,8 +38,8 @@
      "edges": 300,
      "replayed_through": 64,
      "patched_units": 1,
-     "changed_values": 15343,
-     "runs": 30913,
+     "changed_values": 15369,
+     "runs": 31237,
      "verdict": "fail",
      "failure": {
       "edge": 23,
@@ -47,11 +47,11 @@
       "signals": [],
       "expected": []
      },
-     "seconds": 6.2
+     "seconds": 13.8
     }
    },
    "verdict": "REJECTED",
-   "seconds": 6.2,
+   "seconds": 13.8,
    "edit": "line 168: if (rlist != 5'd15) begin"
   }
  }

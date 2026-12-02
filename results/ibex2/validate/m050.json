@@ -23,19 +23,19 @@
      "edges": 860,
      "replayed_through": 753,
      "patched_units": 1,
-     "changed_values": 149743,
-     "runs": 282135,
+     "changed_values": 149841,
+     "runs": 275968,
      "verdict": "pass",
      "finished_at": 754,
-     "seconds": 39.3
+     "seconds": 55.1
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 39.4,
+   "seconds": 55.2,
    "edit": "alu_operand_b_o  = {~op_b_i, 1'b1};",
    "exactness": {
     "edges": 754,
-    "signals": 1817,
+    "signals": 1815,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -61,11 +61,11 @@
        "32'd1"
       ]
      },
-     "seconds": 3.1
+     "seconds": 7.7
     }
    },
    "verdict": "REJECTED",
-   "seconds": 3.1,
+   "seconds": 7.7,
    "edit": "line 448: alu_operand_a_o  = {32'h0  , 1'b0};"
   }
  }

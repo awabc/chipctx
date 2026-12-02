@@ -1,0 +1,17 @@
+{
+ "commit": "7aa87156d3",
+ "subject": "[RTL] Fix ebreak and cleanup debug",
+ "date": "2019-10-15",
+ "patch_files": [
+  "rtl/ibex_controller.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

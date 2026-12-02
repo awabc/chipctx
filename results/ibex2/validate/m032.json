@@ -23,20 +23,20 @@
      "edges": 634,
      "replayed_through": 632,
      "patched_units": 1,
-     "changed_values": 158040,
-     "runs": 280754,
+     "changed_values": 158128,
+     "runs": 296454,
      "verdict": "open",
      "horizon": 633,
      "reason": "the recording ends with $finish, which the patched design no longer executes there",
-     "seconds": 39.5
+     "seconds": 65.4
     }
    },
    "verdict": "OPEN",
-   "seconds": 39.6,
+   "seconds": 65.5,
    "edit": "assign div_change_sign = (div_sign_a ^ div_sign_b) & ~div_by_zero_q;",
    "exactness": {
     "edges": 633,
-    "signals": 1817,
+    "signals": 1815,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -50,7 +50,7 @@
      "replayed_through": 128,
      "patched_units": 1,
      "changed_values": 2446,
-     "runs": 4028,
+     "runs": 4127,
      "verdict": "fail",
      "failure": {
       "edge": 120,
@@ -62,11 +62,11 @@
        "32'd1"
       ]
      },
-     "seconds": 4.5
+     "seconds": 11.1
     }
    },
    "verdict": "REJECTED",
-   "seconds": 4.5,
+   "seconds": 11.1,
    "edit": "line 407: assign div_sign_b      = op_b_i[31];"
   }
  }

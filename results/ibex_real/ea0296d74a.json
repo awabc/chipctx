@@ -1,0 +1,17 @@
+{
+ "commit": "ea0296d74a",
+ "subject": "Fix IF stalls preventing deassertion of regfile write enable (#222)",
+ "date": "2019-08-06",
+ "patch_files": [
+  "rtl/ibex_id_stage.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

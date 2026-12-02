@@ -15,7 +15,7 @@
      "changed_values": 8691,
      "runs": 12122,
      "verdict": "pass",
-     "seconds": 7.0
+     "seconds": 6.6
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 8735,
      "runs": 12183,
      "verdict": "pass",
-     "seconds": 7.1
+     "seconds": 4.8
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 8835,
      "runs": 12321,
      "verdict": "pass",
-     "seconds": 7.7
+     "seconds": 5.2
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 8691,
      "runs": 12122,
      "verdict": "pass",
-     "seconds": 7.1
+     "seconds": 4.5
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 29.0,
+   "seconds": 21.2,
    "edit": "xgmii_start_d0 <= 1'b0;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "1'b0"
       ]
      },
-     "seconds": 1.2
+     "seconds": 2.0
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.2,
+   "seconds": 2.0,
    "edit": "line 441: xgmii_start_d1 <= 1'b1;"
   },
   "unpatched": {
@@ -90,7 +90,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.4,
+     "seconds": 0.9,
      "verdict": "fail",
      "failure": {
       "edge": 23,
@@ -105,7 +105,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.4,
+   "seconds": 0.9,
    "edit": ""
   },
   "overfit_nonin": {
@@ -118,7 +118,7 @@
      "changed_values": 8587,
      "runs": 10733,
      "verdict": "pass",
-     "seconds": 3.3
+     "seconds": 4.8
     },
     "seed2": {
      "edges": 2178,
@@ -127,7 +127,7 @@
      "changed_values": 8631,
      "runs": 10788,
      "verdict": "pass",
-     "seconds": 3.4
+     "seconds": 4.1
     },
     "seed3": {
      "edges": 2203,
@@ -136,7 +136,7 @@
      "changed_values": 8731,
      "runs": 10913,
      "verdict": "pass",
-     "seconds": 3.3
+     "seconds": 5.1
     },
     "inj": {
      "edges": 2167,
@@ -145,11 +145,11 @@
      "changed_values": 8587,
      "runs": 10733,
      "verdict": "pass",
-     "seconds": 3.1
+     "seconds": 5.5
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 13.1,
+   "seconds": 19.4,
    "edit": "eth_mac_10g_fifo.v:202: if ((rx_rst) || logic_rst) begin"
   }
  }

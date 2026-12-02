@@ -23,15 +23,15 @@
      "edges": 435,
      "replayed_through": 326,
      "patched_units": 1,
-     "changed_values": 160477,
-     "runs": 307978,
+     "changed_values": 160546,
+     "runs": 322311,
      "verdict": "pass",
      "finished_at": 327,
-     "seconds": 37.3
+     "seconds": 56.5
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 37.3,
+   "seconds": 56.6,
    "edit": "pc_set_o       = BranchPredictor ? ~instr_bp_taken_i : 1'b1;"
   },
   "wrong": {
@@ -54,11 +54,11 @@
        "32'd1048806"
       ]
      },
-     "seconds": 2.4
+     "seconds": 6.6
     }
    },
    "verdict": "REJECTED",
-   "seconds": 2.4,
+   "seconds": 6.6,
    "edit": "line 594: if (branch_set_i && jump_set_i) begin"
   }
  }

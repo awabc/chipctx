@@ -1,0 +1,17 @@
+{
+ "commit": "8d3d87ae53",
+ "subject": "Controller: Fix exception cause ID of fast interrupts",
+ "date": "2019-09-09",
+ "patch_files": [
+  "rtl/ibex_controller.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

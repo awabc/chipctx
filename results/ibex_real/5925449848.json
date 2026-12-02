@@ -1,0 +1,17 @@
+{
+ "commit": "5925449848",
+ "subject": "Decoder: fix signaling and detection of illegal instructions",
+ "date": "2019-07-17",
+ "patch_files": [
+  "rtl/ibex_decoder.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

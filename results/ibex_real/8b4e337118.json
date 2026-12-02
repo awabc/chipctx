@@ -1,0 +1,17 @@
+{
+ "commit": "8b4e337118",
+ "subject": "Decoder: fix drive conflict, set `jump_set_o` for JALR",
+ "date": "2019-07-10",
+ "patch_files": [
+  "rtl/ibex_decoder.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

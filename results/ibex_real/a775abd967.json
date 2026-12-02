@@ -1,0 +1,17 @@
+{
+ "commit": "a775abd967",
+ "subject": "Fix dpc CSR not updated (#157)",
+ "date": "2019-07-15",
+ "patch_files": [
+  "rtl/ibex_controller.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

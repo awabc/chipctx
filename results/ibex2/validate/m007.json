@@ -22,13 +22,19 @@
    "patch": "true__ibex_prefetch_buffer.sv",
    "tests": {
     "failing": {
+     "edges": 76,
+     "replayed_through": 74,
+     "patched_units": 4,
+     "changed_values": 35165,
+     "runs": 75385,
      "verdict": "open",
-     "reason": "the patch changes no executable statement (declarations, ports or new processes are not replayed): re-simulate",
-     "seconds": 2.4
+     "horizon": 75,
+     "reason": "the recording ends with $finish, which the patched design no longer executes there",
+     "seconds": 19.9
     }
    },
    "verdict": "OPEN",
-   "seconds": 2.4,
+   "seconds": 19.9,
    "edit": "if (i == 0) begin : g_req0"
   },
   "wrong": {
@@ -37,11 +43,11 @@
     "failing": {
      "verdict": "invalid",
      "reason": "the patched design does not elaborate: ../../../../private/var/folders/m4/k2mzh_x14_l57lnc7rh5x_vw0000gn/T/chipctx_patches/7cb00703dffb1b81/wrong__ibex_prefetch_buffer.sv:207:61: error: expected ')'\n                                      rdata_outstanding_q[i];\n                                                            ^\n../../../../priv",
-     "seconds": 0.4
+     "seconds": 1.2
     }
    },
    "verdict": "INVALID",
-   "seconds": 0.4,
+   "seconds": 1.2,
    "edit": "line 206: assign rdata_outstanding_n[i] = (valid_req |"
   }
  }

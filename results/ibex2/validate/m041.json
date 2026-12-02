@@ -23,20 +23,20 @@
      "edges": 596,
      "replayed_through": 594,
      "patched_units": 1,
-     "changed_values": 202539,
-     "runs": 391900,
+     "changed_values": 202647,
+     "runs": 395134,
      "verdict": "open",
      "horizon": 595,
      "reason": "the recording ends with $finish, which the patched design no longer executes there",
-     "seconds": 48.3
+     "seconds": 74.5
     }
    },
    "verdict": "OPEN",
-   "seconds": 48.4,
+   "seconds": 74.7,
    "edit": "mult_sel_o     = (RV32M == RV32MNone) ? 1'b0 : 1'b1;",
    "exactness": {
     "edges": 595,
-    "signals": 1817,
+    "signals": 1815,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -62,11 +62,11 @@
        "32'd228707113"
       ]
      },
-     "seconds": 3.0
+     "seconds": 4.5
     }
    },
    "verdict": "REJECTED",
-   "seconds": 3.0,
+   "seconds": 4.5,
    "edit": "line 1114: mult_sel_o     = (RV32M == RV32MNone) ? 1'b1 : 1'b0;"
   }
  }

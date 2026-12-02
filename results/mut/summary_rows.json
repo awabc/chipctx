@@ -9,6 +9,7 @@
   "why": 22323,
   "repair_src": 23526,
   "tree": 14949,
+  "search": null,
   "cyc": 9
  },
  {
@@ -21,6 +22,7 @@
   "why": null,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -33,6 +35,7 @@
   "why": 2425,
   "repair_src": null,
   "tree": 372,
+  "search": null,
   "cyc": null
  },
  {
@@ -45,6 +48,7 @@
   "why": 22329,
   "repair_src": 20927,
   "tree": 2977,
+  "search": null,
   "cyc": 7
  },
  {
@@ -57,6 +61,7 @@
   "why": 10508,
   "repair_src": 8230,
   "tree": 426,
+  "search": null,
   "cyc": 2
  },
  {
@@ -69,6 +74,7 @@
   "why": null,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -81,6 +87,7 @@
   "why": 27579,
   "repair_src": null,
   "tree": 1345,
+  "search": null,
   "cyc": null
  },
  {
@@ -93,6 +100,7 @@
   "why": null,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -105,6 +113,7 @@
   "why": 23634,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -117,6 +126,7 @@
   "why": 11420,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -129,6 +139,7 @@
   "why": 27508,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -141,6 +152,7 @@
   "why": 16720,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -153,6 +165,7 @@
   "why": null,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -165,6 +178,7 @@
   "why": 13824,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -177,6 +191,7 @@
   "why": 21613,
   "repair_src": 3013,
   "tree": 1298,
+  "search": null,
   "cyc": 1
  },
  {
@@ -189,6 +204,7 @@
   "why": null,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -201,6 +217,7 @@
   "why": 14592,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -213,6 +230,7 @@
   "why": 20932,
   "repair_src": 894,
   "tree": 665,
+  "search": null,
   "cyc": 4
  },
  {
@@ -225,6 +243,7 @@
   "why": 11277,
   "repair_src": 21831,
   "tree": 2762,
+  "search": null,
   "cyc": 2
  },
  {
@@ -237,6 +256,7 @@
   "why": 11805,
   "repair_src": 1948,
   "tree": 4364,
+  "search": null,
   "cyc": 1
  },
  {
@@ -249,6 +269,7 @@
   "why": 17791,
   "repair_src": 1674,
   "tree": 2430,
+  "search": null,
   "cyc": 2
  },
  {
@@ -261,6 +282,7 @@
   "why": 19764,
   "repair_src": 8279,
   "tree": 79295,
+  "search": null,
   "cyc": 7
  },
  {
@@ -273,6 +295,7 @@
   "why": 12237,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -285,6 +308,7 @@
   "why": 14438,
   "repair_src": 4969,
   "tree": 89385,
+  "search": null,
   "cyc": 2
  },
  {
@@ -297,6 +321,7 @@
   "why": 2341,
   "repair_src": null,
   "tree": 372,
+  "search": null,
   "cyc": null
  },
  {
@@ -309,6 +334,7 @@
   "why": 2899,
   "repair_src": 5237,
   "tree": 136841,
+  "search": null,
   "cyc": 2
  },
  {
@@ -321,6 +347,7 @@
   "why": 16016,
   "repair_src": 8327,
   "tree": 21544,
+  "search": null,
   "cyc": 5
  },
  {
@@ -333,6 +360,7 @@
   "why": 35451,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -345,6 +373,7 @@
   "why": null,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -357,6 +386,7 @@
   "why": 16079,
   "repair_src": 9202,
   "tree": 11155,
+  "search": null,
   "cyc": 5
  },
  {
@@ -369,6 +399,7 @@
   "why": 14014,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -381,6 +412,7 @@
   "why": null,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -393,6 +425,7 @@
   "why": 16040,
   "repair_src": 8227,
   "tree": 4747,
+  "search": null,
   "cyc": 5
  },
  {
@@ -405,6 +438,7 @@
   "why": 16562,
   "repair_src": 3099,
   "tree": 1443,
+  "search": null,
   "cyc": 3
  },
  {
@@ -417,6 +451,7 @@
   "why": null,
   "repair_src": null,
   "tree": 1918,
+  "search": null,
   "cyc": null
  },
  {
@@ -429,6 +464,7 @@
   "why": 12979,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  },
  {
@@ -441,6 +477,7 @@
   "why": 12845,
   "repair_src": null,
   "tree": null,
+  "search": null,
   "cyc": null
  }
 ]

@@ -23,19 +23,19 @@
      "edges": 705,
      "replayed_through": 633,
      "patched_units": 1,
-     "changed_values": 145299,
-     "runs": 263579,
+     "changed_values": 145398,
+     "runs": 278918,
      "verdict": "pass",
      "finished_at": 634,
-     "seconds": 32.9
+     "seconds": 29.8
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 32.9,
+   "seconds": 29.8,
    "edit": "default:  bwlogic_op_b_negate = 1'b0;",
    "exactness": {
     "edges": 634,
-    "signals": 1817,
+    "signals": 1815,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -61,11 +61,11 @@
        "32'd4294967004"
       ]
      },
-     "seconds": 3.0
+     "seconds": 4.0
     }
    },
    "verdict": "REJECTED",
-   "seconds": 3.0,
+   "seconds": 4.0,
    "edit": "line 377: ALU_CMIX: bwlogic_op_b_negate = (RV32B == RV32BNone) ? ~instr_first_cycle_i : 1'b0;"
   }
  }

@@ -1,0 +1,63 @@
+{
+ "commit": "aad1b84728",
+ "subject": "[rtl] Fix handshake on compressed decoder",
+ "date": "2025-10-09",
+ "patch_files": [
+  "rtl/ibex_if_stage.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix_passing": [
+    "q1.elf",
+    "q10.elf",
+    "q11.elf",
+    "q12.elf",
+    "q13.elf",
+    "q14.elf",
+    "q15.elf",
+    "q16.elf",
+    "q2.elf",
+    "q3.elf",
+    "q4.elf",
+    "q5.elf",
+    "q6.elf",
+    "q7.elf",
+    "q8.elf",
+    "q9.elf",
+    "p1.elf",
+    "p10.elf",
+    "p11.elf",
+    "p12.elf",
+    "p2.elf",
+    "p3.elf",
+    "p4.elf",
+    "p5.elf",
+    "p6.elf",
+    "p7.elf",
+    "p8.elf",
+    "p9.elf",
+    "zcmp_lost.elf",
+    "minstret_stall.elf",
+    "minstret_write.elf"
+   ],
+   "bug_failing": {
+    "p1.elf": {
+     "index": 216,
+     "cycle": 484,
+     "top": "ibex_simple_system.u_top"
+    },
+    "p3.elf": {
+     "index": 126,
+     "cycle": 250,
+     "top": "ibex_simple_system.u_top"
+    },
+    "zcmp_lost.elf": {
+     "index": 71,
+     "cycle": 132,
+     "top": "ibex_simple_system.u_top"
+    }
+   }
+  }
+ },
+ "killed": true
+}

@@ -1,0 +1,59 @@
+{
+ "commit": "2c22c1ee01",
+ "subject": "[rtl] Fix debug step over EBREAK issue",
+ "date": "2020-09-14",
+ "patch_files": [
+  "rtl/ibex_controller.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix_passing": [
+    "q1.elf",
+    "q10.elf",
+    "q11.elf",
+    "q12.elf",
+    "q13.elf",
+    "q14.elf",
+    "q15.elf",
+    "q16.elf",
+    "q2.elf",
+    "q3.elf",
+    "q4.elf",
+    "q5.elf",
+    "q6.elf",
+    "q7.elf",
+    "q8.elf",
+    "q9.elf",
+    "l16.elf",
+    "minstret_stall.elf",
+    "minstret_write.elf"
+   ],
+   "bug_failing": {}
+  },
+  "WritebackStage1": {
+   "fix_passing": [
+    "q1.elf",
+    "q10.elf",
+    "q11.elf",
+    "q12.elf",
+    "q13.elf",
+    "q14.elf",
+    "q15.elf",
+    "q16.elf",
+    "q2.elf",
+    "q3.elf",
+    "q4.elf",
+    "q5.elf",
+    "q6.elf",
+    "q7.elf",
+    "q8.elf",
+    "q9.elf",
+    "l16.elf",
+    "minstret_stall.elf",
+    "minstret_write.elf"
+   ],
+   "bug_failing": {}
+  }
+ },
+ "killed": false
+}

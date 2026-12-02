@@ -23,15 +23,15 @@
      "edges": 386,
      "replayed_through": 326,
      "patched_units": 1,
-     "changed_values": 157611,
-     "runs": 319664,
+     "changed_values": 157665,
+     "runs": 319983,
      "verdict": "pass",
      "finished_at": 327,
-     "seconds": 36.4
+     "seconds": 52.7
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 36.4,
+   "seconds": 52.7,
    "edit": "if (instr_first_cycle_i && !BranchTargetALU) begin"
   }
  }

@@ -23,16 +23,16 @@
      "edges": 54,
      "replayed_through": 52,
      "patched_units": 1,
-     "changed_values": 18277,
-     "runs": 38222,
+     "changed_values": 18293,
+     "runs": 37785,
      "verdict": "open",
      "horizon": 53,
      "reason": "the recording ends with $finish, which the patched design no longer executes there",
-     "seconds": 5.2
+     "seconds": 6.3
     }
    },
    "verdict": "OPEN",
-   "seconds": 5.2,
+   "seconds": 6.3,
    "edit": "if ({instr[26], instr[13:12]} == {1'b1, 2'b01}) begin"
   },
   "wrong": {
@@ -55,11 +55,11 @@
        "32'd1048840"
       ]
      },
-     "seconds": 2.1
+     "seconds": 3.4
     }
    },
    "verdict": "REJECTED",
-   "seconds": 2.1,
+   "seconds": 3.4,
    "edit": "line 455: if ({instr[26], instr[13:12]} != {1'b0, 2'b01}) begin"
   }
  }

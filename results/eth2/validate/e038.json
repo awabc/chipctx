@@ -13,44 +13,44 @@
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 847132,
-     "runs": 1561186,
+     "runs": 1561278,
      "verdict": "pass",
-     "seconds": 234.6
+     "seconds": 47.4
     },
     "seed2": {
      "edges": 2178,
      "replayed_through": 2177,
      "patched_units": 2,
      "changed_values": 887865,
-     "runs": 1575676,
+     "runs": 1575783,
      "verdict": "pass",
-     "seconds": 268.7
+     "seconds": 42.4
     },
     "seed3": {
      "edges": 2203,
      "replayed_through": 2202,
      "patched_units": 2,
      "changed_values": 879129,
-     "runs": 1592315,
+     "runs": 1592410,
      "verdict": "pass",
-     "seconds": 217.0
+     "seconds": 42.2
     },
     "inj": {
      "edges": 2167,
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 727046,
-     "runs": 1595992,
+     "runs": 1596084,
      "verdict": "pass",
-     "seconds": 159.0
+     "seconds": 42.0
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 882.5,
+   "seconds": 174.0,
    "edit": "if (FRAME_FIFO) begin",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,7 +76,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.4,
+     "seconds": 0.5,
      "verdict": "fail",
      "failure": {
       "edge": 490,
@@ -91,7 +91,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.4,
+   "seconds": 0.5,
    "edit": ""
   }
  }

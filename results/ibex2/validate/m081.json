@@ -23,15 +23,15 @@
      "edges": 340,
      "replayed_through": 326,
      "patched_units": 1,
-     "changed_values": 59508,
-     "runs": 113780,
+     "changed_values": 59566,
+     "runs": 116541,
      "verdict": "pass",
      "finished_at": 327,
-     "seconds": 18.2
+     "seconds": 23.1
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 18.2,
+   "seconds": 23.1,
    "edit": "jump_in_dec_o      = 1'b1;"
   },
   "wrong": {
@@ -54,11 +54,11 @@
        "32'd1049378"
       ]
      },
-     "seconds": 2.6
+     "seconds": 5.1
     }
    },
    "verdict": "REJECTED",
-   "seconds": 2.6,
+   "seconds": 5.1,
    "edit": "line 262: if (!(instr_first_cycle_i)) begin"
   }
  }

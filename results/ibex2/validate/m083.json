@@ -23,15 +23,15 @@
      "edges": 6000,
      "replayed_through": 326,
      "patched_units": 1,
-     "changed_values": 177444,
-     "runs": 349210,
+     "changed_values": 177506,
+     "runs": 342922,
      "verdict": "pass",
      "finished_at": 327,
-     "seconds": 36.8
+     "seconds": 34.6
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 36.8,
+   "seconds": 34.6,
    "edit": "assign aligned_is_compressed   = (rdata[ 1: 0] != 2'b11) & ~err;"
   },
   "wrong": {
@@ -54,11 +54,11 @@
        "32'd1048820"
       ]
      },
-     "seconds": 2.7
+     "seconds": 5.0
     }
    },
    "verdict": "REJECTED",
-   "seconds": 2.7,
+   "seconds": 5.0,
    "edit": "line 107: assign aligned_is_compressed   = (rdata[ 1: 0] == 2'b11) | ~err;"
   }
  }

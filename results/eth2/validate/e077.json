@@ -13,44 +13,44 @@
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 1408224,
-     "runs": 1594795,
+     "runs": 1595371,
      "verdict": "pass",
-     "seconds": 163.2
+     "seconds": 35.3
     },
     "seed2": {
      "edges": 2178,
      "replayed_through": 2177,
      "patched_units": 2,
      "changed_values": 1482401,
-     "runs": 1611278,
+     "runs": 1611764,
      "verdict": "pass",
-     "seconds": 139.1
+     "seconds": 36.0
     },
     "seed3": {
      "edges": 2203,
      "replayed_through": 2202,
      "patched_units": 2,
      "changed_values": 1457949,
-     "runs": 1623765,
+     "runs": 1624317,
      "verdict": "pass",
-     "seconds": 113.9
+     "seconds": 35.7
     },
     "inj": {
      "edges": 2167,
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 1288140,
-     "runs": 1629516,
+     "runs": 1630177,
      "verdict": "pass",
-     "seconds": 102.2
+     "seconds": 35.6
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 519.6,
+   "seconds": 142.7,
    "edit": "if (s_rst_sync3_reg) begin",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -64,7 +64,7 @@
      "replayed_through": 512,
      "patched_units": 2,
      "changed_values": 37324,
-     "runs": 295459,
+     "runs": 295904,
      "verdict": "fail",
      "failure": {
       "edge": 490,
@@ -76,11 +76,11 @@
        "1'b1"
       ]
      },
-     "seconds": 11.3
+     "seconds": 5.5
     }
    },
    "verdict": "REJECTED",
-   "seconds": 11.3,
+   "seconds": 5.5,
    "edit": "line 532: wr_ptr_reg <= {ADDR_WIDTH+1{1'b1}};"
   },
   "unpatched": {
@@ -90,7 +90,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.4,
+     "seconds": 0.5,
      "verdict": "fail",
      "failure": {
       "edge": 490,
@@ -105,7 +105,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.4,
+   "seconds": 0.5,
    "edit": ""
   },
   "overfit_nonin": {
@@ -128,11 +128,11 @@
        "1'b1"
       ]
      },
-     "seconds": 1.4
+     "seconds": 0.8
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.4,
+   "seconds": 0.8,
    "edit": "axis_xgmii_tx_64.v:619: if ((swap_lanes_reg) && !clk) begin"
   }
  }

@@ -15,7 +15,7 @@
      "changed_values": 583821,
      "runs": 78105,
      "verdict": "pass",
-     "seconds": 33.7
+     "seconds": 13.3
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 361564,
      "runs": 68553,
      "verdict": "pass",
-     "seconds": 24.5
+     "seconds": 10.1
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 414252,
      "runs": 58583,
      "verdict": "pass",
-     "seconds": 27.7
+     "seconds": 9.8
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 164656,
      "runs": 35152,
      "verdict": "pass",
-     "seconds": 24.6
+     "seconds": 5.3
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 110.8,
+   "seconds": 38.5,
    "edit": "term_present_reg <= 1'b1;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "1'b0"
       ]
      },
-     "seconds": 2.9
+     "seconds": 1.1
     }
    },
    "verdict": "REJECTED",
-   "seconds": 2.9,
+   "seconds": 1.1,
    "edit": "line 352: framing_error_reg <= ({xgmii_rxc[3:0], swap_rxc} | ({CTRL_WIDTH{1'b1}} >> (CTRL_WIDTH-i))) != 0;"
   },
   "unpatched": {
@@ -90,7 +90,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 1.1,
+     "seconds": 0.6,
      "verdict": "fail",
      "failure": {
       "edge": 166,
@@ -105,7 +105,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.1,
+   "seconds": 0.6,
    "edit": ""
   }
  }

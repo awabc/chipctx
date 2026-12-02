@@ -15,7 +15,7 @@
      "changed_values": 512845,
      "runs": 47071,
      "verdict": "pass",
-     "seconds": 24.9
+     "seconds": 9.0
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 513288,
      "runs": 45518,
      "verdict": "pass",
-     "seconds": 20.7
+     "seconds": 7.7
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 593240,
      "runs": 50562,
      "verdict": "pass",
-     "seconds": 19.1
+     "seconds": 8.2
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 367112,
      "runs": 39651,
      "verdict": "pass",
-     "seconds": 16.5
+     "seconds": 5.8
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 81.4,
+   "seconds": 30.7,
    "edit": "m_axis_tvalid_next = 1'b1;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -80,11 +80,11 @@
        "1'b1"
       ]
      },
-     "seconds": 1.4
+     "seconds": 1.0
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.4,
+   "seconds": 1.0,
    "edit": "line 282: m_axis_tlast_next = 1'b0;"
   },
   "unpatched": {

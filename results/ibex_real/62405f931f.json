@@ -1,0 +1,224 @@
+{
+ "commit": "62405f931f",
+ "subject": "[rtl] Fix performance counter bug",
+ "date": "2020-10-20",
+ "patch_files": [
+  "rtl/ibex_core.sv",
+  "rtl/ibex_id_stage.sv",
+  "rtl/ibex_wb_stage.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix_passing": [
+    "q1.elf",
+    "q10.elf",
+    "q11.elf",
+    "q12.elf",
+    "q13.elf",
+    "q14.elf",
+    "q15.elf",
+    "q16.elf",
+    "q2.elf",
+    "q3.elf",
+    "q4.elf",
+    "q5.elf",
+    "q6.elf",
+    "q7.elf",
+    "q8.elf",
+    "q9.elf",
+    "l1.elf",
+    "l10.elf",
+    "l11.elf",
+    "l12.elf",
+    "l13.elf",
+    "l14.elf",
+    "l15.elf",
+    "l16.elf",
+    "l17.elf",
+    "l18.elf",
+    "l19.elf",
+    "l2.elf",
+    "l20.elf",
+    "l21.elf",
+    "l22.elf",
+    "l23.elf",
+    "l24.elf",
+    "l25.elf",
+    "l26.elf",
+    "l27.elf",
+    "l28.elf",
+    "l29.elf",
+    "l3.elf",
+    "l30.elf",
+    "l31.elf",
+    "l32.elf",
+    "l4.elf",
+    "l5.elf",
+    "l6.elf",
+    "l7.elf",
+    "l8.elf",
+    "l9.elf",
+    "minstret_stall.elf",
+    "minstret_write.elf"
+   ],
+   "bug_failing": {
+    "l1.elf": {
+     "index": 56,
+     "cycle": 96,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l10.elf": {
+     "index": 151,
+     "cycle": 303,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l11.elf": {
+     "index": 155,
+     "cycle": 309,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l12.elf": {
+     "index": 143,
+     "cycle": 356,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l13.elf": {
+     "index": 66,
+     "cycle": 110,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l14.elf": {
+     "index": 42,
+     "cycle": 66,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l15.elf": {
+     "index": 70,
+     "cycle": 150,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l17.elf": {
+     "index": 179,
+     "cycle": 382,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l18.elf": {
+     "index": 72,
+     "cycle": 231,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l19.elf": {
+     "index": 292,
+     "cycle": 804,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l2.elf": {
+     "index": 88,
+     "cycle": 181,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l20.elf": {
+     "index": 70,
+     "cycle": 196,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l21.elf": {
+     "index": 108,
+     "cycle": 199,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l22.elf": {
+     "index": 124,
+     "cycle": 353,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l23.elf": {
+     "index": 38,
+     "cycle": 60,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l24.elf": {
+     "index": 62,
+     "cycle": 118,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l25.elf": {
+     "index": 53,
+     "cycle": 121,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l26.elf": {
+     "index": 91,
+     "cycle": 201,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l27.elf": {
+     "index": 39,
+     "cycle": 61,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l28.elf": {
+     "index": 174,
+     "cycle": 521,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l29.elf": {
+     "index": 40,
+     "cycle": 62,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l3.elf": {
+     "index": 129,
+     "cycle": 349,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l30.elf": {
+     "index": 88,
+     "cycle": 193,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l31.elf": {
+     "index": 211,
+     "cycle": 411,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l32.elf": {
+     "index": 53,
+     "cycle": 97,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l4.elf": {
+     "index": 274,
+     "cycle": 557,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l5.elf": {
+     "index": 68,
+     "cycle": 125,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l6.elf": {
+     "index": 65,
+     "cycle": 142,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l7.elf": {
+     "index": 73,
+     "cycle": 206,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l8.elf": {
+     "index": 257,
+     "cycle": 563,
+     "top": "ibex_simple_system.u_core"
+    },
+    "l9.elf": {
+     "index": 313,
+     "cycle": 720,
+     "top": "ibex_simple_system.u_core"
+    }
+   }
+  }
+ },
+ "killed": true
+}

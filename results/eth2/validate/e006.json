@@ -17,7 +17,7 @@
      "verdict": "open",
      "horizon": 3,
      "reason": "the patch changes tb.tx_tready at edge 3, which a non-replayable process reads",
-     "seconds": 0.9
+     "seconds": 2.4
     },
     "sim": {
      "edges": 19375,
@@ -28,7 +28,7 @@
      "verdict": "open",
      "horizon": 3,
      "reason": "the patch changes tb.tx_tready at edge 3, which a non-replayable process reads",
-     "seconds": 0.4
+     "seconds": 1.1
     },
     "seed2": {
      "edges": 19375,
@@ -39,7 +39,7 @@
      "verdict": "open",
      "horizon": 3,
      "reason": "the patch changes tb.tx_tready at edge 3, which a non-replayable process reads",
-     "seconds": 0.4
+     "seconds": 1.1
     },
     "seed3": {
      "edges": 19375,
@@ -50,15 +50,15 @@
      "verdict": "open",
      "horizon": 3,
      "reason": "the patch changes tb.tx_tready at edge 3, which a non-replayable process reads",
-     "seconds": 0.4
+     "seconds": 1.1
     }
    },
    "verdict": "OPEN",
-   "seconds": 2.2,
+   "seconds": 5.8,
    "edit": "if (m_rst) begin",
    "exactness": {
     "edges": 3,
-    "signals": 1925,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": [
@@ -79,7 +79,7 @@
      "verdict": "open",
      "horizon": 13,
      "reason": "the patch changes tb.tx_tready at edge 13, which a non-replayable process reads",
-     "seconds": 0.8
+     "seconds": 1.5
     },
     "sim": {
      "edges": 19375,
@@ -90,7 +90,7 @@
      "verdict": "open",
      "horizon": 13,
      "reason": "the patch changes tb.tx_tready at edge 13, which a non-replayable process reads",
-     "seconds": 0.4
+     "seconds": 1.2
     },
     "seed2": {
      "edges": 19375,
@@ -101,7 +101,7 @@
      "verdict": "open",
      "horizon": 13,
      "reason": "the patch changes tb.tx_tready at edge 13, which a non-replayable process reads",
-     "seconds": 0.5
+     "seconds": 1.1
     },
     "seed3": {
      "edges": 19375,
@@ -112,11 +112,11 @@
      "verdict": "open",
      "horizon": 13,
      "reason": "the patch changes tb.tx_tready at edge 13, which a non-replayable process reads",
-     "seconds": 0.6
+     "seconds": 1.2
     }
    },
    "verdict": "OPEN",
-   "seconds": 2.2,
+   "seconds": 4.9,
    "edit": "line 358: s_rst_sync1_reg <= 1'b0;"
   },
   "unpatched": {
@@ -126,7 +126,7 @@
      "edges": 19375,
      "replayed_through": 19374,
      "reason": "identical to the recorded design",
-     "seconds": 1.3,
+     "seconds": 2.1,
      "verdict": "fail",
      "failure": {
       "edge": 19374,
@@ -137,7 +137,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.4,
+   "seconds": 2.1,
    "edit": ""
   }
  }

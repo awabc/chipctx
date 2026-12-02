@@ -15,7 +15,7 @@
      "changed_values": 639441,
      "runs": 91894,
      "verdict": "pass",
-     "seconds": 26.6
+     "seconds": 15.9
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 652285,
      "runs": 79752,
      "verdict": "pass",
-     "seconds": 25.2
+     "seconds": 14.0
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 671245,
      "runs": 96286,
      "verdict": "pass",
-     "seconds": 28.9
+     "seconds": 13.9
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 452427,
      "runs": 61583,
      "verdict": "pass",
-     "seconds": 23.8
+     "seconds": 10.5
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 104.6,
+   "seconds": 54.3,
    "edit": "if (xgmii_rxc[i] && (xgmii_rxd[i*8 +: 8] == XGMII_TERM)) begin",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "1'b0"
       ]
      },
-     "seconds": 2.3
+     "seconds": 1.5
     }
    },
    "verdict": "REJECTED",
-   "seconds": 2.3,
+   "seconds": 1.5,
    "edit": "line 365: if (xgmii_rxc[i] || (xgmii_rxd[i*8 +: 8] != XGMII_TERM)) begin"
   },
   "unpatched": {
@@ -90,7 +90,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.4,
+     "seconds": 0.9,
      "verdict": "fail",
      "failure": {
       "edge": 139,
@@ -105,7 +105,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.4,
+   "seconds": 0.9,
    "edit": ""
   }
  }

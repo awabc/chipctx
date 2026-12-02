@@ -1,0 +1,83 @@
+{
+ "commit": "6418433401",
+ "subject": "[rtl] Fix incrementing `minstret` after setting it",
+ "date": "2026-06-05",
+ "config": "WritebackStage1",
+ "program": "minstret_write.elf",
+ "rvfi_top": "ibex_simple_system.u_top",
+ "symptom": {
+  "edge": 21,
+  "msg": "instruction 3 (pc 0x100140): writes x10=0x3e9, the ISA model x10=0x3e8",
+  "signals": [
+   "ibex_simple_system.u_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd1000"
+  ]
+ },
+ "fix_files": [
+  "ibex_id_stage.sv"
+ ],
+ "fix_line_count": 2,
+ "fix_drivers": 1,
+ "design_tokens": 200557,
+ "oracle_file": 11716,
+ "localize": {
+  "tree_tokens_until_fix": 1416,
+  "why_tokens_until_fix": 34536
+ },
+ "true": {
+  "patch": "ibex_id_stage.sv",
+  "tests": {
+   "failing": {
+    "edges": 118,
+    "replayed_through": 111,
+    "patched_units": 2,
+    "changed_values": 39203,
+    "runs": 82348,
+    "verdict": "pass",
+    "finished_at": 112,
+    "seconds": 20.0
+   }
+  },
+  "verdict": "CERTIFIED",
+  "seconds": 20.0
+ },
+ "exactness": {
+  "edges": 112,
+  "signals": 1822,
+  "mismatches": 0,
+  "register_mismatches": 0,
+  "first": null,
+  "horizon": null
+ },
+ "wrong": [
+  {
+   "patch": "ibex_id_stage.sv",
+   "tests": {
+    "failing": {
+     "edges": 118,
+     "replayed_through": 64,
+     "patched_units": 1,
+     "changed_values": 0,
+     "runs": 66,
+     "verdict": "fail",
+     "failure": {
+      "edge": 21,
+      "msg": "instruction 3 (pc 0x100140): writes x10=0x3e9, the ISA model x10=0x3e8",
+      "signals": [
+       "ibex_simple_system.u_top.rvfi_rd_wdata"
+      ],
+      "expected": [
+       "32'd1000"
+      ]
+     },
+     "seconds": 9.3
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 9.3,
+   "edit": "ibex_id_stage.sv:1087: ~illegal_csr_insn_i & ~instr_fetch_err_i;"
+  }
+ ]
+}

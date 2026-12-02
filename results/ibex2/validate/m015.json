@@ -26,15 +26,15 @@
      "changed_values": 102,
      "runs": 849,
      "verdict": "pass",
-     "seconds": 6.9
+     "seconds": 21.1
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 6.9,
+   "seconds": 21.1,
    "edit": "if (!data_sign_ext_q) begin",
    "exactness": {
     "edges": 634,
-    "signals": 1817,
+    "signals": 1815,
     "mismatches": 0,
     "first": null,
     "horizon": null

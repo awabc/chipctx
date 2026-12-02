@@ -13,44 +13,44 @@
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 705127,
-     "runs": 639392,
+     "runs": 639462,
      "verdict": "pass",
-     "seconds": 109.7
+     "seconds": 23.5
     },
     "seed2": {
      "edges": 2178,
      "replayed_through": 2177,
      "patched_units": 2,
      "changed_values": 750854,
-     "runs": 684509,
+     "runs": 684628,
      "verdict": "pass",
-     "seconds": 118.5
+     "seconds": 24.4
     },
     "seed3": {
      "edges": 2203,
      "replayed_through": 2202,
      "patched_units": 2,
      "changed_values": 731808,
-     "runs": 652123,
+     "runs": 652065,
      "verdict": "pass",
-     "seconds": 130.7
+     "seconds": 22.7
     },
     "inj": {
      "edges": 2167,
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 585043,
-     "runs": 674198,
+     "runs": 674268,
      "verdict": "pass",
-     "seconds": 130.8
+     "seconds": 22.1
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 490.4,
+   "seconds": 92.7,
    "edit": "if (m_rst_sync3_reg && LAST_ENABLE) begin",
    "exactness": {
     "edges": 2166,
-    "signals": 1925,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "1'b1"
       ]
      },
-     "seconds": 6.2
+     "seconds": 1.0
     }
    },
    "verdict": "REJECTED",
-   "seconds": 6.2,
+   "seconds": 1.0,
    "edit": "line 690: m_drop_frame_reg <= 1'b1;"
   },
   "unpatched": {
@@ -128,11 +128,11 @@
        "1'b1"
       ]
      },
-     "seconds": 1.4
+     "seconds": 1.2
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.4,
+   "seconds": 1.2,
    "edit": "axis_xgmii_tx_64.v:619: if ((swap_lanes_reg) && !clk) begin"
   }
  }

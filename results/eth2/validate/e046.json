@@ -15,7 +15,7 @@
      "changed_values": 564380,
      "runs": 25805,
      "verdict": "pass",
-     "seconds": 21.5
+     "seconds": 8.2
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 598313,
      "runs": 25286,
      "verdict": "pass",
-     "seconds": 21.9
+     "seconds": 7.5
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 589576,
      "runs": 25484,
      "verdict": "pass",
-     "seconds": 22.6
+     "seconds": 7.5
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 404131,
      "runs": 25274,
      "verdict": "pass",
-     "seconds": 17.4
+     "seconds": 5.9
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 83.6,
+   "seconds": 29.2,
    "edit": "wr_ptr_reg <= {ADDR_WIDTH+1{1'b0}};",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "64'h731e3ae8a87007dd/mask 0xffffffffffffffff"
       ]
      },
-     "seconds": 1.0
+     "seconds": 1.1
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.0,
+   "seconds": 1.1,
    "edit": "line 533: wr_ptr_commit_reg <= {ADDR_WIDTH+1{1'b1}};"
   },
   "unpatched": {

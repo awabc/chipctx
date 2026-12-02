@@ -23,15 +23,15 @@
      "edges": 6000,
      "replayed_through": 326,
      "patched_units": 1,
-     "changed_values": 164621,
-     "runs": 364501,
+     "changed_values": 164715,
+     "runs": 370718,
      "verdict": "pass",
      "finished_at": 327,
-     "seconds": 38.3
+     "seconds": 31.8
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 38.3,
+   "seconds": 31.8,
    "edit": "default:           adder_in_b = {operand_b_i, 1'b0};"
   },
   "wrong": {
@@ -39,18 +39,18 @@
    "tests": {
     "failing": {
      "edges": 6000,
-     "replayed_through": 968,
+     "replayed_through": 965,
      "patched_units": 1,
-     "changed_values": 343254,
-     "runs": 600008,
+     "changed_values": 342507,
+     "runs": 600000,
      "verdict": "open",
-     "horizon": 969,
+     "horizon": 966,
      "reason": "replay budget exhausted",
-     "seconds": 67.6
+     "seconds": 55.0
     }
    },
    "verdict": "OPEN",
-   "seconds": 67.7,
+   "seconds": 55.1,
    "edit": "line 97: unique case (1'b0)"
   }
  }

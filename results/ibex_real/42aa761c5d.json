@@ -1,0 +1,23 @@
+{
+ "commit": "42aa761c5d",
+ "subject": "[rtl] Fix mtval for unaligned instr errors",
+ "date": "2020-03-17",
+ "patch_files": [
+  "rtl/ibex_controller.sv",
+  "rtl/ibex_core.sv",
+  "rtl/ibex_fetch_fifo.sv",
+  "rtl/ibex_icache.sv",
+  "rtl/ibex_id_stage.sv",
+  "rtl/ibex_if_stage.sv",
+  "rtl/ibex_prefetch_buffer.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

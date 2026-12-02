@@ -1,0 +1,60 @@
+{
+ "commit": "c0ae8ffb99",
+ "subject": "[rtl] Fix issue with ID/EX exceptions",
+ "date": "2020-06-01",
+ "patch_files": [
+  "rtl/ibex_controller.sv",
+  "rtl/ibex_id_stage.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix_passing": [
+    "q1.elf",
+    "q10.elf",
+    "q11.elf",
+    "q12.elf",
+    "q13.elf",
+    "q14.elf",
+    "q15.elf",
+    "q16.elf",
+    "q2.elf",
+    "q3.elf",
+    "q4.elf",
+    "q5.elf",
+    "q6.elf",
+    "q7.elf",
+    "q8.elf",
+    "q9.elf",
+    "l16.elf",
+    "minstret_stall.elf",
+    "minstret_write.elf"
+   ],
+   "bug_failing": {}
+  },
+  "WritebackStage1": {
+   "fix_passing": [
+    "q1.elf",
+    "q10.elf",
+    "q11.elf",
+    "q12.elf",
+    "q13.elf",
+    "q14.elf",
+    "q15.elf",
+    "q16.elf",
+    "q2.elf",
+    "q3.elf",
+    "q4.elf",
+    "q5.elf",
+    "q6.elf",
+    "q7.elf",
+    "q8.elf",
+    "q9.elf",
+    "l16.elf",
+    "minstret_stall.elf",
+    "minstret_write.elf"
+   ],
+   "bug_failing": {}
+  }
+ },
+ "killed": false
+}

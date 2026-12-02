@@ -23,15 +23,15 @@
      "edges": 6000,
      "replayed_through": 326,
      "patched_units": 1,
-     "changed_values": 175380,
-     "runs": 390048,
+     "changed_values": 175442,
+     "runs": 382378,
      "verdict": "pass",
      "finished_at": 327,
-     "seconds": 40.2
+     "seconds": 42.1
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 40.2,
+   "seconds": 42.1,
    "edit": "adder_op_b_negate = 1'b0;"
   },
   "wrong": {
@@ -41,7 +41,7 @@
      "edges": 6000,
      "replayed_through": 64,
      "patched_units": 1,
-     "changed_values": 7171,
+     "changed_values": 7173,
      "runs": 11724,
      "verdict": "fail",
      "failure": {
@@ -54,11 +54,11 @@
        "32'd1048806"
       ]
      },
-     "seconds": 4.7
+     "seconds": 10.7
     }
    },
    "verdict": "REJECTED",
-   "seconds": 4.7,
+   "seconds": 10.7,
    "edit": "line 58: adder_op_a_shift3 = 1'b1;"
   }
  }

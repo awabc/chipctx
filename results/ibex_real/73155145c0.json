@@ -1,0 +1,17 @@
+{
+ "commit": "73155145c0",
+ "subject": "[rtl/lsu] Fix bug in pmp error clearing",
+ "date": "2020-04-23",
+ "patch_files": [
+  "rtl/ibex_load_store_unit.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

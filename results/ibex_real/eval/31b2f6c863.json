@@ -1,0 +1,102 @@
+{
+ "commit": "31b2f6c863",
+ "subject": "[rtl] Fix retired instruction counters",
+ "date": "2021-08-30",
+ "config": "WritebackStage1",
+ "program": "l16.elf",
+ "rvfi_top": "ibex_simple_system.u_top",
+ "symptom": {
+  "edge": 42,
+  "msg": "instruction 30 (pc 0x1001b4): writes x20=0x1f, the ISA model x20=0x20",
+  "signals": [
+   "ibex_simple_system.u_top.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd32"
+  ]
+ },
+ "fix_files": [
+  "ibex_core.sv",
+  "ibex_counter.sv",
+  "ibex_cs_registers.sv",
+  "ibex_wb_stage.sv"
+ ],
+ "fix_line_count": 65,
+ "fix_drivers": 351,
+ "design_tokens": 162219,
+ "oracle_file": 647,
+ "localize": {
+  "tree_tokens_until_fix": 629,
+  "why_tokens_until_fix": 6123
+ },
+ "true": {
+  "patch": "ibex_core.sv, ibex_counter.sv, ibex_cs_registers.sv, ibex_wb_stage.sv",
+  "tests": {
+   "failing": {
+    "edges": 942,
+    "replayed_through": 941,
+    "patched_units": 443,
+    "changed_values": 17954,
+    "runs": 456092,
+    "verdict": "pass",
+    "seconds": 37.5
+   }
+  },
+  "verdict": "CERTIFIED",
+  "seconds": 37.5
+ },
+ "exactness": {
+  "edges": 941,
+  "signals": 2091,
+  "mismatches": 0,
+  "register_mismatches": 0,
+  "first": null,
+  "horizon": null
+ },
+ "wrong": [
+  {
+   "patch": "ibex_core.sv, ibex_counter.sv, ibex_cs_registers.sv, ibex_wb_stage.sv",
+   "tests": {
+    "failing": {
+     "edges": 942,
+     "replayed_through": 64,
+     "patched_units": 443,
+     "changed_values": 4958,
+     "runs": 34620,
+     "verdict": "fail",
+     "failure": {
+      "edge": 42,
+      "msg": "instruction 30 (pc 0x1001b4): writes x20=0xffffffe0, the ISA model x20=0x20",
+      "signals": [
+       "ibex_simple_system.u_top.rvfi_rd_wdata"
+      ],
+      "expected": [
+       "32'd32"
+      ]
+     },
+     "seconds": 22.4
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 22.4,
+   "edit": "ibex_counter.sv:26: assign counter_upd = counter[CounterWidth-1:0] + {{CounterWidth - 1{1'b1}}, 1'b1};"
+  },
+  {
+   "patch": "ibex_core.sv, ibex_counter.sv, ibex_cs_registers.sv, ibex_wb_stage.sv",
+   "tests": {
+    "failing": {
+     "edges": 942,
+     "replayed_through": 941,
+     "patched_units": 443,
+     "changed_values": 17964,
+     "runs": 455626,
+     "verdict": "pass",
+     "seconds": 38.1
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 38.2,
+   "edit": "ibex_cs_registers.sv:1262: assign mhpmcounter[2] = instr_ret_spec_i | ~mcountinhibit[2] ? minstret_next : minstret_ra"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "commit": "eb4913c8f0",
+ "subject": "[rtl/icache] Fix some issues in icache",
+ "date": "2020-04-24",
+ "patch_files": [
+  "rtl/ibex_icache.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

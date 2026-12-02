@@ -13,44 +13,44 @@
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 17338,
-     "runs": 41303,
+     "runs": 41292,
      "verdict": "pass",
-     "seconds": 16.7
+     "seconds": 3.5
     },
     "seed2": {
      "edges": 2178,
      "replayed_through": 2177,
      "patched_units": 2,
      "changed_values": 17463,
-     "runs": 41426,
+     "runs": 41415,
      "verdict": "pass",
-     "seconds": 16.1
+     "seconds": 2.9
     },
     "seed3": {
      "edges": 2203,
      "replayed_through": 2202,
      "patched_units": 2,
      "changed_values": 17446,
-     "runs": 41440,
+     "runs": 41429,
      "verdict": "pass",
-     "seconds": 16.9
+     "seconds": 2.9
     },
     "inj": {
      "edges": 2167,
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 451032,
-     "runs": 136724,
+     "runs": 136713,
      "verdict": "pass",
-     "seconds": 51.3
+     "seconds": 6.1
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 101.2,
+   "seconds": 15.4,
    "edit": "if (m_frame_reg && (!m_axis_tvalid_pipe || (m_axis_tvalid_pipe && !m_axis_tlast_pipe)) &&",
    "exactness": {
     "edges": 2166,
-    "signals": 1925,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -64,40 +64,40 @@
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 17338,
-     "runs": 41305,
+     "runs": 41292,
      "verdict": "pass",
-     "seconds": 11.7
+     "seconds": 3.0
     },
     "seed2": {
      "edges": 2178,
      "replayed_through": 2177,
      "patched_units": 2,
      "changed_values": 17463,
-     "runs": 41428,
+     "runs": 41415,
      "verdict": "pass",
-     "seconds": 15.7
+     "seconds": 2.8
     },
     "seed3": {
      "edges": 2203,
      "replayed_through": 2202,
      "patched_units": 2,
      "changed_values": 17446,
-     "runs": 41442,
+     "runs": 41429,
      "verdict": "pass",
-     "seconds": 16.9
+     "seconds": 3.0
     },
     "inj": {
      "edges": 2167,
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 451032,
-     "runs": 136726,
+     "runs": 136713,
      "verdict": "pass",
-     "seconds": 46.8
+     "seconds": 6.1
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 91.2,
+   "seconds": 14.9,
    "edit": "line 701: if (m_frame_reg || (!m_axis_tvalid_pipe && (m_axis_tvalid_pipe && !m_axis_tlast_pipe)) &&"
   },
   "unpatched": {
@@ -107,7 +107,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 1.1,
+     "seconds": 0.4,
      "verdict": "fail",
      "failure": {
       "edge": 23,
@@ -122,7 +122,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.1,
+   "seconds": 0.4,
    "edit": ""
   },
   "overfit_nonin": {
@@ -132,8 +132,8 @@
      "edges": 2167,
      "replayed_through": 64,
      "patched_units": 1,
-     "changed_values": 649,
-     "runs": 2593,
+     "changed_values": 715,
+     "runs": 2657,
      "verdict": "fail",
      "failure": {
       "edge": 23,
@@ -145,11 +145,11 @@
        "1'b0"
       ]
      },
-     "seconds": 1.2
+     "seconds": 0.8
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.2,
+   "seconds": 0.8,
    "edit": "axis_xgmii_tx_64.v:619: if ((swap_lanes_reg) && !clk) begin"
   }
  }

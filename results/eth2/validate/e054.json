@@ -15,7 +15,7 @@
      "changed_values": 98971,
      "runs": 69771,
      "verdict": "pass",
-     "seconds": 15.2
+     "seconds": 4.1
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 106246,
      "runs": 70278,
      "verdict": "pass",
-     "seconds": 14.0
+     "seconds": 3.5
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 111206,
      "runs": 72901,
      "verdict": "pass",
-     "seconds": 14.8
+     "seconds": 3.5
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 538171,
      "runs": 76061,
      "verdict": "pass",
-     "seconds": 27.7
+     "seconds": 5.9
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 72.0,
+   "seconds": 17.0,
    "edit": "m_axis_tlast_next = 1'b1;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -62,11 +62,11 @@
     "failing": {
      "verdict": "invalid",
      "reason": "the patched design does not elaborate: ../../../../private/var/folders/m4/k2mzh_x14_l57lnc7rh5x_vw0000gn/T/chipctx_patches/05fa438aa0c36046/wrong__axis_xgmii_rx_64.v:261:62: error: expected ')'\n                        (term_lane_reg == 4 && crc_valid[3])) begin\n                                                             ^\n../../../../pr",
-     "seconds": 0.3
+     "seconds": 0.2
     }
    },
    "verdict": "INVALID",
-   "seconds": 0.3,
+   "seconds": 0.2,
    "edit": "line 257: if ((term_lane_reg == 0 ||"
   },
   "unpatched": {
@@ -76,7 +76,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 1.2,
+     "seconds": 0.5,
      "verdict": "fail",
      "failure": {
       "edge": 248,
@@ -91,7 +91,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.2,
+   "seconds": 0.5,
    "edit": ""
   }
  }

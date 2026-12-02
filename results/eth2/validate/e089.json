@@ -15,7 +15,7 @@
      "changed_values": 497991,
      "runs": 45745,
      "verdict": "pass",
-     "seconds": 18.5
+     "seconds": 7.3
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 61511,
      "runs": 54040,
      "verdict": "pass",
-     "seconds": 10.0
+     "seconds": 4.2
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 251078,
      "runs": 46674,
      "verdict": "pass",
-     "seconds": 17.0
+     "seconds": 5.3
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 8274,
      "runs": 14455,
      "verdict": "pass",
-     "seconds": 5.1
+     "seconds": 3.3
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 50.6,
+   "seconds": 20.1,
    "edit": "if (frame_error_next) begin",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "1'b0"
       ]
      },
-     "seconds": 0.8
+     "seconds": 0.9
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "edit": "line 385: if (!(keep2empty(s_axis_tkeep) > CTRL_WIDTH-frame_min_count_reg)) begin"
   },
   "unpatched": {
@@ -90,7 +90,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.5,
+     "seconds": 0.4,
      "verdict": "fail",
      "failure": {
       "edge": 255,
@@ -105,7 +105,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.5,
+   "seconds": 0.4,
    "edit": ""
   }
  }

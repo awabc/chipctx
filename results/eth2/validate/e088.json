@@ -15,7 +15,7 @@
      "changed_values": 3199,
      "runs": 6777,
      "verdict": "pass",
-     "seconds": 4.1
+     "seconds": 2.3
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 2277,
      "runs": 5212,
      "verdict": "pass",
-     "seconds": 2.1
+     "seconds": 1.7
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 5231,
      "runs": 8194,
      "verdict": "pass",
-     "seconds": 2.4
+     "seconds": 1.8
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 3367,
      "runs": 6961,
      "verdict": "pass",
-     "seconds": 2.2
+     "seconds": 1.6
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 10.9,
+   "seconds": 7.5,
    "edit": "if (xgmii_start_d1 && cfg_rx_enable) begin",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "1'b0"
       ]
      },
-     "seconds": 0.5
+     "seconds": 0.7
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.5,
+   "seconds": 0.7,
    "edit": "line 300: reset_crc = 1'b1;"
   },
   "unpatched": {
@@ -90,7 +90,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.3,
+     "seconds": 0.4,
      "verdict": "fail",
      "failure": {
       "edge": 207,
@@ -105,7 +105,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.3,
+   "seconds": 0.4,
    "edit": ""
   }
  }

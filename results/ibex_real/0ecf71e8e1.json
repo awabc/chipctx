@@ -1,0 +1,17 @@
+{
+ "commit": "0ecf71e8e1",
+ "subject": "Correct performance counter increment",
+ "date": "2019-06-21",
+ "patch_files": [
+  "rtl/ibex_cs_registers.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

@@ -8,8 +8,14 @@
  "symptom": {
   "edge": 23,
   "msg": "instruction 9: event ('x', 28, 0), the ISA model has ('st', 1277948, (572662306, 4))",
-  "signals": [],
-  "expected": []
+  "signals": [
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_addr",
+   "ibex_simple_system.u_top.u_ibex_top.rvfi_mem_addr"
+  ],
+  "expected": [
+   "5'b0",
+   "32'd1277948"
+  ]
  },
  "patches": {
   "true": {
@@ -22,11 +28,11 @@
      "changed_values": 2744,
      "runs": 5735,
      "verdict": "pass",
-     "seconds": 6.4
+     "seconds": 10.1
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 6.4,
+   "seconds": 10.1,
    "edit": "ctrl_update         = 1'b1;"
   },
   "wrong": {
@@ -42,14 +48,20 @@
      "failure": {
       "edge": 23,
       "msg": "instruction 9: event ('x', 28, 0), the ISA model has ('st', 1277948, (572662306, 4))",
-      "signals": [],
-      "expected": []
+      "signals": [
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_rd_addr",
+       "ibex_simple_system.u_top.u_ibex_top.rvfi_mem_addr"
+      ],
+      "expected": [
+       "5'b0",
+       "32'd1277948"
+      ]
      },
-     "seconds": 2.5
+     "seconds": 4.3
     }
    },
    "verdict": "REJECTED",
-   "seconds": 2.5,
+   "seconds": 4.3,
    "edit": "line 396: addr_update         = 1'b0;"
   }
  }

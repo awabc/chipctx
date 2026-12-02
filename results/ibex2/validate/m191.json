@@ -24,17 +24,17 @@
      "replayed_through": 634,
      "patched_units": 1,
      "changed_values": 12749,
-     "runs": 18442,
+     "runs": 18438,
      "verdict": "pass",
-     "seconds": 8.1
+     "seconds": 13.3
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 8.1,
+   "seconds": 13.3,
    "edit": "default: shift_left = 1'b0;",
    "exactness": {
     "edges": 634,
-    "signals": 1817,
+    "signals": 1815,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -60,11 +60,11 @@
        "32'd4294967280"
       ]
      },
-     "seconds": 2.0
+     "seconds": 3.5
     }
    },
    "verdict": "REJECTED",
-   "seconds": 2.0,
+   "seconds": 3.5,
    "edit": "line 314: (shift_amt[5] ? instr_first_cycle_i : ~instr_first_cycle_i) : 1'b1;"
   }
  }

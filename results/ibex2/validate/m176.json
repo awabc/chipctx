@@ -25,15 +25,15 @@
      "edges": 336,
      "replayed_through": 326,
      "patched_units": 1,
-     "changed_values": 127289,
-     "runs": 264308,
+     "changed_values": 127344,
+     "runs": 255249,
      "verdict": "pass",
      "finished_at": 327,
-     "seconds": 25.6
+     "seconds": 25.3
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 25.6,
+   "seconds": 25.3,
    "edit": "if (cm_rlist_q == 5'd4) begin"
   }
  }

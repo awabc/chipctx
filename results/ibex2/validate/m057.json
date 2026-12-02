@@ -23,15 +23,15 @@
      "edges": 6000,
      "replayed_through": 326,
      "patched_units": 1,
-     "changed_values": 172474,
-     "runs": 327286,
+     "changed_values": 172568,
+     "runs": 338797,
      "verdict": "pass",
      "finished_at": 327,
-     "seconds": 37.1
+     "seconds": 60.8
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 37.1,
+   "seconds": 60.9,
    "edit": "rf_we            = 1'b1;"
   }
  }

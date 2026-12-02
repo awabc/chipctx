@@ -1,0 +1,17 @@
+{
+ "commit": "5bcacb876d",
+ "subject": "[rtl] Fix jump signal stuck high during stall",
+ "date": "2020-05-01",
+ "patch_files": [
+  "rtl/ibex_id_stage.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

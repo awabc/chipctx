@@ -15,7 +15,7 @@
      "changed_values": 19379,
      "runs": 18480,
      "verdict": "pass",
-     "seconds": 21.1
+     "seconds": 2.9
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 19478,
      "runs": 18576,
      "verdict": "pass",
-     "seconds": 20.0
+     "seconds": 2.3
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 19706,
      "runs": 18789,
      "verdict": "pass",
-     "seconds": 14.7
+     "seconds": 2.2
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 18838,
      "runs": 17979,
      "verdict": "pass",
-     "seconds": 17.5
+     "seconds": 2.2
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 73.6,
+   "seconds": 9.6,
    "edit": "error_bad_frame_next = 1'b0;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "1'b0"
       ]
      },
-     "seconds": 3.2
+     "seconds": 0.7
     }
    },
    "verdict": "REJECTED",
-   "seconds": 3.2,
+   "seconds": 0.7,
    "edit": "line 216: error_bad_fcs_next = 1'b1;"
   },
   "unpatched": {
@@ -90,7 +90,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 1.1,
+     "seconds": 0.4,
      "verdict": "fail",
      "failure": {
       "edge": 23,
@@ -105,7 +105,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.1,
+   "seconds": 0.4,
    "edit": ""
   },
   "overfit_nonin": {
@@ -118,7 +118,7 @@
      "changed_values": 4012,
      "runs": 4174,
      "verdict": "pass",
-     "seconds": 5.9
+     "seconds": 1.8
     },
     "seed2": {
      "edges": 2178,
@@ -127,7 +127,7 @@
      "changed_values": 4030,
      "runs": 4194,
      "verdict": "pass",
-     "seconds": 3.6
+     "seconds": 1.6
     },
     "seed3": {
      "edges": 2203,
@@ -136,7 +136,7 @@
      "changed_values": 4080,
      "runs": 4244,
      "verdict": "pass",
-     "seconds": 3.2
+     "seconds": 1.7
     },
     "inj": {
      "edges": 2167,
@@ -151,11 +151,11 @@
       "signals": [],
       "expected": []
      },
-     "seconds": 3.1
+     "seconds": 1.6
     }
    },
    "verdict": "REJECTED",
-   "seconds": 15.8,
+   "seconds": 6.8,
    "edit": "eth_mac_10g_fifo.v:198: assign rx_error_bad_frame = (rx_sync_reg_3[0] ^ rx_sync_reg_4[0]) & ~rx_error_bad_frame_int;"
   }
  }

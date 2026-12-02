@@ -15,7 +15,7 @@
      "changed_values": 32,
      "runs": 1057,
      "verdict": "pass",
-     "seconds": 2.8
+     "seconds": 2.5
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 32,
      "runs": 1062,
      "verdict": "pass",
-     "seconds": 2.5
+     "seconds": 1.7
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 32,
      "runs": 1074,
      "verdict": "pass",
-     "seconds": 2.4
+     "seconds": 1.7
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 32,
      "runs": 1057,
      "verdict": "pass",
-     "seconds": 2.3
+     "seconds": 1.7
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 10.0,
+   "seconds": 7.6,
    "edit": "tx_sync_reg_2 <= 1'b0;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "1'b0"
       ]
      },
-     "seconds": 1.1
+     "seconds": 0.7
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.1,
+   "seconds": 0.7,
    "edit": "line 181: tx_sync_reg_3 <= 1'b1;"
   },
   "unpatched": {
@@ -90,7 +90,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.5,
+     "seconds": 0.4,
      "verdict": "fail",
      "failure": {
       "edge": 21,
@@ -105,7 +105,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.5,
+   "seconds": 0.4,
    "edit": ""
   },
   "overfit_nonin": {
@@ -115,7 +115,7 @@
      "edges": 2167,
      "replayed_through": 64,
      "patched_units": 1,
-     "changed_values": 14,
+     "changed_values": 0,
      "runs": 31,
      "verdict": "fail",
      "failure": {

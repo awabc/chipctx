@@ -1,0 +1,17 @@
+{
+ "commit": "85ae06d054",
+ "subject": "Controller: fix `nmi_mode` default assignment",
+ "date": "2019-09-11",
+ "patch_files": [
+  "rtl/ibex_controller.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

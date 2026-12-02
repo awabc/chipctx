@@ -23,15 +23,15 @@
      "edges": 6000,
      "replayed_through": 326,
      "patched_units": 1,
-     "changed_values": 173371,
-     "runs": 356050,
+     "changed_values": 173495,
+     "runs": 361077,
      "verdict": "pass",
      "finished_at": 327,
-     "seconds": 39.4
+     "seconds": 67.0
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 39.4,
+   "seconds": 67.1,
    "edit": "assign rf_write_wb_o = wb_valid_q & (rf_we_wb_q | (wb_instr_type_q == WB_INSTR_LOAD));"
   },
   "wrong": {
@@ -41,15 +41,15 @@
      "edges": 6000,
      "replayed_through": 326,
      "patched_units": 1,
-     "changed_values": 173617,
-     "runs": 364327,
+     "changed_values": 173741,
+     "runs": 364340,
      "verdict": "pass",
      "finished_at": 327,
-     "seconds": 40.2
+     "seconds": 42.5
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 40.2,
+   "seconds": 42.5,
    "edit": "line 145: assign rf_write_wb_o = wb_valid_q | (rf_we_wb_q & (wb_instr_type_q == WB_INSTR_LOAD));"
   }
  }

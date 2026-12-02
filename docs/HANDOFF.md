@@ -1,4 +1,13 @@
-# HANDOFF (updated 2026-12-01, round 5): read this first
+# HANDOFF (updated 2026-12-02, round 6): read this first
+
+Round 6 (`docs/round6.md`): compiled replay (`chipctx/compile.py`, differential-tested by
+`tests/test_compile.py`), any patch (`chipctx/structdiff.py`), 5 real Ibex bugs mined with ISA-model
+failing tests (`experiments/ibex/realbugs.py`, `realbugs_eval.py`; ISS models traps now). Next: directed
+stimulus for PMP / debug / interrupt bugs; a harness for pre-2020 revisions; the agent A/B.
+Gotchas: element keys vs generate scopes (`dyn.is_elem` / `elem_base`), never memoise re-entrant
+`value()` queries, zsh does not word-split `$var` in loops.
+
+# HANDOFF (2026-12-01, round 5)
 
 ## State in one paragraph
 Round 5 (`docs/round5.md`) removes the golden run. The testbench is replayed together with the

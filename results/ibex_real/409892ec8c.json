@@ -1,0 +1,17 @@
+{
+ "commit": "409892ec8c",
+ "subject": "Fix handling of C.MV and C.JR",
+ "date": "2019-05-22",
+ "patch_files": [
+  "rtl/ibex_compressed_decoder.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

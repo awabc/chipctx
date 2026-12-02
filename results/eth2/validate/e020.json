@@ -13,44 +13,44 @@
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 1410923,
-     "runs": 1596322,
+     "runs": 1595815,
      "verdict": "pass",
-     "seconds": 186.9
+     "seconds": 93.8
     },
     "seed2": {
      "edges": 2178,
      "replayed_through": 2177,
      "patched_units": 2,
      "changed_values": 1485062,
-     "runs": 1612740,
+     "runs": 1612235,
      "verdict": "pass",
-     "seconds": 222.0
+     "seconds": 93.1
     },
     "seed3": {
      "edges": 2203,
      "replayed_through": 2202,
      "patched_units": 2,
      "changed_values": 1460731,
-     "runs": 1625339,
+     "runs": 1624690,
      "verdict": "pass",
-     "seconds": 294.4
+     "seconds": 100.6
     },
     "inj": {
      "edges": 2167,
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 1290837,
-     "runs": 1631128,
+     "runs": 1630621,
      "verdict": "pass",
-     "seconds": 314.4
+     "seconds": 82.7
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 1020.8,
+   "seconds": 370.6,
    "edit": "if (s_rst) begin",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -64,7 +64,7 @@
      "replayed_through": 512,
      "patched_units": 2,
      "changed_values": 37388,
-     "runs": 295513,
+     "runs": 295958,
      "verdict": "fail",
      "failure": {
       "edge": 490,
@@ -76,11 +76,11 @@
        "1'b1"
       ]
      },
-     "seconds": 36.4
+     "seconds": 10.5
     }
    },
    "verdict": "REJECTED",
-   "seconds": 36.4,
+   "seconds": 10.5,
    "edit": "line 542: wr_ptr_reg <= {ADDR_WIDTH+1{1'b1}};"
   },
   "unpatched": {
@@ -90,7 +90,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.6,
+     "seconds": 0.9,
      "verdict": "fail",
      "failure": {
       "edge": 490,
@@ -105,7 +105,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.6,
+   "seconds": 0.9,
    "edit": ""
   }
  }

@@ -15,7 +15,7 @@
      "changed_values": 534869,
      "runs": 44741,
      "verdict": "pass",
-     "seconds": 17.4
+     "seconds": 11.9
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 550689,
      "runs": 45960,
      "verdict": "pass",
-     "seconds": 18.4
+     "seconds": 11.2
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 617090,
      "runs": 50359,
      "verdict": "pass",
-     "seconds": 20.6
+     "seconds": 17.9
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 381750,
      "runs": 32526,
      "verdict": "pass",
-     "seconds": 14.7
+     "seconds": 8.9
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 71.2,
+   "seconds": 50.0,
    "edit": "m_axis_tuser_next[0] = 1'b0;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "1'b1"
       ]
      },
-     "seconds": 1.3
+     "seconds": 1.8
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.3,
+   "seconds": 1.8,
    "edit": "line 282: m_axis_tlast_next = 1'b0;"
   },
   "unpatched": {
@@ -90,7 +90,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.9,
+     "seconds": 1.0,
      "verdict": "fail",
      "failure": {
       "edge": 207,
@@ -105,7 +105,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.9,
+   "seconds": 1.0,
    "edit": ""
   }
  }

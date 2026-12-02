@@ -1,0 +1,17 @@
+{
+ "commit": "8934267c78",
+ "subject": "[rtl] Fix instr_valid_i exception issue",
+ "date": "2020-05-11",
+ "patch_files": [
+  "rtl/ibex_controller.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

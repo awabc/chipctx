@@ -23,16 +23,16 @@
      "edges": 46,
      "replayed_through": 44,
      "patched_units": 1,
-     "changed_values": 13587,
-     "runs": 29235,
+     "changed_values": 13596,
+     "runs": 30447,
      "verdict": "open",
      "horizon": 45,
      "reason": "the recording ends with $finish, which the patched design no longer executes there",
-     "seconds": 5.2
+     "seconds": 11.4
     }
    },
    "verdict": "OPEN",
-   "seconds": 5.2,
+   "seconds": 11.4,
    "edit": "if (instr_i[6:2] != 5'b0) begin"
   },
   "wrong": {
@@ -42,16 +42,16 @@
      "edges": 46,
      "replayed_through": 44,
      "patched_units": 1,
-     "changed_values": 13576,
-     "runs": 29875,
+     "changed_values": 13585,
+     "runs": 30447,
      "verdict": "open",
      "horizon": 45,
      "reason": "the recording ends with $finish, which the patched design no longer executes there",
-     "seconds": 5.8
+     "seconds": 12.0
     }
    },
    "verdict": "OPEN",
-   "seconds": 5.8,
+   "seconds": 12.0,
    "edit": "line 523: if (instr_i[12] != 1'b0) begin"
   }
  }

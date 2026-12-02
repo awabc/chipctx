@@ -19,20 +19,20 @@
      "edges": 455,
      "replayed_through": 453,
      "patched_units": 1,
-     "changed_values": 84638,
-     "runs": 153307,
+     "changed_values": 84700,
+     "runs": 164220,
      "verdict": "open",
      "horizon": 454,
      "reason": "the recording ends with $finish, which the patched design no longer executes there",
-     "seconds": 21.6
+     "seconds": 22.6
     }
    },
    "verdict": "OPEN",
-   "seconds": 21.6,
+   "seconds": 22.6,
    "edit": "rf_ren_b_o         = 1'b1;",
    "exactness": {
     "edges": 454,
-    "signals": 1817,
+    "signals": 1815,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -45,8 +45,8 @@
      "edges": 455,
      "replayed_through": 64,
      "patched_units": 1,
-     "changed_values": 762,
-     "runs": 1602,
+     "changed_values": 771,
+     "runs": 1620,
      "verdict": "fail",
      "failure": {
       "edge": 64,
@@ -58,11 +58,11 @@
        "32'd306671633"
       ]
      },
-     "seconds": 2.3
+     "seconds": 4.7
     }
    },
    "verdict": "REJECTED",
-   "seconds": 2.3,
+   "seconds": 4.7,
    "edit": "line 301: data_req_o         = 1'b0;"
   }
  }

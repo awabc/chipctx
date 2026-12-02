@@ -13,44 +13,44 @@
      "replayed_through": 2166,
      "patched_units": 1,
      "changed_values": 830282,
-     "runs": 1554991,
+     "runs": 1553565,
      "verdict": "pass",
-     "seconds": 242.6
+     "seconds": 38.1
     },
     "seed2": {
      "edges": 2178,
      "replayed_through": 2177,
      "patched_units": 1,
      "changed_values": 798346,
-     "runs": 1500929,
+     "runs": 1499495,
      "verdict": "pass",
-     "seconds": 226.0
+     "seconds": 35.2
     },
     "seed3": {
      "edges": 2203,
      "replayed_through": 2202,
      "patched_units": 1,
      "changed_values": 899483,
-     "runs": 1613701,
+     "runs": 1612360,
      "verdict": "pass",
-     "seconds": 176.4
+     "seconds": 38.4
     },
     "inj": {
      "edges": 2167,
      "replayed_through": 2166,
      "patched_units": 1,
      "changed_values": 693317,
-     "runs": 1564909,
+     "runs": 1563483,
      "verdict": "pass",
-     "seconds": 159.2
+     "seconds": 37.5
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 807.4,
+   "seconds": 149.3,
    "edit": "if (ifg_count_next > 8'd7 || frame_reg) begin",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -64,40 +64,40 @@
      "replayed_through": 2166,
      "patched_units": 1,
      "changed_values": 829987,
-     "runs": 1555344,
+     "runs": 1553908,
      "verdict": "pass",
-     "seconds": 163.2
+     "seconds": 38.1
     },
     "seed2": {
      "edges": 2178,
      "replayed_through": 2177,
      "patched_units": 1,
      "changed_values": 797059,
-     "runs": 1500173,
+     "runs": 1498781,
      "verdict": "pass",
-     "seconds": 151.0
+     "seconds": 35.2
     },
     "seed3": {
      "edges": 2203,
      "replayed_through": 2202,
      "patched_units": 1,
      "changed_values": 899876,
-     "runs": 1614841,
+     "runs": 1613423,
      "verdict": "pass",
-     "seconds": 129.8
+     "seconds": 38.5
     },
     "inj": {
      "edges": 2167,
      "replayed_through": 2166,
      "patched_units": 1,
      "changed_values": 693171,
-     "runs": 1565288,
+     "runs": 1563852,
      "verdict": "pass",
-     "seconds": 103.8
+     "seconds": 37.5
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 549.1,
+   "seconds": 149.4,
    "edit": "line 504: if (!(ENABLE_DIC)) begin"
   },
   "unpatched": {
@@ -122,7 +122,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.5,
+   "seconds": 0.4,
    "edit": ""
   }
  }

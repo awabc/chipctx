@@ -23,15 +23,15 @@
      "edges": 6000,
      "replayed_through": 326,
      "patched_units": 1,
-     "changed_values": 177088,
-     "runs": 311072,
+     "changed_values": 177567,
+     "runs": 311732,
      "verdict": "pass",
      "finished_at": 327,
-     "seconds": 35.5
+     "seconds": 39.6
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 35.6,
+   "seconds": 39.7,
    "edit": "if (!rst_ni) begin"
   },
   "wrong": {
@@ -42,7 +42,7 @@
      "replayed_through": 64,
      "patched_units": 1,
      "changed_values": 1348,
-     "runs": 2028,
+     "runs": 2022,
      "verdict": "fail",
      "failure": {
       "edge": 24,
@@ -54,11 +54,11 @@
        "32'd1277944"
       ]
      },
-     "seconds": 2.7
+     "seconds": 7.0
     }
    },
    "verdict": "REJECTED",
-   "seconds": 2.7,
+   "seconds": 7.0,
    "edit": "line 796: assign is_compressed_o = (instr_i[1:0] == 2'b11);"
   }
  }

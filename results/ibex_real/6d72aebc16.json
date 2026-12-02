@@ -1,0 +1,17 @@
+{
+ "commit": "6d72aebc16",
+ "subject": "Correct cause number for illegal instruction exception",
+ "date": "2019-07-26",
+ "patch_files": [
+  "rtl/ibex_pkg.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

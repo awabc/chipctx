@@ -23,15 +23,15 @@
      "edges": 6000,
      "replayed_through": 326,
      "patched_units": 1,
-     "changed_values": 177580,
-     "runs": 343272,
+     "changed_values": 177642,
+     "runs": 351442,
      "verdict": "pass",
      "finished_at": 327,
-     "seconds": 35.8
+     "seconds": 53.6
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 35.9,
+   "seconds": 53.6,
    "edit": "assign valid_d [DEPTH-1]          = valid_popped[DEPTH-1] & ~clear_i;"
   },
   "wrong": {
@@ -41,12 +41,12 @@
      "edges": 6000,
      "replayed_through": 64,
      "patched_units": 1,
-     "changed_values": 26104,
-     "runs": 50334,
+     "changed_values": 26108,
+     "runs": 51344,
      "verdict": "fail",
      "failure": {
-      "edge": 17,
-      "msg": "instruction 2: retired pc 0x1004c2, the ISA model retires 0x1000f0",
+      "edge": 23,
+      "msg": "instruction 2: retired pc 0x100084, the ISA model retires 0x1000f0",
       "signals": [
        "ibex_simple_system.u_top.u_ibex_top.rvfi_pc_rdata"
       ],
@@ -54,11 +54,11 @@
        "32'd1048816"
       ]
      },
-     "seconds": 10.3
+     "seconds": 16.6
     }
    },
    "verdict": "REJECTED",
-   "seconds": 10.3,
+   "seconds": 16.6,
    "edit": "line 220: assign entry_en[DEPTH-1]          = in_valid_i;"
   }
  }

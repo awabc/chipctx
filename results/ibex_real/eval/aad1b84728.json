@@ -1,0 +1,99 @@
+{
+ "commit": "aad1b84728",
+ "subject": "[rtl] Fix handshake on compressed decoder",
+ "date": "2025-10-09",
+ "config": "default",
+ "program": "p1.elf",
+ "rvfi_top": "ibex_simple_system.u_top",
+ "symptom": {
+  "edge": 484,
+  "msg": "instruction 216: event ('x', 2, 1277936), the ISA model has ('st', 1277948, (0, 4))",
+  "signals": [
+   "ibex_simple_system.u_top.rvfi_rd_addr",
+   "ibex_simple_system.u_top.rvfi_mem_addr"
+  ],
+  "expected": [
+   "5'b0",
+   "32'd1277948"
+  ]
+ },
+ "fix_files": [
+  "ibex_if_stage.sv"
+ ],
+ "fix_line_count": 2,
+ "fix_drivers": 3,
+ "design_tokens": 200184,
+ "oracle_file": 8961,
+ "localize": {
+  "tree_tokens_until_fix": 3471,
+  "why_tokens_until_fix": 7422
+ },
+ "true": {
+  "patch": "ibex_if_stage.sv",
+  "tests": {
+   "failing": {
+    "edges": 857,
+    "replayed_through": 855,
+    "patched_units": 2,
+    "changed_values": 126481,
+    "runs": 221830,
+    "verdict": "open",
+    "horizon": 856,
+    "reason": "the recording ends with $finish, which the patched design no longer executes there",
+    "seconds": 74.9
+   }
+  },
+  "verdict": "OPEN",
+  "seconds": 74.9
+ },
+ "exactness": {
+  "edges": 856,
+  "signals": 1770,
+  "mismatches": 0,
+  "register_mismatches": 0,
+  "first": null,
+  "horizon": null
+ },
+ "wrong": [
+  {
+   "patch": "ibex_if_stage.sv",
+   "tests": {
+    "failing": {
+     "verdict": "invalid",
+     "reason": "the patched design does not elaborate: ../../../../private/var/folders/m4/k2mzh_x14_l57lnc7rh5x_vw0000gn/T/chipctx_patches/b7365a327abbb09e/ibex_if_stage.sv:418:35: error: expected ')'\n    .id_in_ready_i  (id_in_ready_i,\n                                  ^\n../../../../private/var/folders/m4/k2mzh_x14_l57lnc7rh5x_vw0000gn/T/chipctx_patche",
+     "seconds": 0.8
+    }
+   },
+   "verdict": "INVALID",
+   "seconds": 0.8,
+   "edit": "ibex_if_stage.sv:418: .id_in_ready_i  (id_in_ready_i,"
+  },
+  {
+   "patch": "ibex_if_stage.sv",
+   "tests": {
+    "failing": {
+     "edges": 857,
+     "replayed_through": 64,
+     "patched_units": 2,
+     "changed_values": 3844,
+     "runs": 6814,
+     "verdict": "fail",
+     "failure": {
+      "edge": 9,
+      "msg": "instruction 0: retired pc 0x100084, the ISA model retires 0x10012e",
+      "signals": [
+       "ibex_simple_system.u_top.rvfi_pc_rdata"
+      ],
+      "expected": [
+       "32'd1048878"
+      ]
+     },
+     "seconds": 8.5
+    }
+   },
+   "verdict": "REJECTED",
+   "seconds": 8.5,
+   "edit": "ibex_if_stage.sv:493: assign instr_new_id_d   = if_instr_valid | id_in_ready_i & ~pc_set_i;"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "commit": "95c0dc0556",
+ "subject": "Fix handling of single stepping",
+ "date": "2019-07-05",
+ "patch_files": [
+  "rtl/ibex_controller.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

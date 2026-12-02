@@ -1,0 +1,91 @@
+{
+ "commit": "62405f931f",
+ "subject": "[rtl] Fix performance counter bug",
+ "date": "2020-10-20",
+ "config": "default",
+ "program": "l1.elf",
+ "rvfi_top": "ibex_simple_system.u_core",
+ "symptom": {
+  "edge": 96,
+  "msg": "instruction 56 (pc 0x1001e8): writes x10=0x45, the ISA model x10=0x43",
+  "signals": [
+   "ibex_simple_system.u_core.rvfi_rd_wdata"
+  ],
+  "expected": [
+   "32'd67"
+  ]
+ },
+ "fix_files": [
+  "ibex_core.sv",
+  "ibex_id_stage.sv",
+  "ibex_wb_stage.sv"
+ ],
+ "fix_line_count": 126,
+ "fix_drivers": 98,
+ "design_tokens": 146316,
+ "oracle_file": 1661,
+ "localize": {
+  "tree_tokens_until_fix": 213,
+  "why_tokens_until_fix": 259
+ },
+ "true": {
+  "patch": "ibex_core.sv, ibex_id_stage.sv, ibex_wb_stage.sv",
+  "tests": {
+   "failing": {
+    "edges": 947,
+    "replayed_through": 946,
+    "patched_units": 101,
+    "changed_values": 29619,
+    "runs": 184697,
+    "verdict": "pass",
+    "seconds": 25.4
+   }
+  },
+  "verdict": "CERTIFIED",
+  "seconds": 25.4
+ },
+ "exactness": {
+  "edges": 946,
+  "signals": 1967,
+  "mismatches": 0,
+  "register_mismatches": 0,
+  "first": null,
+  "horizon": null
+ },
+ "wrong": [
+  {
+   "patch": "ibex_core.sv, ibex_id_stage.sv, ibex_wb_stage.sv",
+   "tests": {
+    "failing": {
+     "edges": 947,
+     "replayed_through": 946,
+     "patched_units": 101,
+     "changed_values": 29619,
+     "runs": 186855,
+     "verdict": "pass",
+     "seconds": 24.8
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 24.8,
+   "edit": "ibex_core.sv:689: assign data_req_o   = data_req_out;"
+  },
+  {
+   "patch": "ibex_core.sv, ibex_id_stage.sv, ibex_wb_stage.sv",
+   "tests": {
+    "failing": {
+     "edges": 947,
+     "replayed_through": 946,
+     "patched_units": 101,
+     "changed_values": 29619,
+     "runs": 184837,
+     "verdict": "pass",
+     "seconds": 21.2
+    }
+   },
+   "verdict": "CERTIFIED",
+   "seconds": 21.3,
+   "edit": "ibex_core.sv:690: assign lsu_resp_err = lsu_load_err;"
+  }
+ ]
+}

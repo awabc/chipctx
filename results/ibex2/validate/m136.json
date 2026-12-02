@@ -24,17 +24,17 @@
      "replayed_through": 634,
      "patched_units": 1,
      "changed_values": 1725,
-     "runs": 3004,
+     "runs": 3014,
      "verdict": "pass",
-     "seconds": 7.8
+     "seconds": 12.6
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 7.8,
+   "seconds": 12.6,
    "edit": "if (!data_sign_ext_q) begin",
    "exactness": {
     "edges": 634,
-    "signals": 1817,
+    "signals": 1815,
     "mismatches": 0,
     "first": null,
     "horizon": null

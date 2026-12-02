@@ -15,7 +15,7 @@
      "changed_values": 18928,
      "runs": 15932,
      "verdict": "pass",
-     "seconds": 10.2
+     "seconds": 4.4
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 19078,
      "runs": 16049,
      "verdict": "pass",
-     "seconds": 10.9
+     "seconds": 3.9
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 19252,
      "runs": 16207,
      "verdict": "pass",
-     "seconds": 11.2
+     "seconds": 4.0
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 18928,
      "runs": 15932,
      "verdict": "pass",
-     "seconds": 7.8
+     "seconds": 3.8
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 40.1,
+   "seconds": 16.1,
    "edit": "error_underflow_next = 1'b0;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -62,11 +62,11 @@
     "failing": {
      "verdict": "invalid",
      "reason": "the patched design does not elaborate: ../../../../private/var/folders/m4/k2mzh_x14_l57lnc7rh5x_vw0000gn/T/chipctx_patches/1836392c612480e6/wrong__axis_xgmii_tx_64.v:325:22: error: expected ')'\n    if (s_axis_tvalid begin\n                     ^\n../../../../private/var/folders/m4/k2mzh_x14_l57lnc7rh5x_vw0000gn/T/chipctx_patches/1836392c61",
-     "seconds": 0.6
+     "seconds": 0.2
     }
    },
    "verdict": "INVALID",
-   "seconds": 0.6,
+   "seconds": 0.2,
    "edit": "line 325: if (s_axis_tvalid begin"
   },
   "unpatched": {
@@ -76,7 +76,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.4,
+     "seconds": 0.5,
      "verdict": "fail",
      "failure": {
       "edge": 23,
@@ -91,7 +91,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.4,
+   "seconds": 0.5,
    "edit": ""
   },
   "overfit_nonin": {

@@ -1,0 +1,17 @@
+{
+ "commit": "7a5c8ef5c6",
+ "subject": "Fix clear operation for performance counters in CSR.",
+ "date": "2019-05-27",
+ "patch_files": [
+  "rtl/ibex_cs_registers.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

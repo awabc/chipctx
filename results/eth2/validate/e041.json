@@ -15,7 +15,7 @@
      "changed_values": 692191,
      "runs": 257213,
      "verdict": "pass",
-     "seconds": 45.3
+     "seconds": 12.2
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 741181,
      "runs": 267028,
      "verdict": "pass",
-     "seconds": 43.8
+     "seconds": 11.6
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 717886,
      "runs": 254261,
      "verdict": "pass",
-     "seconds": 55.3
+     "seconds": 11.2
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 537467,
      "runs": 252916,
      "verdict": "pass",
-     "seconds": 33.6
+     "seconds": 9.9
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 178.5,
+   "seconds": 45.0,
    "edit": "end else if (xgmii_rxc[4] && xgmii_rxd[39:32] == XGMII_START) begin",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "1'b0"
       ]
      },
-     "seconds": 0.7
+     "seconds": 0.9
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.7,
+   "seconds": 0.9,
    "edit": "line 383: end else if (xgmii_rxc[4] != XGMII_START) begin"
   },
   "unpatched": {

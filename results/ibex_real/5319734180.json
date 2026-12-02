@@ -1,0 +1,17 @@
+{
+ "commit": "5319734180",
+ "subject": "Fix decoding of C.LI, C.LUI, C.SRLI, C.SRAI, C.SSLI",
+ "date": "2019-05-31",
+ "patch_files": [
+  "rtl/ibex_compressed_decoder.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}

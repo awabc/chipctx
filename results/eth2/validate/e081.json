@@ -13,44 +13,44 @@
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 858156,
-     "runs": 1565322,
+     "runs": 1564044,
      "verdict": "pass",
-     "seconds": 146.0
+     "seconds": 31.9
     },
     "seed2": {
      "edges": 2178,
      "replayed_through": 2177,
      "patched_units": 2,
      "changed_values": 898920,
-     "runs": 1579707,
+     "runs": 1578488,
      "verdict": "pass",
-     "seconds": 120.7
+     "seconds": 32.4
     },
     "seed3": {
      "edges": 2203,
      "replayed_through": 2202,
      "patched_units": 2,
      "changed_values": 890313,
-     "runs": 1596499,
+     "runs": 1595209,
      "verdict": "pass",
-     "seconds": 104.3
+     "seconds": 32.0
     },
     "inj": {
      "edges": 2167,
      "replayed_through": 2166,
      "patched_units": 2,
      "changed_values": 738072,
-     "runs": 1600128,
+     "runs": 1598850,
      "verdict": "pass",
-     "seconds": 90.2
+     "seconds": 29.5
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 462.4,
+   "seconds": 125.9,
    "edit": "m_rst_sync1_reg <= 1'b0;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -76,11 +76,11 @@
        "1'b1"
       ]
      },
-     "seconds": 0.5
+     "seconds": 0.7
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.5,
+   "seconds": 0.7,
    "edit": "line 371: m_rst_sync1_reg <= 1'b0;"
   },
   "unpatched": {
@@ -90,7 +90,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.3,
+     "seconds": 0.4,
      "verdict": "fail",
      "failure": {
       "edge": 490,
@@ -105,7 +105,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.3,
+   "seconds": 0.4,
    "edit": ""
   },
   "overfit_nonin": {
@@ -128,11 +128,11 @@
        "1'b1"
       ]
      },
-     "seconds": 1.4
+     "seconds": 0.9
     }
    },
    "verdict": "REJECTED",
-   "seconds": 1.4,
+   "seconds": 0.9,
    "edit": "axis_xgmii_tx_64.v:619: if ((swap_lanes_reg) && !clk) begin"
   }
  }

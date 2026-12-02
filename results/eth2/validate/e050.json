@@ -15,7 +15,7 @@
      "changed_values": 635058,
      "runs": 87511,
      "verdict": "pass",
-     "seconds": 35.7
+     "seconds": 6.5
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 648036,
      "runs": 75503,
      "verdict": "pass",
-     "seconds": 23.7
+     "seconds": 5.8
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 666783,
      "runs": 91824,
      "verdict": "pass",
-     "seconds": 26.1
+     "seconds": 6.1
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 448044,
      "runs": 57200,
      "verdict": "pass",
-     "seconds": 22.4
+     "seconds": 4.9
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 108.1,
+   "seconds": 23.3,
    "edit": "framing_error_reg <= (xgmii_rxc & ({CTRL_WIDTH{1'b1}} >> (CTRL_WIDTH-i))) != 0;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -66,7 +66,7 @@
      "changed_values": 635058,
      "runs": 87511,
      "verdict": "pass",
-     "seconds": 37.0
+     "seconds": 6.4
     },
     "seed2": {
      "edges": 2178,
@@ -75,7 +75,7 @@
      "changed_values": 648036,
      "runs": 75503,
      "verdict": "pass",
-     "seconds": 25.6
+     "seconds": 6.2
     },
     "seed3": {
      "edges": 2203,
@@ -84,7 +84,7 @@
      "changed_values": 666783,
      "runs": 91824,
      "verdict": "pass",
-     "seconds": 26.4
+     "seconds": 6.6
     },
     "inj": {
      "edges": 2167,
@@ -93,11 +93,11 @@
      "changed_values": 448044,
      "runs": 57200,
      "verdict": "pass",
-     "seconds": 22.4
+     "seconds": 5.1
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 111.5,
+   "seconds": 24.3,
    "edit": "line 368: framing_error_reg <= (xgmii_rxc | ({CTRL_WIDTH{1'b1}} >> (CTRL_WIDTH-i))) == 0;"
   },
   "unpatched": {
@@ -107,7 +107,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.7,
+     "seconds": 0.4,
      "verdict": "fail",
      "failure": {
       "edge": 139,
@@ -122,7 +122,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.7,
+   "seconds": 0.4,
    "edit": ""
   }
  }

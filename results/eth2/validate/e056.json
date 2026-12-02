@@ -15,7 +15,7 @@
      "changed_values": 685002,
      "runs": 212939,
      "verdict": "pass",
-     "seconds": 46.9
+     "seconds": 8.3
     },
     "seed2": {
      "edges": 2178,
@@ -24,7 +24,7 @@
      "changed_values": 727383,
      "runs": 230217,
      "verdict": "pass",
-     "seconds": 38.7
+     "seconds": 8.1
     },
     "seed3": {
      "edges": 2203,
@@ -33,7 +33,7 @@
      "changed_values": 726946,
      "runs": 253761,
      "verdict": "pass",
-     "seconds": 43.5
+     "seconds": 8.4
     },
     "inj": {
      "edges": 2167,
@@ -42,15 +42,15 @@
      "changed_values": 506401,
      "runs": 203050,
      "verdict": "pass",
-     "seconds": 34.9
+     "seconds": 6.8
     }
    },
    "verdict": "CERTIFIED",
-   "seconds": 164.4,
+   "seconds": 31.6,
    "edit": "xgmii_start_swap <= 1'b0;",
    "exactness": {
-    "edges": 2167,
-    "signals": 1925,
+    "edges": 2166,
+    "signals": 853,
     "mismatches": 0,
     "first": null,
     "horizon": null
@@ -62,11 +62,11 @@
     "failing": {
      "verdict": "invalid",
      "reason": "the patched design does not elaborate: ../../../../private/var/folders/m4/k2mzh_x14_l57lnc7rh5x_vw0000gn/T/chipctx_patches/21d7f6bd5dc834e6/wrong__axis_xgmii_rx_64.v:331:22: error: expected ')'\n    if (PTP_TS_ENABLE begin\n                     ^\n../../../../private/var/folders/m4/k2mzh_x14_l57lnc7rh5x_vw0000gn/T/chipctx_patches/21d7f6bd5d",
-     "seconds": 0.2
+     "seconds": 0.3
     }
    },
    "verdict": "INVALID",
-   "seconds": 0.2,
+   "seconds": 0.3,
    "edit": "line 331: if (PTP_TS_ENABLE begin"
   },
   "unpatched": {
@@ -76,7 +76,7 @@
      "edges": 2167,
      "replayed_through": 2166,
      "reason": "identical to the recorded design",
-     "seconds": 0.5,
+     "seconds": 0.4,
      "verdict": "fail",
      "failure": {
       "edge": 23,
@@ -91,7 +91,7 @@
     }
    },
    "verdict": "REJECTED",
-   "seconds": 0.5,
+   "seconds": 0.4,
    "edit": ""
   }
  }

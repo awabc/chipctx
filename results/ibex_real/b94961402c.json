@@ -1,0 +1,20 @@
+{
+ "commit": "b94961402c",
+ "subject": "[RTL] Fix ebreak behaviour in U-mode",
+ "date": "2019-10-15",
+ "patch_files": [
+  "rtl/ibex_controller.sv",
+  "rtl/ibex_core.sv",
+  "rtl/ibex_cs_registers.sv",
+  "rtl/ibex_id_stage.sv"
+ ],
+ "configs": {
+  "default": {
+   "fix": "build_failed"
+  },
+  "WritebackStage1": {
+   "fix": "build_failed"
+  }
+ },
+ "killed": false
+}
