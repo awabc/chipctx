@@ -19,8 +19,13 @@ TRAPS = ["ecall", "ebreak", "c.ebreak", ".word 0xffffffff", ".2byte 0x0000", "cs
          "lw {rd}, 0(s9)\n  ecall", "ebreak\n  sw {a}, 0(s9)", ".word 0xffffffff\n  lw {rd}, 2(s10)"]
 
 
-def gen(seed, n=160, zcmp=True, traps=False):
+TRAPS_LITE = ["ecall", "ebreak", "c.ebreak", ".word 0xffffffff", ".2byte 0x0000", "csrr {rd}, 0x5c0",
+              "csrrw {rd}, mscratch, {a}", "csrr {rd}, minstret", "ecall\n  ebreak", ".word 0xffffffff\n  csrr {rd}, minstret"]
+
+
+def gen(seed, n=160, zcmp=True, traps=False, lite=False):
     R = random.Random(seed)
+    trap_set = TRAPS_LITE if lite else TRAPS
     out = [f'  .include "{"common_trap.inc" if traps else "common.inc"}"', "  .text", "  .globl start", "start:",
            "  li sp, 0x138000", "  li s11, 0", "  csrw mcountinhibit, zero", "  li gp, 0x120000"]
     for r in REGS:
@@ -34,7 +39,7 @@ def gen(seed, n=160, zcmp=True, traps=False):
         c = R.random()
         rd, a, b = R.choice(REGS), R.choice(REGS), R.choice(REGS)
         if traps and R.random() < 0.10:
-            out.append("  " + R.choice(TRAPS).format(rd=rd, a=a, off=R.randrange(0, 64, 4)))
+            out.append("  " + R.choice(trap_set).format(rd=rd, a=a, off=R.randrange(0, 64, 4)))
             i += 1
             continue
         if c < 0.30:
@@ -90,4 +95,4 @@ def gen(seed, n=160, zcmp=True, traps=False):
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     print(gen(int(args[0]), int(args[1]) if len(args) > 1 else 160, zcmp="--no-zcmp" not in sys.argv,
-              traps="--traps" in sys.argv))
+              traps="--traps" in sys.argv or "--traps-lite" in sys.argv, lite="--traps-lite" in sys.argv))

@@ -19,7 +19,8 @@ def replay_set(s, patched, target, fast):
 
 
 def main():
-    cases = {"handshake": "handshake/case_data.json", "dualport": "dualport/case.json", "limits": "limits/case.json"}
+    cases = {"handshake": "handshake/case_data.json", "dualport": "dualport/case.json", "limits": "limits/case.json",
+             "packed2d": "packed2d/case.json"}
     d = tempfile.mkdtemp()
     for name, c in cases.items():
         s = Session.from_case(os.path.join(HERE, c))
@@ -32,6 +33,13 @@ def main():
     s = Session.from_case(os.path.join(HERE, cases["dualport"])); src = s.files[0]
     p = os.path.join(d, "dp.sv"); open(p, "w").write(open(src).read().replace("b_data + 8'd1;", "b_data;"))
     assert replay_set(s, p, src, True) == replay_set(s, p, src, False)
+    s = Session.from_case(os.path.join(HERE, cases["packed2d"])); src = s.files[0]
+    p = os.path.join(d, "p2.sv"); open(p, "w").write(open(src).read().replace("q[i] <= wd + 8'd1;", "q[i] <= wd;"))
+    assert replay_set(s, p, src, True) == replay_set(s, p, src, False)
+    from chipctx.validate import validate_patch
+    assert validate_patch(s, p, target=src)["verdict"] == "CERTIFIED"
+    open(p, "w").write(open(src).read().replace("q[i] <= wd + 8'd1;", "q[i] <= wd + 8'd2;"))
+    assert validate_patch(s, p, target=src)["verdict"] == "REJECTED"
     print("compiled replay: every unit agrees with the reference at every edge; patched replays identical")
 
 

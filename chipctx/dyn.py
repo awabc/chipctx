@@ -46,6 +46,21 @@ def base_key(k):
     return k.split("|")[0]
 
 
+def is_elem(key):
+    """is `key` an unpacked-array element (mem[5])? Brackets earlier in the path are generate scopes
+    (gen_cntrs[19].x), not elements."""
+    return "[" in key.rsplit(".", 1)[-1]
+
+
+def elem_base(key):
+    """the array of an element key (a.gen[2].mem[5] -> a.gen[2].mem); other keys unchanged"""
+    head, _, last = key.rpartition(".")
+    if "[" not in last:
+        return key
+    last = last.split("[")[0]
+    return f"{head}.{last}" if head else last
+
+
 class _Unknown(Exception):
     pass
 
@@ -202,7 +217,7 @@ class Run:
             return bw, bv, bx | bz
         if Run._is_unp_sel(x):
             ek = self._elem(x.value.symbol.hierarchicalPath, x.selector)
-            if "[" not in ek:
+            if not is_elem(ek):
                 raise _Unknown()
             self.bound.add(ek)
             cv = self.override.get(ek) or self.e.value(ek, self.k)
@@ -524,7 +539,7 @@ class Run:
             except Exception:
                 elem_read = None
         try:
-            if elem_read is not None and "[" in elem_read:
+            if elem_read is not None and is_elem(elem_read):
                 cv = self.override.get(elem_read) or self.e.value(elem_read, self.k)
                 if cv is None or len(keys) != 1:
                     raise _Unknown()
@@ -621,7 +636,10 @@ class Run:
                 if cv is not None:
                     self.values[key] = cv
             else:
-                if s is not None:
+                if s is not None and getattr(s.type, "isUnpackedArray", False):
+                    self.inexact = True                # a whole-array value: element keys are not updated
+                    self.inexact_keys.add(key)
+                elif s is not None:
                     v = self.ctx.findLocal(s)
                     if v is not None:
                         self.values[key] = pyslang.ConstantValue(v) if not isinstance(v, pyslang.ConstantValue) else v
@@ -851,17 +869,20 @@ class Run:
         t = sel.value.type
         rng = t.getFixedRange() if hasattr(t, "getFixedRange") else t.range
         lower = min(rng.left, rng.right)
+        if rng.left < rng.right:
+            raise _Unknown()                    # ascending packed ranges: not modelled here
         if sel.kind == EK.ElementSelect:
             w = sel.type.bitWidth
             i = Engine._bits(self.ev(sel.selector))[1]
             return (i - lower) * w, w
+        ew = t.bitWidth // (abs(rng.left - rng.right) + 1)   # element width (packed multidimensional arrays)
         sk = str(sel.selectionKind).split(".")[-1]
         a, b = Engine._bits(self.ev(sel.left))[1], Engine._bits(self.ev(sel.right))[1]
         if sk == "Simple":
-            return min(a, b) - lower, abs(a - b) + 1
+            return (min(a, b) - lower) * ew, (abs(a - b) + 1) * ew
         if sk == "IndexedUp":
-            return a - lower, b
-        return a - b + 1 - lower, b
+            return (a - lower) * ew, b * ew
+        return (a - b + 1 - lower) * ew, b * ew
 
     def _merge_elem_partial(self, lhs, key, rv, nb):
         """x[a][sel] <= v for an unpacked element x[a]: merge v into the element's value. Successive
@@ -888,11 +909,55 @@ class Run:
         nv = (ov & ~m) | ((v << lo) & m)
         return pyslang.ConstantValue(pyslang.SVInt(f"{ew}'h{nv:x}"))
 
+    def _unpacked_slice(self, x):
+        """(array key, [indices]) for a whole unpacked array or a constant slice x[a:b] of one, else None"""
+        if x.kind in (EK.NamedValue, EK.HierarchicalValue):
+            rng = Run._whole_unpacked(None, x)
+            if rng is None:
+                return None
+            t = x.symbol.type.range
+            idx = list(range(t.left, t.right + 1)) if t.left <= t.right else list(range(t.left, t.right - 1, -1))
+            return x.symbol.hierarchicalPath, idx
+        if x.kind == EK.RangeSelect and x.value.kind in (EK.NamedValue, EK.HierarchicalValue) and \
+                getattr(x.value.symbol.type, "isUnpackedArray", False):
+            try:
+                sk = str(x.selectionKind).split(".")[-1]
+                a_, b_ = Engine._bits(self.ev(x.left))[1], Engine._bits(self.ev(x.right))[1]
+            except Exception:
+                return None
+            if sk == "Simple":
+                idx = list(range(a_, b_ + 1)) if a_ <= b_ else list(range(a_, b_ - 1, -1))
+            elif sk == "IndexedUp":
+                idx = list(range(a_, a_ + b_))
+            else:
+                idx = list(range(a_, a_ - b_, -1))
+            return x.value.symbol.hierarchicalPath, idx
+        return None
+
     def _assign_whole_unpacked(self, a):
-        """dst = src for two whole unpacked arrays: element by element (blocking or nonblocking)."""
+        """dst = src for unpacked arrays (whole arrays or constant slices): element by element."""
         l, r = a.left, a.right
         while r.kind == EK.Conversion:
             r = r.operand
+        if not a.isCompound and l.kind == EK.RangeSelect:
+            ls, rs = self._unpacked_slice(l), self._unpacked_slice(r)
+            if ls is not None:
+                if rs is None or len(rs[1]) != len(ls[1]):
+                    raise _Unknown()
+                nb = bool(getattr(a, "isNonBlocking", False))
+                drv = self.e.asg2drv.get((self.inst, locid(a.sourceRange)))
+                d = self.new_def(drv, {f"{rs[0]}[{i}]" for i in rs[1]}, set(), lines=self._src(a))
+                for di, si in zip(ls[1], rs[1]):
+                    sk, dk = f"{rs[0]}[{si}]", f"{ls[0]}[{di}]"
+                    v = self.values.get(sk) if (sk in self.values and not nb) else \
+                        (self.override[sk] if sk in self.override else self.e.value(sk, self.k))
+                    if v is None:
+                        raise _Unknown()
+                    if nb:
+                        self.nb_pending[dk] = (None, _copy_cv(v)); self.nb_final[dk] = d
+                    else:
+                        self.values[dk] = v; self.final[dk] = d
+                return True
         if a.isCompound or l.kind not in (EK.NamedValue, EK.HierarchicalValue):
             return False
         rng = Run._whole_unpacked(None, l)
@@ -978,16 +1043,18 @@ class Run:
                 lower = min(rng.left, rng.right)
                 if k == EK.ElementSelect:
                     i = Engine._bits(self.ev(x.selector))[1]
-                    lo, width = i - lower, 1
+                    width = x.type.bitWidth
+                    lo = (i - lower) * width
                 else:
                     sk = str(x.selectionKind).split(".")[-1]
                     a, b = Engine._bits(self.ev(x.left))[1], Engine._bits(self.ev(x.right))[1]
+                    ew = sym.type.bitWidth // (abs(rng.left - rng.right) + 1)
                     if sk == "Simple":
-                        lo, width = min(a, b) - lower, abs(a - b) + 1
+                        lo, width = (min(a, b) - lower) * ew, (abs(a - b) + 1) * ew
                     elif sk == "IndexedUp":
-                        lo, width = a - lower, b
+                        lo, width = (a - lower) * ew, b * ew
                     else:
-                        lo, width = a - b + 1 - lower, b
+                        lo, width = (a - b + 1 - lower) * ew, b * ew
                 if xm or zm or width != w or lo < 0:
                     raise _Unknown()
                 cur = self.override[key] if key in self.override else self.e.value(key, self.k, sym)
@@ -1174,7 +1241,7 @@ class Engine:
         Units writing nothing in R are sinks; values outside R may be unknown without losing exactness."""
         dp = getattr(self, "dut_path", None)
         declared = getattr(self, "spec_keys", None)
-        R = set(k.split("[")[0] for k in declared) if declared else set()
+        R = set(elem_base(k) for k in declared) if declared else set()
         if not declared:
             for path, inst in self.g.instances.items():
                 if path == dp or (dp is None and "." not in path):
@@ -1190,16 +1257,16 @@ class Engine:
         while changed:
             changed = False
             for d in drivers:
-                if any(base_key(x).split("[")[0] in R for x in d.lhs):
-                    new = {base_key(x).split("[")[0] for x in d.deps if not x.startswith(("inst:", "fn:"))} - R
+                if any(elem_base(base_key(x)) in R for x in d.lhs):
+                    new = {elem_base(base_key(x)) for x in d.deps if not x.startswith(("inst:", "fn:"))} - R
                     if new:
                         R |= new; changed = True
             for i, r in enumerate(rec):
                 if i in affecting:
                     continue
-                if r.get("ends_run") or r["reads"] is None or any(base_key(w).split("[")[0] in R for w in r["writes"]):
+                if r.get("ends_run") or r["reads"] is None or any(elem_base(base_key(w)) in R for w in r["writes"]):
                     affecting.add(i); changed = True
-                    R |= {base_key(x).split("[")[0] for x in (r["reads"] or ())}
+                    R |= {elem_base(base_key(x)) for x in (r["reads"] or ())}
         self._relevant = R
         self._hz_keys, self._hz_scopes = set(), set()
         for i in affecting:
@@ -1207,12 +1274,12 @@ class Engine:
             if r["reads"] is None:
                 self._hz_scopes.add(r["inst"] + ".")
             else:
-                self._hz_keys |= {base_key(x).split("[")[0] for x in r["reads"]}
+                self._hz_keys |= {elem_base(base_key(x)) for x in r["reads"]}
         self._sinks = None
         self._auto = getattr(self, "_auto", {})
 
     def relevant(self, key):
-        return key.split("[")[0] in self._relevant
+        return elem_base(key) in self._relevant
 
     def run_trusted(self, uid, r):
         """Can replay use run r of unit uid? Not if a value it could not compute is in the spec's cone."""
@@ -1253,10 +1320,12 @@ class Engine:
         r = self._imemo.get(mk, _MISSING)
         if r is not _MISSING:
             return r
+        if mk in self._computing:
+            return None                    # re-entered while being computed (do not memoise)
         raw = self.vcd.raw(key, k)
         if raw is not None:
             r = None if ("x" in raw or "z" in raw) else int(raw, 2)
-        elif "[" in key and k >= -1 and self._mem_writers(key):
+        elif is_elem(key) and k >= -1 and self._mem_writers(key):
             r = self._mem_int(key, k)
         else:
             cv = self.value(key, k)
@@ -1265,7 +1334,7 @@ class Engine:
         return r
 
     def _mem_writers(self, key):
-        base = key.split("[")[0]
+        base = elem_base(key)
         ws = self._mw.get(base)
         if ws is None:
             ws = self._mw[base] = sorted((w for w in self.writer_units(key) if self.units[w]["seq"]), key=str)
@@ -1310,7 +1379,7 @@ class Engine:
 
     def horizon_hit(self, key):
         """is `key` read by a process replay cannot re-execute?"""
-        b = base_key(key).split("[")[0]
+        b = elem_base(base_key(key))
         if b in self._hz_keys:
             return True
         return any(b.startswith(sc) and "." not in b[len(sc):] for sc in self._hz_scopes)
@@ -1577,6 +1646,8 @@ class Engine:
         mk = (key, k)
         if mk in self.vmemo:
             return self.vmemo[mk]
+        if mk in self._computing:
+            return None                    # re-entered while being computed: unknown here, never memoised
         cv = None
         raw = self.vcd.raw(key, k)
         if raw is not None:
@@ -1607,16 +1678,34 @@ class Engine:
             finally:
                 self._computing.discard(mk)
             self.stats["v_computed" if cv is not None else "v_unknown"] += 1
+        if cv is None and k >= -1 and not is_elem(key) and not self.vcd.has(key) and mk not in self._computing:
+            cv = self._unrecorded_comb_zero(key)
         if type(cv) is IntVal:
             cv = cv.to_cv()                # value() hands slang ConstantValues to its callers
         self.vmemo[mk] = cv
         return cv
 
+    def _unrecorded_comb_zero(self, key):
+        """A signal the recording does not have (a patch added it) that only combinational units drive,
+        slice by slice: those units are all new, so replay re-executes every one of them in each state's
+        fixpoint and composes the full value; the bits a unit does not write start from 0."""
+        ws = self.writer_units(key)
+        if not ws or any(self.units[u]["seq"] or self.units[u].get("kind") == "latch" for u in ws):
+            return None
+        sym = self.g.symbols.get(key)
+        try:
+            w = sym.type.bitWidth
+        except Exception:
+            return None
+        if not w or getattr(sym.type, "isUnpackedArray", False):
+            return None
+        return pyslang.ConstantValue(pyslang.SVInt(f"{w}'h0"))
+
     def _scan_back(self, uid, key, k, limit=200000):
         """Value of a state element (flop, latch, memory word) that is not traced: walk back to
         the last cycle where its writer actually wrote it. Memories never need to be dumped."""
         u = self.units[uid]
-        if u["seq"] and "[" in key and not self.vcd.has(key):
+        if u["seq"] and is_elem(key) and not self.vcd.has(key):
             # a memory word: the latest write by ANY of its writers (e.g. two RAM ports), not just this one
             ws = sorted((w for w in self.writer_units(key) if self.units[w]["seq"]), key=str) or [uid]
             return self._mem_value(ws, key, k)
@@ -1659,7 +1748,7 @@ class Engine:
                     r = self._exec_rec(uid, j - 1)
                     if not r.fallback:
                         for kk in r.final:
-                            if "[" in kk:
+                            if is_elem(kk):
                                 log["keys"][kk].append(j)
                 j += 1
             log["upto"] = max(log["upto"], j)
@@ -1686,7 +1775,9 @@ class Engine:
     def _mem_initial(self, key):
         """Value of a memory word before any write: its initial image, else zero (2-state simulators such
         as Verilator zero-initialise; checked by null replay) for untraced unpacked arrays."""
-        base, _, idx = key.partition("[")
+        base = elem_base(key)
+        idx = key[len(base):] if base != key else ""
+        idx = idx[1:] if idx.startswith("[") else idx
         m = self.mem_init.get(base)
         if m is None and idx and not self.vcd.has(key):
             sym = self.g.symbols.get(base)
@@ -2245,7 +2336,7 @@ class Engine:
             return self.writers[key]
         if key in self.elem_writers:
             return self.elem_writers[key]
-        b = key.split("[")[0]
+        b = elem_base(key)
         return self.writers.get(b, ())
 
     def _dcost(self, d):
@@ -2286,7 +2377,7 @@ class Engine:
 
     def readers_of(self, key):
         rd = self._readers()
-        return rd.get(key) or rd.get(key.split("[")[0], set())
+        return rd.get(key) or rd.get(elem_base(key), set())
 
     def replay(self, forced, k_end, max_runs=60000, always=(), k_start=None, stop_keys=None, monitor=None,
                monitor_every=64):
@@ -2398,7 +2489,7 @@ class Engine:
                     continue
                 for key in self._wr.get(uid, ()):
                     ws = self.writers.get(key, ())
-                    if len(ws) > 1 and "[" not in key and not self._is_unpacked(key) and not self.is_automatic(key) \
+                    if len(ws) > 1 and not is_elem(key) and not self._is_unpacked(key) and not self.is_automatic(key) \
                             and all(self.units[w]["seq"] for w in ws):
                         cand |= {w for w in ws if not self.units[w].get("rec")}
                         multi.setdefault(key, [])          # next state = hold + each writer's changed bits
@@ -2433,7 +2524,7 @@ class Engine:
                 keys = set(r.values) | set(mine) | {x for x in self._wr.get(uid, ())
                                                     if not self._is_unpacked(x) and len(self.writers.get(x, ())) == 1}
                 r0 = self._exec_rec(uid, k)            # what the RECORDED execution wrote at this edge
-                rec_words = {x for x in r0.final if "[" in x}
+                rec_words = {x for x in r0.final if is_elem(x)}
                 rec_written |= rec_words
                 keys |= rec_words                      # memory words written then, maybe not now
                 for key in keys:
@@ -2450,7 +2541,7 @@ class Engine:
                     new = ch[k].get(key)
                     if new is None:
                         new = self.value(key, k)
-                    if new is None and "[" in key:
+                    if new is None and is_elem(key):
                         # a memory word never written before: its initial image, else zero
                         # (simulators such as Verilator are 2-state)
                         new = self.mem_initial(key)
@@ -2462,7 +2553,7 @@ class Engine:
             for key, new in list(held.items()) + list(written.items()):
                 if (key, k + 1) in fk or (key in written and new is not written[key]):
                     continue
-                if key not in written and "[" in key and key not in rec_written and key in ch[k] and new is ch[k][key]:
+                if key not in written and is_elem(key) and key not in rec_written and key in ch[k] and new is ch[k][key]:
                     ch[k + 1][key] = new           # neither run writes this word now: the difference persists
                     continue
                 if differs(key, k + 1, new):
@@ -2502,7 +2593,7 @@ class Engine:
         for key, k in (nodes if nodes is not None else self.why_nodes):
             if tested >= max_tests:
                 break
-            if (key, k) in seen or k > k0 or self.is_primary(key) or "[" in key:
+            if (key, k) in seen or k > k0 or self.is_primary(key) or is_elem(key):
                 continue
             seen.add((key, k))
             cur = self.value(key, k)

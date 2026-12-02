@@ -367,13 +367,16 @@ class _Fn:
             i = self.ex(x.selector)
             pos = f"(({i}) - {right})" if desc else f"({right} - ({i}))"
             return f"({pos} * {ew})", ew
+        # element width: 1 for a plain vector, the sub-array width for packed multidimensional arrays
+        tw = _width(t)
+        ew = tw // (abs(left - right) + 1) if tw else 1
         sk = str(x.selectionKind).split(".")[-1]
         if sk == "Simple":
             a, b = _const_int(x.left.constant), _const_int(x.right.constant)
             if a is None or b is None:
                 raise Unsupported("non-constant part select")
             lo = min(a - right, b - right) if desc else min(right - a, right - b)
-            return str(lo), abs(a - b) + 1
+            return str(lo * ew), (abs(a - b) + 1) * ew
         wd = _const_int(x.right.constant)
         if wd is None:
             raise Unsupported("indexed part select width")
@@ -382,7 +385,7 @@ class _Fn:
             lo = f"(({a}) - {right})" if desc else f"({right} - (({a}) + {wd} - 1))"
         else:
             lo = f"(({a}) - {wd} + 1 - {right})" if desc else f"({right} - ({a}))"
-        return lo, wd
+        return (f"(({lo}) * {ew})" if ew != 1 else lo), wd * ew
 
     # --- lvalues --------------------------------------------------------------------------
     def lv(self, x):
