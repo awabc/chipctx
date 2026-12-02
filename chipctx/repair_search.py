@@ -114,6 +114,7 @@ def search_session(session, families=("ops", "nonin"), max_lines=25, max_checks=
     import tempfile
     t0 = time.time()
     workdir = workdir or tempfile.mkdtemp(prefix="chipctx_repair_")
+    os.makedirs(workdir, exist_ok=True)
     sym = session.symptom()
     if sym is None or not sym.targets:
         return dict(found=False, reason="no signal-level symptom", seconds=round(time.time() - t0, 1))

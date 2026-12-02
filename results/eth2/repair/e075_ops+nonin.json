@@ -1,0 +1,31 @@
+{
+ "found": true,
+ "certified": true,
+ "file": "eth_mac_10g_fifo.v",
+ "line": 179,
+ "rank": 2,
+ "edit": "if (!(logic_rst)) begin",
+ "original": "if (logic_rst) begin",
+ "patch": "/Users/awabchoudhury/Downloads/ext/eth2/repair_work/e075/c0004_eth_mac_10g_fifo.v",
+ "seconds_to_decide": 24.7,
+ "checks": 5,
+ "verdicts": {
+  "REJECTED": 4,
+  "CERTIFIED": 1
+ },
+ "opens": [],
+ "seconds": 35.1,
+ "symptom_edge": 21,
+ "id": "e075",
+ "true_file": "eth_mac_10g_fifo.v",
+ "true_line": 180,
+ "at_true_line": false,
+ "restores_original": false,
+ "resim": "pass",
+ "resim_tests": {
+  "sim": "pass",
+  "seed2": "pass",
+  "seed3": "pass",
+  "inj": "pass"
+ }
+}

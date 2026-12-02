@@ -1,0 +1,14 @@
+{
+ "found": false,
+ "checks": 98,
+ "verdicts": {
+  "REJECTED": 98
+ },
+ "opens": [],
+ "lines_tried": 12,
+ "seconds": 349.8,
+ "id": "e089",
+ "true_file": "axis_xgmii_tx_64.v",
+ "true_line": 388,
+ "at_true_line": false
+}

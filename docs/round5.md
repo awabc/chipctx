@@ -125,6 +125,15 @@ was possible for patches in round 4.
   and 28/45 at 1.8k. Fix-file oracle 6.3k, design 39k. 3 failures by absence (an error flag that
   never rises) give no signal-level symptom.
 
+- **Automatic repair, reference-free** (`experiments/eth/eth2_repair.py`: single-token and
+  mux/term edits on the first 12 why-slice lines, at most 120 candidates per mutant, each judged on
+  all four tests): 3,392 candidates REJECTED, 78 INVALID, 8 CERTIFIED in 43 mutants. Re-simulation
+  confirms all 8 pass all four tests. Only 1 is at the mutated line; 7 change reset or flag logic
+  elsewhere (e.g. `if (!(logic_rst))`) and still pass every test. Round 4's overfitting came from a
+  weak check (40 edges after the symptom, golden diff); that is gone. What remains is the test
+  suite's own adequacy: a sound validator cannot reject a patch that no test distinguishes. Repair
+  search is therefore a hypothesis generator, and the agent (or more tests) must choose.
+
 Raw summaries (`experiments/eth/eth2_summary.py`, `experiments/ibex/ibex2_summary.py`):
 
 ```

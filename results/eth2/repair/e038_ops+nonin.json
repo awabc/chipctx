@@ -1,0 +1,15 @@
+{
+ "found": false,
+ "checks": 93,
+ "verdicts": {
+  "REJECTED": 89,
+  "INVALID": 4
+ },
+ "opens": [],
+ "lines_tried": 12,
+ "seconds": 324.4,
+ "id": "e038",
+ "true_file": "axis_async_fifo.v",
+ "true_line": 413,
+ "at_true_line": false
+}

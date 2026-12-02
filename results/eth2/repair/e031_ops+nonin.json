@@ -1,0 +1,9 @@
+{
+ "found": false,
+ "reason": "no signal-level symptom",
+ "seconds": 1.0,
+ "id": "e031",
+ "true_file": "axis_async_fifo.v",
+ "true_line": 631,
+ "at_true_line": false
+}

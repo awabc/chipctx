@@ -1,0 +1,31 @@
+{
+ "found": true,
+ "certified": true,
+ "file": "axis_async_fifo.v",
+ "line": 631,
+ "rank": 4,
+ "edit": "if ((m_rst) && bad_frame_sync4_reg) begin",
+ "original": "if (m_rst) begin",
+ "patch": "/Users/awabchoudhury/Downloads/ext/eth2/repair_work/e048/c0006_axis_async_fifo.v",
+ "seconds_to_decide": 36.2,
+ "checks": 7,
+ "verdicts": {
+  "REJECTED": 6,
+  "CERTIFIED": 1
+ },
+ "opens": [],
+ "seconds": 48.8,
+ "symptom_edge": 1,
+ "id": "e048",
+ "true_file": "axis_async_fifo.v",
+ "true_line": 636,
+ "at_true_line": false,
+ "restores_original": false,
+ "resim": "pass",
+ "resim_tests": {
+  "sim": "pass",
+  "seed2": "pass",
+  "seed3": "pass",
+  "inj": "pass"
+ }
+}

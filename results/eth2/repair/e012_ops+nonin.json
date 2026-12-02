@@ -1,0 +1,31 @@
+{
+ "found": true,
+ "certified": true,
+ "file": "eth_mac_10g_fifo.v",
+ "line": 202,
+ "rank": 9,
+ "edit": "if ((rx_rst) || logic_rst) begin",
+ "original": "if (rx_rst) begin",
+ "patch": "/Users/awabchoudhury/Downloads/ext/eth2/repair_work/e012/c0070_eth_mac_10g_fifo.v",
+ "seconds_to_decide": 33.0,
+ "checks": 71,
+ "verdicts": {
+  "REJECTED": 70,
+  "CERTIFIED": 1
+ },
+ "opens": [],
+ "seconds": 314.5,
+ "symptom_edge": 23,
+ "id": "e012",
+ "true_file": "axis_xgmii_rx_64.v",
+ "true_line": 440,
+ "at_true_line": false,
+ "restores_original": false,
+ "resim": "pass",
+ "resim_tests": {
+  "sim": "pass",
+  "seed2": "pass",
+  "seed3": "pass",
+  "inj": "pass"
+ }
+}

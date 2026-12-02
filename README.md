@@ -21,6 +21,8 @@ Patch validation by testbench-in-the-loop replay ([`docs/round5.md`](docs/round5
 - The scoreboard spec found a bug in the round-4 Ethernet testbench (every beat accepted twice)
   that the golden diff had hidden for a whole round, because the golden run had it too.
 - 8 of 14 "fixes" that round 4's repair search accepted (masking an error flag) are now rejected.
+- Reference-free repair search: 3,392 candidate edits rejected, 8 certified (all confirmed by
+  re-simulation), but only 1 at the bug: the rest pass every test, a test-adequacy limit.
 - Localization from the spec's symptom, no reference run: the why-slice reaches the mutated line in
   40/45 Ethernet mutants at 1.7k tokens (geomean), vs 6.3k for the file containing the bug and
   39k for the design; a golden diff gives 1.2k.

@@ -1,0 +1,31 @@
+{
+ "found": true,
+ "certified": true,
+ "file": "axis_async_fifo.v",
+ "line": 541,
+ "rank": 4,
+ "edit": "if ((s_rst) && overflow_reg) begin",
+ "original": "if (s_rst) begin",
+ "patch": "/Users/awabchoudhury/Downloads/ext/eth2/repair_work/e071/c0012_axis_async_fifo.v",
+ "seconds_to_decide": 25.7,
+ "checks": 13,
+ "verdicts": {
+  "REJECTED": 12,
+  "CERTIFIED": 1
+ },
+ "opens": [],
+ "seconds": 35.6,
+ "symptom_edge": 1,
+ "id": "e071",
+ "true_file": "axis_async_fifo.v",
+ "true_line": 555,
+ "at_true_line": false,
+ "restores_original": false,
+ "resim": "pass",
+ "resim_tests": {
+  "sim": "pass",
+  "seed2": "pass",
+  "seed3": "pass",
+  "inj": "pass"
+ }
+}

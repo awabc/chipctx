@@ -1,0 +1,9 @@
+{
+ "found": false,
+ "reason": "no signal-level symptom",
+ "seconds": 1.1,
+ "id": "e005",
+ "true_file": "axis_xgmii_rx_64.v",
+ "true_line": 265,
+ "at_true_line": false
+}
