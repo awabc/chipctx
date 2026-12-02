@@ -12,6 +12,8 @@ def rvfi_events(vcd, top=TOP):
     for k in range(vcd.ncycles):
         if g("rvfi_valid", k) != 1:
             continue
+        if g("rvfi_trap", k) == 1:
+            continue                                 # a trapped instruction does not retire (no rd write / store)
         rd = g("rvfi_rd_addr", k)
         pc = g("rvfi_pc_rdata", k)
         if rd:
@@ -170,7 +172,7 @@ class IsaSpec:
     def __init__(self, elf, top=TOP):
         self.top = top
         self.ref, self.err, self.ref_pc = iss_events(elf, with_pc=True)
-        self.observes = {f"{top}.rvfi_{x}" for x in ("valid", "rd_addr", "rd_wdata", "pc_rdata", "mem_wmask",
+        self.observes = {f"{top}.rvfi_{x}" for x in ("valid", "trap", "rd_addr", "rd_wdata", "pc_rdata", "mem_wmask",
                                                       "mem_addr", "mem_wdata")}
 
     def __call__(self, tr, k_end=None, complete=True):
@@ -186,7 +188,12 @@ class IsaSpec:
                 return [Failure(k, f"instruction {i}: retired pc {h[4]:#x}, the ISA model retires {self.ref_pc[i]:#x}",
                                 [(f"{t}.rvfi_pc_rdata", cv_of(32, self.ref_pc[i]))])]
             if r[0] != h[0]:
-                return [Failure(k, f"instruction {i}: event {h[:3]}, the ISA model has {r}", [])]
+                # the wrong kind of event retired: a register write where a store belongs, or vice versa
+                if r[0] == "st":
+                    tg = [(f"{t}.rvfi_rd_addr", cv_of(5, 0)), (f"{t}.rvfi_mem_addr", cv_of(32, r[1]))]
+                else:
+                    tg = [(f"{t}.rvfi_mem_wmask", cv_of(4, 0)), (f"{t}.rvfi_rd_addr", cv_of(5, r[1]))]
+                return [Failure(k, f"instruction {i}: event {h[:3]}, the ISA model has {r}", tg)]
             if h[0] == "x":
                 tg = ([(f"{t}.rvfi_rd_addr", cv_of(5, r[1]))] if r[1] != h[1] else []) + \
                      ([(f"{t}.rvfi_rd_wdata", cv_of(32, r[2]))] if r[2] != h[2] else [])

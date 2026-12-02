@@ -10,6 +10,15 @@ import struct
 M32 = 0xFFFFFFFF
 
 
+class _Illegal(Exception):
+    pass
+
+
+class _AccessFault(Exception):
+    def __init__(self, cause, addr):
+        self.cause, self.addr = cause, addr
+
+
 class Unsupported(Exception):
     pass
 
@@ -52,6 +61,12 @@ class ISS:
         self.halt_addr = halt_addr
         self.instret = 0
         self.mcountinhibit = 0
+        # machine-mode trap state (Ibex: vectored mtvec at the boot address; exceptions go to the base)
+        self.mtvec_base = 0x100000
+        self.mstatus_mie = 0; self.mstatus_mpie = 0
+        self.mscratch = 0; self.mepc = 0; self.mcause = 0; self.mtval = 0
+        self.trapped = False
+        self.mapped = [(0x100000, 0x200000), (0x20000, 0x20010), (0x30000, 0x30010)]   # RAM, sim ctrl, timer
         self.halted = False
         self.events = []      # (kind, a, b): ("x", rd, val) | ("st", addr, (val, mask))
         self.ev_pc = []       # PC of the instruction that produced each event
@@ -77,6 +92,9 @@ class ISS:
             self.ev_pc.append(self.cur_pc)
 
     # CSRs --------------------------------------------------------------------
+    TRAP_CSRS = (0x340, 0x341, 0x342, 0x343)        # mscratch, mepc, mcause, mtval
+    UNIMPLEMENTED = (0x5C0, 0x7FF, 0xBFF)           # CSR numbers Ibex does not implement: illegal
+
     def csr_read(self, c):
         if c in (0xB02, 0xC02):
             return self.instret & M32
@@ -84,6 +102,12 @@ class ISS:
             return (self.instret >> 32) & M32
         if c == 0x320:
             return self.mcountinhibit
+        if c == 0x340: return self.mscratch
+        if c == 0x341: return self.mepc
+        if c == 0x342: return self.mcause
+        if c == 0x343: return self.mtval
+        if c in self.UNIMPLEMENTED:
+            raise _Illegal()
         raise Unsupported(f"csr {c:#x}")
 
     def csr_write(self, c, v):
@@ -93,17 +117,64 @@ class ISS:
             self.instret = (self.instret & M32) | (v << 32); return True
         if c == 0x320:
             self.mcountinhibit = v & 0x5; return False
+        if c == 0x340: self.mscratch = v; return False
+        if c == 0x341: self.mepc = v & ~1; return False
+        if c == 0x343: self.mtval = v; return False
+        if c in self.UNIMPLEMENTED:
+            raise _Illegal()
         raise Unsupported(f"csr write {c:#x}")
+
+    def trap(self, cause, tval):
+        """synchronous exception in M-mode: the instruction does not retire"""
+        self.mepc, self.mcause, self.mtval = self.cur_pc, cause, tval & M32
+        self.mstatus_mpie, self.mstatus_mie = self.mstatus_mie, 0
+        self.pc = self.mtvec_base
+        self.trapped = True
+
+    def check_access(self, a, n, cause, store_val=None):
+        """Ibex splits an access crossing a word boundary into two word transactions. A fault on the first
+        reports the access address; a fault on the second reports that word's aligned address, after the
+        first half of a store has already been written."""
+        w0, w1 = a & ~3, (a + n - 1) & ~3
+        if not self.is_mapped(w0, 4):
+            raise _AccessFault(cause, a)
+        if w1 != w0 and not self.is_mapped(w1, 4):
+            if store_val is not None:
+                k = w1 - a                                  # bytes that fit in the first word
+                for i in range(k):
+                    self.mem[a + i] = (store_val >> (8 * i)) & 0xFF
+            raise _AccessFault(cause, w1)
+
+    def is_mapped(self, a, n):
+        return any(lo <= a and a + n <= hi for lo, hi in self.mapped)
 
     # execution ---------------------------------------------------------------
     def step(self):
         pc = self.pc
         self.cur_pc = pc
         h = self.rd(pc, 2)
-        if h & 3 != 3:
-            wrote_instret = self.exec_c(h)
-        else:
-            wrote_instret = self.exec_32(self.rd(pc, 4))
+        self.trapped = False
+        n_ev = len(self.events)
+        try:
+            if h & 3 != 3:
+                if h == 0:
+                    raise _Illegal()                  # c.unimp / all-zero half-word
+                wrote_instret = self.exec_c(h)
+            else:
+                i = self.rd(pc, 4)
+                if (i & 0x7F) == 0x7F:
+                    raise _Illegal()
+                wrote_instret = self.exec_32(i)
+        except _Illegal:
+            del self.events[n_ev:]; del self.ev_pc[n_ev:]
+            self.trap(2, h if h & 3 != 3 else self.rd(pc, 4))
+            return
+        except _AccessFault as f:
+            del self.events[n_ev:]; del self.ev_pc[n_ev:]
+            self.trap(f.cause, f.addr)
+            return
+        if self.trapped:
+            return                                  # ecall / ebreak: no retirement
         if not wrote_instret and not (self.mcountinhibit & 4):
             self.instret += 1
 
@@ -134,12 +205,15 @@ class ISS:
         elif op == 0x03:
             a = (x[rs1] + immi) & M32
             n = {0: 1, 1: 2, 2: 4, 4: 1, 5: 2}[f3]
+            self.check_access(a, n, 5)
             v = self.rd(a, n)
             if f3 in (0, 1): v = sx(v, 8 * n) & M32
             self.setx(rd, v)
         elif op == 0x23:
             imm = sx(((i >> 25) << 5) | ((i >> 7) & 31), 12)
-            self.wr((x[rs1] + imm) & M32, x[rs2], {0: 1, 1: 2, 2: 4}[f3])
+            a, n = (x[rs1] + imm) & M32, {0: 1, 1: 2, 2: 4}[f3]
+            self.check_access(a, n, 7, x[rs2])
+            self.wr(a, x[rs2], n)
         elif op == 0x13:
             a = x[rs1]; sh = (i >> 20) & 31
             v = {0: a + immi, 2: int(sx(a, 32) < immi), 3: int(a < (immi & M32)), 4: a ^ immi, 6: a | immi, 7: a & immi,
@@ -163,6 +237,16 @@ class ISS:
                      (3, 0): int(a < b), (4, 0): a ^ b, (5, 0): a >> sh, (5, 0x20): sx(a, 32) >> sh,
                      (6, 0): a | b, (7, 0): a & b}[(f3, f7)]
             self.setx(rd, v)
+        elif op == 0x73 and f3 == 0:
+            if i == 0x00000073:
+                self.trap(11, 0); return False              # ecall (M-mode)
+            if i == 0x00100073:
+                self.trap(3, 0); return False               # ebreak (no debug module)
+            if i == 0x30200073:                              # mret
+                nxt = self.mepc
+                self.mstatus_mie, self.mstatus_mpie = self.mstatus_mpie, 1
+            else:
+                raise Unsupported(f"system {i:#010x}")
         elif op == 0x73 and f3:
             c = i >> 20
             src = rs1 if f3 >= 5 else x[rs1]
@@ -239,7 +323,8 @@ class ISS:
                 b12 = (h >> 12) & 1
                 if not b12 and rs2 == 0: nxt = x[rd] & ~1
                 elif not b12: self.setx(rd, x[rs2])
-                elif rs2 == 0 and rd == 0: raise Unsupported("c.ebreak")
+                elif rs2 == 0 and rd == 0:
+                    self.trap(3, 0); return False               # c.ebreak
                 elif rs2 == 0: t = x[rd] & ~1; self.setx(1, pc + 2); nxt = t
                 else: self.setx(rd, x[rd] + x[rs2])
             elif f3 == 6:

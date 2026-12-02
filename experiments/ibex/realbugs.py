@@ -3,7 +3,9 @@ For every functional bug fix F in results/ibex_fixes_v3.jsonl (rounds 1-3): buil
 with Verilator (traced), run every random test program, and compare each run with the ISS. A program
 that diverges on B and matches on F is a real failing test for that bug: its waveform and B's
 elaborated sources are kept for replay (results/ibex_real/<F>.json, $CHIPCTX_EXT/ibex_real/<F>/).
-  python3 experiments/ibex/realbugs.py WID NW"""
+  python3 experiments/ibex/realbugs.py WID NW
+Programs: random RV32IMC (rand_imc), RV32IMC with machine-mode traps and CSRs (rand_trap), RV32IMC+Zcmp
+(rand), and the three hand-written bisect tests."""
 import glob, json, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "experiments", "static"))
@@ -12,7 +14,8 @@ from chipctx.symptom import first_divergence
 from analyze import EXCLUDE
 EXT = os.environ.get("CHIPCTX_EXT", os.path.abspath(os.path.join(ROOT, "..", "ext")))
 OUT = os.path.join(ROOT, "results", "ibex_real")
-PROGS = sorted(glob.glob(f"{HERE}/rand_imc/q*.elf")) + sorted(glob.glob(f"{HERE}/rand/p*.elf")) + \
+PROGS = sorted(glob.glob(f"{HERE}/rand_imc/q*.elf")) + sorted(glob.glob(f"{HERE}/rand_trap/t*.elf")) + \
+        sorted(glob.glob(f"{HERE}/rand/p*.elf")) + \
         [f"{HERE}/{p}.elf" for p in ("zcmp_lost", "minstret_stall", "minstret_write")]
 CONFIGS = ["", "--WritebackStage=1"]
 
