@@ -29,6 +29,13 @@ Patch validation by testbench-in-the-loop replay ([`docs/round5.md`](docs/round5
 - Exactness is tested, not assumed: whole-design null replay, a golden cross-check against real
   recordings, and determinism across hash seeds found 18+ replay semantics bugs, now fixed.
 
+**Round 6** ([`docs/round6.md`](docs/round6.md)): replay is compiled to integer code (identical to the
+reference evaluator, checked unit by unit and replay by replay); certifying a fix on four tests takes
+13 s wall-clock instead of 105 s, against 78 s to rebuild and re-simulate. Any patch is replayed,
+including parameter, generate-condition and declaration changes, via a semantic diff of the two
+elaborations. Real Ibex bugs from the project's history are mined with failing tests judged by an ISA
+model, and their real upstream fixes are validated.
+
 Earlier results (round 4, golden-run reference; 3 real Ibex bugs explained in 0.7k–2.3k tokens of a
 199k-token design): [`docs/round4.md`](docs/round4.md). Rounds 1–3 (static slicing, learned
 ordering, change windows over 61 real Ibex fixes): [`docs/history.md`](docs/history.md).

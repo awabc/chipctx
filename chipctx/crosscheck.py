@@ -17,7 +17,7 @@ def exactness(s, patched, target, test_vcd, golden_vcd, max_runs=3_000_000):
     gold = VCD(golden_vcd, clock=None); gold.set_clocks(e.clocks())
     gold.early = {gold.code_of[n] for n, c in e.vcd.code_of.items() if c in e.vcd.early and n in gold.code_of}
     from chipctx.validate import patch_units
-    units, problems = patch_units(s, e, pt, changed_lines(target, pt))
+    units, problems = patch_units(s, e, {pt: changed_lines(target, pt)})
     if problems or not units:
         return dict(skipped="nothing to replay (no unit changes semantics, or the patch removes a read driver)")
     ch = e.replay({}, e.vcd.ncycles - 1, always=units, k_start=-1, max_runs=max_runs)

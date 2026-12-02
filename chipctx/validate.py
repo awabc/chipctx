@@ -40,13 +40,25 @@ def _target(session, patched_file, target=None):
     return t[0]
 
 
-def patch_units(session, e, patched_file, lines):
+def patch_units(session, e, patched_file, lines=None):
     """units of patched engine e that replay must re-execute: statements on changed lines, plus every
     unit whose semantic signature differs from the original design's (chipctx/structdiff.py).
+    patched_file: a path (with its changed `lines`) or {patched path: changed lines}.
     Returns (units, problems that make replay undecidable)."""
     from chipctx import structdiff
     changed, problems = structdiff.diff(session.original_engine(), e, session.original_signatures())
-    return e.patched_units(patched_file, lines) | changed, problems
+    pl = patched_file if isinstance(patched_file, dict) else {patched_file: lines}
+    units = set(changed)
+    for pf, ls in pl.items():
+        units |= e.patched_units(pf, ls)
+    return units, problems
+
+
+def _as_map(session, patched_file, target):
+    """{design file: patched file} for a single patched file or a mapping"""
+    if isinstance(patched_file, dict):
+        return dict(patched_file)
+    return {_target(session, patched_file, target): patched_file}
 
 
 def materialize(patched_file):
@@ -64,14 +76,18 @@ def materialize(patched_file):
     return p
 
 
-def validate_on(session, vcd_path, patched_file, target, max_runs=3_000_000, every=64):
-    """Replay the patched design on one recording. Returns a per-test verdict dict."""
+def validate_on(session, vcd_path, patched_file, target=None, max_runs=3_000_000, every=64):
+    """Replay the patched design on one recording. patched_file: one patched file (for `target`) or
+    {design file: patched file}. Returns a per-test verdict dict."""
     from chipctx.spec import Trace
     t0 = time.time()
-    if os.path.realpath(patched_file) != os.path.realpath(target):
-        patched_file = materialize(patched_file)
-    files = [patched_file if os.path.realpath(f) == os.path.realpath(target) else f for f in session.files]
-    lines = changed_lines(target, patched_file)
+    pm = _as_map(session, patched_file, target)
+    pm = {t: (materialize(p) if os.path.realpath(p) != os.path.realpath(t) else p) for t, p in pm.items()}
+    rp = {os.path.realpath(t): p for t, p in pm.items()}
+    files = [rp.get(os.path.realpath(f), f) for f in session.files]
+    pl = {p: changed_lines(t, p) for t, p in pm.items() if os.path.realpath(p) != os.path.realpath(t)}
+    lines = set().union(*pl.values()) if pl else set()
+    patched_file = pl
     g = session.graph(files)
     if g.n_errors > session.graph().n_errors:      # new elaboration errors (the original may have its own)
         return dict(verdict="invalid", reason="the patched design does not elaborate: " + (g.errors[0][:300] if g.errors else ""),
@@ -83,7 +99,7 @@ def validate_on(session, vcd_path, patched_file, target, max_runs=3_000_000, eve
                  seconds=round(time.time() - t0, 1))
         r.update(verdict="fail", failure=f[0].to_json()) if f else r.update(verdict="pass")
         return r
-    units, problems = patch_units(session, e, patched_file, lines)
+    units, problems = patch_units(session, e, pl)
     if problems:
         return dict(verdict="open", reason=f"{problems[0][0]}: {problems[0][1]}", seconds=round(time.time() - t0, 1))
     if not units:                                  # no unit behaves differently: judge the recording
@@ -164,8 +180,9 @@ def _validate_case_test(case_path, vcd, patched_file, target, kw):
 def validate_patch(session, patched_file, target=None, tests=None, resim=False, stop_on_fail=True, jobs=1, **kw):
     """jobs > 1: after the failing run (which usually decides a wrong patch within seconds), replay the
     other recorded tests in parallel processes (sessions loaded from a case file only)."""
-    target = _target(session, patched_file, target)
-    out, t0 = dict(patch=os.path.basename(patched_file), tests={}), time.time()
+    pm = _as_map(session, patched_file, target)
+    patched_file, target = pm, None
+    out, t0 = dict(patch=", ".join(os.path.basename(p) for p in pm.values()), tests={}), time.time()
     todo = list(tests or session.all_tests())
     if jobs > 1 and len(todo) > 2 and getattr(session, "case_path", None) and not session.engine_hooks:
         name, vcd = todo[0]
@@ -173,7 +190,7 @@ def validate_patch(session, patched_file, target=None, tests=None, resim=False, 
         out["tests"][name] = r
         if not (r["verdict"] in ("fail", "invalid") and stop_on_fail):
             import concurrent.futures as cf, multiprocessing as mp
-            pf = materialize(patched_file)
+            pf = {t: materialize(p) for t, p in pm.items()}
             with cf.ProcessPoolExecutor(min(jobs, len(todo) - 1), mp_context=mp.get_context("spawn")) as ex:
                 futs = {n: ex.submit(_validate_case_test, session.case_path, v, pf, target, kw) for n, v in todo[1:]}
                 for n, _ in todo[1:]:
@@ -188,13 +205,13 @@ def validate_patch(session, patched_file, target=None, tests=None, resim=False, 
     out["verdict"] = ("INVALID" if "invalid" in vs else "REJECTED" if "fail" in vs else
                       "CERTIFIED" if all(v == "pass" for v in vs) else "OPEN")
     if out["verdict"] == "OPEN" and resim and session.resim:
-        out["resim"] = resimulate(session, patched_file, target)
+        out["resim"] = resimulate(session, pm)
         out["verdict"] = "REJECTED (resim)" if not out["resim"]["ok"] else "CERTIFIED (resim)"
     out["seconds"] = round(time.time() - t0, 1)
     return out
 
 
-def resimulate(session, patched_file, target):
+def resimulate(session, patched_file, target=None):
     """Escalation: rebuild with the patch and re-run every test, then apply the same spec to the new
     recordings. Slow (a full build), but decides what replay leaves open."""
     from chipctx.session import Session
@@ -202,10 +219,9 @@ def resimulate(session, patched_file, target):
     t0 = time.time()
     r = session.resim
     d = tempfile.mkdtemp(prefix="chipctx_resim_")
-    patched_file = materialize(patched_file)
+    pm = {os.path.realpath(t): materialize(p) for t, p in _as_map(session, patched_file, target).items()}
     fl = os.path.join(d, "files.f")
-    open(fl, "w").write("\n".join(patched_file if os.path.realpath(f) == os.path.realpath(target) else f
-                                  for f in session.files) + "\n")
+    open(fl, "w").write("\n".join(pm.get(os.path.realpath(f), f) for f in session.files) + "\n")
     out = os.path.join(d, "out")
     subprocess.run(r["build"].format(filelist=fl, outdir=out), shell=True, cwd=session.base, capture_output=True)
     res = dict(tests={})

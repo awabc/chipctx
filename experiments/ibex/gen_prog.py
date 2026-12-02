@@ -1,6 +1,6 @@
-"""Random self-contained RV32IMC(+Zcmp, +minstret) test programs for differential testing
+"""Random self-contained RV32IMC(+Zcmp unless --no-zcmp, +minstret) test programs for differential testing
 against chipctx.iss. No traps, no misaligned accesses, forward branches only (always
-terminates). Usage: python3 gen_prog.py SEED > prog.S"""
+terminates). Usage: python3 gen_prog.py SEED [N] [--no-zcmp] > prog.S"""
 import random, sys
 
 REGS = ["a0", "a1", "a2", "a3", "a4", "a5", "t0", "t1", "t2", "s2", "s3", "s4"]   # never sp/ra/s0/s1/gp/tp/t3-t6
@@ -11,7 +11,7 @@ MUL = ["mul", "mulh", "mulhu", "mulhsu", "div", "divu", "rem", "remu"]
 BR = ["beq", "bne", "blt", "bge", "bltu", "bgeu"]
 
 
-def gen(seed, n=160):
+def gen(seed, n=160, zcmp=True):
     R = random.Random(seed)
     out = ['  .include "common.inc"', "  .text", "  .globl start", "start:",
            "  li sp, 0x138000", "  li s11, 0", "  csrw mcountinhibit, zero", "  li gp, 0x120000"]
@@ -52,10 +52,12 @@ def gen(seed, n=160):
         elif c < 0.88:
             lbl += 1
             out.append(f"  j L{lbl}")
-            if R.random() < 0.5:
+            if R.random() < 0.5 and zcmp:
                 out.append(f"  cm.push {{ra, s0-s1}}, -16")
             out.append(f"  addi {rd}, {a}, 1")
             out.append(f"L{lbl}:")
+        elif not zcmp:
+            out.append(f"  {R.choice(ALU_R)} {rd}, {a}, {b}")
         else:
             nreg = R.choice(["ra", "ra, s0", "ra, s0-s1", "ra, s0-s2", "ra, s0-s4"])
             adj = {"ra": 16, "ra, s0": 16, "ra, s0-s1": 16, "ra, s0-s2": 16, "ra, s0-s4": 32}[nreg]
@@ -71,4 +73,5 @@ def gen(seed, n=160):
 
 
 if __name__ == "__main__":
-    print(gen(int(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 160))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    print(gen(int(args[0]), int(args[1]) if len(args) > 1 else 160, zcmp="--no-zcmp" not in sys.argv))
