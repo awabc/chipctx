@@ -19,6 +19,7 @@ The fallback rate is reported.
 """
 import collections
 import pyslang
+from chipctx.compile import Compiler, IntVal, run_compiled
 from pyslang import ast
 
 EK, ST, SK = ast.ExpressionKind, ast.StatementKind, ast.SymbolKind
@@ -49,12 +50,47 @@ class _Unknown(Exception):
     pass
 
 
+_MISSING = object()
+
+
+class _CVDict:
+    """read-only view of replay overrides that hands slang ConstantValues (compiled units produce IntVal)"""
+    __slots__ = ("d", "c")
+
+    def __init__(self, d):
+        self.d, self.c = d, {}
+
+    def __contains__(self, k):
+        return k in self.d
+
+    def __getitem__(self, k):
+        v = self.d[k]
+        if type(v) is IntVal:
+            cv = self.c.get(k)
+            if cv is None:
+                cv = self.c[k] = v.to_cv()
+            return cv
+        return v
+
+    def get(self, k, default=None):
+        return self[k] if k in self.d else default
+
+    def items(self):
+        return ((k, self[k]) for k in self.d)
+
+    def __iter__(self):
+        return iter(self.d)
+
+    def __len__(self):
+        return len(self.d)
+
+
 class Run:
     """One re-execution of a unit, reading values of cycle `kread`."""
 
     def __init__(self, eng, uid, kread, override=None):
         self.e, self.uid, self.k = eng, uid, kread
-        self.override = override or {}
+        self.override = _CVDict(override) if override else {}
         u = eng.units[uid]
         self.unit, self.seq, self.inst = u["t"], u["seq"], u["inst"]
         self.defs = []                      # (driver id | None, ext keys, local def ids)
@@ -559,7 +595,7 @@ class Run:
                         raise _Unknown()
             else:
                 rv = self.ev(a.right)
-                if len(keys) == 1 and keys[0][0] is None and a.left.kind in (EK.RangeSelect, EK.ElementSelect) \
+                if len(keys) == 1 and keys[0][0] is None and a.left.kind in (EK.RangeSelect, EK.ElementSelect, EK.MemberAccess) \
                         and not Run._is_unp_sel(a.left):
                     rv = self._merge_elem_partial(a.left, keys[0][1], rv, nb)
         except _Unknown:
@@ -808,8 +844,10 @@ class Run:
             raise _Unknown()
 
     def _sel_range(self, sel):
-        """(lo, width) of a one-level packed select (x[i], x[a:b], x[a +: w], x[a -: w]) relative to the
-        lowest bit of the selected value's packed range."""
+        """(lo, width) of a one-level packed select (x[i], x[a:b], x[a +: w], x[a -: w], x.field) relative to
+        the lowest bit of the selected value's packed range."""
+        if sel.kind == EK.MemberAccess:
+            return sel.member.bitOffset, sel.type.bitWidth     # slang: bit offset from the LSB
         t = sel.value.type
         rng = t.getFixedRange() if hasattr(t, "getFixedRange") else t.range
         lower = min(rng.left, rng.right)
@@ -1076,6 +1114,10 @@ class Engine:
         self.cycle_window = cycle_window
         self._computing = set()
         self._src_memo = {}
+        self.fast = True
+        self.compiler = Compiler(self)
+        self._imemo, self._rcache = {}, {}
+        self._mw, self._mi = {}, {}
         self._clock_codes, self._clock_epoch = set(), None
         self._auto, self._sinks = {}, None
         self.mem_init = {}
@@ -1192,6 +1234,68 @@ class Engine:
             self._clock_codes = {self.vcd.code_of.get(c) for c in self.vcd.clocks} - {None} if hasattr(self.vcd, "clocks") else set()
             self._clock_epoch = self.vcd.edge_of
         return self.vcd.code_of.get(key) in self._clock_codes
+
+    # --- compiled execution (chipctx.compile) ---------------------------------------------------
+    def int_of(self, v):
+        if type(v) is IntVal:
+            return v.v
+        if v is None:
+            return None
+        try:
+            w, val, x, z = Engine._bits(v)
+        except Exception:
+            return None
+        return None if (x or z) else val
+
+    def value_int(self, key, k):
+        """2-state int of `key` in the recording at state k, or None (X/Z or unknown)"""
+        mk = (key, k)
+        r = self._imemo.get(mk, _MISSING)
+        if r is not _MISSING:
+            return r
+        raw = self.vcd.raw(key, k)
+        if raw is not None:
+            r = None if ("x" in raw or "z" in raw) else int(raw, 2)
+        elif "[" in key and k >= -1 and self._mem_writers(key):
+            r = self._mem_int(key, k)
+        else:
+            cv = self.value(key, k)
+            r = self.int_of(cv) if cv is not None else None
+        self._imemo[mk] = r
+        return r
+
+    def _mem_writers(self, key):
+        base = key.split("[")[0]
+        ws = self._mw.get(base)
+        if ws is None:
+            ws = self._mw[base] = sorted((w for w in self.writer_units(key) if self.units[w]["seq"]), key=str)
+        return ws
+
+    def _mem_int(self, key, k):
+        """int value of memory word `key` at state k (latest write by any writer; else its initial value)"""
+        v = self._mem_value(self._mem_writers(key), key, k)
+        return self.int_of(v) if v is not None else None
+
+    def _exec(self, uid, kread, override):
+        """one execution of unit uid for replay: compiled when possible, else the reference Run"""
+        if self.fast:
+            comp = self.compiler.unit(uid)
+            if comp is not None:
+                try:
+                    r = run_compiled(self, uid, comp, kread, override)
+                    self.stats["fast_runs"] += 1
+                    return r
+                except Exception:
+                    self.stats["fast_fallback_runs"] += 1
+        return Run(self, uid, kread, override=override)
+
+    def _exec_rec(self, uid, kread):
+        """cached execution on recorded values (no overrides)"""
+        ck = (uid, kread)
+        r = self._rcache.get(ck)
+        if r is None:
+            r = self._rcache[ck] = self._exec(uid, kread, None) if self.fast else self.run(uid, kread)
+        return r
 
     def _unit_name(self, uid):
         try:
@@ -1418,6 +1522,8 @@ class Engine:
 
     @staticmethod
     def _bits(cv):
+        if type(cv) is IntVal:
+            return cv.w, cv.v, 0, 0
         s = str(cv)
         if "..." in s and not isinstance(cv, str):
             # wide values print abbreviated: render every digit
@@ -1488,13 +1594,17 @@ class Engine:
                     if u["seq"] or u.get("kind") == "latch":
                         cv = self._scan_back(uid, key, k)
                     else:
-                        r = self.run(uid, k)
+                        r = self._exec_rec(uid, k)
                         cv = r.values.get(key)
+                        if type(cv) is IntVal:
+                            cv = cv.to_cv()
                     if cv is not None:
                         break
             finally:
                 self._computing.discard(mk)
             self.stats["v_computed" if cv is not None else "v_unknown"] += 1
+        if type(cv) is IntVal:
+            cv = cv.to_cv()                # value() hands slang ConstantValues to its callers
         self.vmemo[mk] = cv
         return cv
 
@@ -1517,13 +1627,13 @@ class Engine:
             path.append(j)
             if u["seq"]:
                 if self.ticks(uid, j) and j >= 1:
-                    r = self.run(uid, j - 1)
+                    r = self._exec_rec(uid, j - 1)
                     if key in r.final and not r.fallback:
-                        cv = r.values.get(key); break
+                        cv = r.values.get(key); cv = cv.to_cv() if type(cv) is IntVal else cv; break
             else:                                   # latch: transparent when it writes
-                r = self.run(uid, j)
+                r = self._exec_rec(uid, j)
                 if key in r.final and not r.fallback:
-                    cv = r.values.get(key); break
+                    cv = r.values.get(key); cv = cv.to_cv() if type(cv) is IntVal else cv; break
             j -= 1
         for jj in path:
             self.vmemo[(key, jj)] = cv
@@ -1542,7 +1652,7 @@ class Engine:
             j = log["upto"]
             while j <= k:
                 if self.ticks(uid, j):
-                    r = self.run(uid, j - 1)
+                    r = self._exec_rec(uid, j - 1)
                     if not r.fallback:
                         for kk in r.final:
                             if "[" in kk:
@@ -1556,7 +1666,7 @@ class Engine:
         self.stats["scan_steps"] += 1
         if best is None:
             return self.mem_initial(key)
-        return self.run(best[1], best[0] - 1).values.get(key)
+        return self._exec_rec(best[1], best[0] - 1).values.get(key)     # IntVal or ConstantValue
 
     def init_memory(self, key, image, width, depth=None):
         """Initial contents of memory `key` (loaded before time 0 by $readmemh / DPI / a backdoor, which
@@ -1564,6 +1674,12 @@ class Engine:
         self.mem_init[key] = (dict(image), width, depth)
 
     def mem_initial(self, key):
+        r = self._mi.get(key, _MISSING)
+        if r is _MISSING:
+            r = self._mi[key] = self._mem_initial(key)
+        return r
+
+    def _mem_initial(self, key):
         """Value of a memory word before any write: its initial image, else zero (2-state simulators such
         as Verilator zero-initialise; checked by null replay) for untraced unpacked arrays."""
         base, _, idx = key.partition("[")
@@ -2201,6 +2317,10 @@ class Engine:
         lost = None                        # (state, reason): a changed unit replay could not re-execute
         k = k0 - 1
         def differs(key, k, new):
+            if type(new) is IntVal:
+                oi = self.value_int(key, k)
+                if oi is not None:
+                    return oi != new.v
             old = self.value(key, k)
             return not Engine.same(new, old) if old is not None else True
         for k in range(k0, k_end + 1):
@@ -2213,7 +2333,7 @@ class Engine:
             queued = set(work)
             while work and runs < max_runs:
                 uid = work.popleft(); queued.discard(uid)
-                r = Run(self, uid, k, override=dict(ch[k])); runs += 1
+                r = self._exec(uid, k, ch[k]); runs += 1
                 if r.finished and self.finished_at is None:
                     self.finished_at = k
                 if r.fallback or r.inexact:
@@ -2259,10 +2379,13 @@ class Engine:
                 break                              # an observed output already differs: enough
             # clock edge k -> k+1: clocked units that read or hold a changed value
             cand = set(always_seq)
+            mine_of = collections.defaultdict(list)          # unit -> its keys changed at k
             for key in ch[k]:
                 cand |= {u for u in self.readers_of(key) if self.units[u]["seq"]}
-                cand |= {u for u in self.writer_units(key) if (self.units[u]["seq"] or self.units[u].get("kind") == "latch")
-                         and not self.units[u].get("rec")}
+                for u in self.writer_units(key):
+                    mine_of[u].append(key)
+                    if (self.units[u]["seq"] or self.units[u].get("kind") == "latch") and not self.units[u].get("rec"):
+                        cand.add(u)
             # variables written slice-by-slice by several clocked processes: re-run every writer and
             # combine their changes (each run only knows its own slice)
             multi = {}
@@ -2278,9 +2401,10 @@ class Engine:
             # two phases: a value WRITTEN at this edge by any process wins over a HOLD by another
             # process that shares the variable (e.g. two RAM ports and one memory word)
             written, held = {}, {}
+            rec_written = set()
             for uid in sorted(cand, key=str):
                 u = self.units[uid]
-                mine = [key for key in ch[k] if uid in self.writer_units(key)]
+                mine = mine_of.get(uid, ())
                 if not u["seq"]:                   # latch: hold the changed value, re-evaluate in state k+1
                     for key in mine:
                         held.setdefault(key, ch[k][key])
@@ -2290,7 +2414,7 @@ class Engine:
                     for key in mine:
                         held.setdefault(key, ch[k][key])
                     continue
-                r = Run(self, uid, k if u["seq"] else k + 1, override=dict(ch[k])); runs += 1
+                r = self._exec(uid, k if u["seq"] else k + 1, ch[k]); runs += 1
                 if r.finished and (self.finished_at is None or k + 1 < self.finished_at):
                     self.finished_at = k + 1
                 if r.fallback or r.inexact:
@@ -2304,8 +2428,10 @@ class Engine:
                 # (hold rule only where this unit is the sole writer: several processes may share a variable)
                 keys = set(r.values) | set(mine) | {x for x in self._wr.get(uid, ())
                                                     if not self._is_unpacked(x) and len(self.writers.get(x, ())) == 1}
-                r0 = self.run(uid, k)                  # what the RECORDED execution wrote at this edge
-                keys |= {x for x in r0.final if "[" in x}   # memory words written then, maybe not now
+                r0 = self._exec_rec(uid, k)            # what the RECORDED execution wrote at this edge
+                rec_words = {x for x in r0.final if "[" in x}
+                rec_written |= rec_words
+                keys |= rec_words                      # memory words written then, maybe not now
                 for key in keys:
                     if self.is_automatic(key) or key in r.inexact_keys:
                         continue
@@ -2331,6 +2457,9 @@ class Engine:
                         held.setdefault(key, new)
             for key, new in list(held.items()) + list(written.items()):
                 if (key, k + 1) in fk or (key in written and new is not written[key]):
+                    continue
+                if key not in written and "[" in key and key not in rec_written and key in ch[k] and new is ch[k][key]:
+                    ch[k + 1][key] = new           # neither run writes this word now: the difference persists
                     continue
                 if differs(key, k + 1, new):
                     ch[k + 1][key] = new
