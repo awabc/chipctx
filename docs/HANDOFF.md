@@ -1,7 +1,8 @@
-# HANDOFF (2026-12-03, after round 6): read this first
+# HANDOFF (2026-12-03, after round 7): read this first
 
 Earlier handoffs (rounds 1–5) are in `docs/handoff_archive.md`. Results per round: `docs/round4.md`,
-`docs/round5.md`, `docs/round6.md`, and `docs/history.md` for rounds 1–3. Every number below is from those
+`docs/round5.md`, `docs/round6.md`, `docs/round7.md` (the native replay core), and `docs/history.md`
+for rounds 1–3. Every number below is from those
 documents and the JSON under `results/`.
 
 ## 1. What chipctx is, in plain words
@@ -32,7 +33,8 @@ No golden (known-good) design or run is needed. Agents use it through an MCP ser
 | Ibex simple system, 39 mutants, ISA model as spec | true fixes 28 CERTIFIED, 11 OPEN, 0 rejected; wrong edits 24 REJECTED (median 5 s), 1 CERTIFIED (passes in real simulation) |
 | **5 real Ibex bugs from git history** (ISA-model failing tests) | the counterfactual tree reaches the real fix's lines in all 5, in 213–3,471 tokens of 146k–201k; 4 real upstream fixes CERTIFIED, 1 OPEN; every replayed real fix matches the fixed revision's real recording exactly (~2,000 signals × every edge) |
 | replay exactness | null replay of whole designs = 0 differences; compiled vs reference evaluator 0 mismatches in ~29k unit executions; deterministic across hash seeds |
-| speed (round 6 compiled replay) | Ethernet certify on 4 tests 31 s median (13 s with tests in parallel); refute 0.7 s; Ibex certify 30 s; Verilator rebuild + 4 runs 78 s |
+| speed (round 7 native core) | Ibex certify 2.6 s median (1.5 s warm; was 30 s), refute 0.8 s; Ethernet certify on 4 tests 4.0 s median (was 31 s), refute 0.4 s; Verilator rebuild + 4 runs 78 s |
+| native core = Python engine | 0 verdict differences over all 216 recorded mutant patches and the 5 real bugs; 0 mismatches in ~53k unit executions vs `Run`; identical change sets on whole replays |
 
 Real-bug mining coverage: 61 functional Ibex fixes. 32 are too old for the build harness (pre-May 2020).
 Of the 29 buildable, 5 have a failing test from random programs. The other 24 are in PMP, debug mode,
@@ -45,9 +47,10 @@ an industrial tool yet. Sections 3 and 4 say why and what it would take.
 ## 3. What stands in the way of real industrial use
 
 1. **Scale.** Evaluated on a small RISC-V core (Ibex simple system, ~2,000 replay units, ~200k tokens
-   of RTL) and a 10G Ethernet MAC. Industrial SoCs are 100–1000× bigger. The engine is Python. Replay
-   cost grows with (recorded edges) × (units re-executed), and certifying a fix already takes ~30 s on
-   Ibex, so long industrial tests (millions of cycles) are out of reach today.
+   of RTL) and a 10G Ethernet MAC. Industrial SoCs are 100–1000× bigger. Replay now runs in a native
+   C++ core (round 7: certifying an Ibex fix takes 1.5–2.6 s instead of 30 s), but cost still grows with
+   (recorded edges) × (units re-executed), the patched design is re-elaborated by slang for every patch,
+   and runs of millions of cycles have not been measured.
 2. **Recordings.** chipctx assumes a near-complete VCD of the run. Large projects rarely dump every
    signal, because the files would be enormous. They dump selected scopes, usually in FSDB or similar
    formats. chipctx can recompute some untraced signals (combinational logic, memories), but sparse
@@ -69,6 +72,11 @@ an industrial tool yet. Sections 3 and 4 say why and what it would take.
 ## 4. To become a real industrial tool, it needs three things
 
 ### 4.1 A faster engine
+- **Status (round 7, `docs/round7.md`):** done as a C++17 core (`native/`, pybind11) with a bytecode
+  VM; option A below without per-patch compilation. Ibex replay of a whole program takes 0.84 s (was
+  17.5 s), and a warm certification 1.5 s. Left: elaboration (0.4 s per patch on Ibex), the tracer's
+  string formatting in Python (0.3 s), long runs (unmeasured), checkpointed replay, and untraced values
+  computed in Python.
 - **Goal:** certify a fix on Ibex in well under a second, and handle runs of millions of cycles.
 - **Option A: generate C/C++ from the existing compiler.** `chipctx/compile.py` already lowers units to
   integer code with explicit widths. Emit C++ instead of Python, build once per patch (only changed
@@ -123,6 +131,10 @@ an industrial tool yet. Sections 3 and 4 say why and what it would take.
 - `chipctx/dyn.py`: the engine. `Run` (reference evaluator for one unit), `Engine.value`, `replay`
   (horizon, `$finish`, multi-clock, memories), `why`, `repair`, `narrative_*`, `refresh_relevance`.
 - `chipctx/compile.py`: units → Python integer code (`IntVal`, `run_compiled`), with fallback to `Run`.
+- `native/` + `chipctx/lower.py` + `chipctx/native.py`: the native replay core. `lower.py` turns units
+  into VM programs. `native.py` builds the C++ engine from a Python `Engine`, answers its callbacks
+  (unit properties, untraced values, executions the VM declines), and exposes the change set as a
+  read-only view. `Engine.replay` uses it automatically; `CHIPCTX_NATIVE=0` turns it off.
 - `chipctx/structdiff.py`: semantic signatures of two elaborations → units to re-execute.
 - `chipctx/validate.py`: `validate_patch` (verdicts, parallel tests), `patch_units`, `resimulate`.
 - `chipctx/spec.py`, `chipctx/symptom.py` (`IsaSpec`), `chipctx/iss.py` (RV32IMC + Zcmp + M-mode traps).
@@ -132,13 +144,15 @@ an industrial tool yet. Sections 3 and 4 say why and what it would take.
 - `experiments/ibex/`: harness (`run_test.sh`), program generator (`gen_prog.py`), mutants
   (`ibex2_*.py`), real bugs (`realbugs.py` mines, `realbugs_eval.py` evaluates).
 - `tests/`: `test_replay.py` (null replay, verdict soundness, structural patches, determinism),
-  `test_compile.py` (compiled vs reference), `test_limits.py`, `test_tiny.py`, `test_fields.py`.
+  `test_compile.py` (compiled vs reference), `test_native.py` (native core vs Python: recording store,
+  every unit at every edge, patched replays, verdicts), `test_limits.py`, `test_tiny.py`, `test_fields.py`.
   Small designs in `tests/{handshake,dualport,limits,structural,packed2d}`.
 
 ## 7. Running it
 ```
-pip install -e .                                  # pyslang 12.2, numpy, scipy, scikit-learn
-for t in tests/test_*.py; do python3 $t || echo FAIL $t; done        # all pass at commit d52ee70+
+pip install -e .                                  # pyslang 12.2, numpy; builds the native core (C++17)
+python3 setup.py build_ext --inplace              # rebuild the native core after editing native/
+for t in tests/test_*.py; do python3 $t || echo FAIL $t; done        # all pass, also with CHIPCTX_NATIVE=0
 python -m chipctx.validate <case.json> <patched file> [--resim]
 claude mcp add chipctx -- python3 -m chipctx.mcp_server
 ```
@@ -151,6 +165,14 @@ claude mcp add chipctx -- python3 -m chipctx.mcp_server
   not installed.
 
 ## 8. Gotchas (learned the hard way)
+- **Native core: the Python engine is the specification.** Any change to replay or unit semantics
+  goes into `dyn.py`/`compile.py` first, then into `native/engine.cc`/`lower.py`, then
+  `tests/test_native.py` and a sweep of recorded verdicts (round 7 §3) must show zero differences.
+- Rebuild the extension after editing `native/` (`python3 setup.py build_ext --inplace`); a stale
+  `.so` silently runs old code.
+- Callbacks held by the C++ engine must not reference Python objects strongly (`native.py` uses a
+  weak reference): Python's collector cannot see cycles through the extension.
+- slang leaves `.constant` unset inside function bodies (e.g. casez items); use the literal's value.
 - **Element keys vs generate scopes.** `mem[5]` is an array element, `gen_cntrs[19].x` is not. Always
   use `dyn.is_elem` / `dyn.elem_base`, never `"[" in key`.
 - Never memoise a `value()` query that re-entered itself while being computed.

@@ -1182,6 +1182,9 @@ class Engine:
         self._computing = set()
         self._src_memo = {}
         self.fast = True
+        self.native = True                 # replay in the C++ core when it is built (chipctx/native.py)
+        self._lowered, self._lower_reasons = {}, {}
+        self._rel_version = 0
         self.compiler = Compiler(self)
         self._imemo, self._rcache = {}, {}
         self._mw, self._mi = {}, {}
@@ -1250,24 +1253,27 @@ class Engine:
         for key in self.g.nodes:
             if any(key.startswith(t + ".") and "." not in key[len(t) + 1:] for t in tops):
                 R.add(key)
-        drivers = [d for d in self.g.drivers if d.kind not in ("param", "fn", "inst")]
         rec = [r for r in self.recorded if r.get("affects", True)]
+        B = lambda xs: frozenset(elem_base(base_key(x)) for x in xs)
+        # (keys written, keys read) per assignment, normalized once: the closure below only tests sets
+        drivers = [(B(d.lhs), B(x for x in d.deps if not x.startswith(("inst:", "fn:"))))
+                   for d in self.g.drivers if d.kind not in ("param", "fn", "inst")]
+        recs = [(bool(r.get("ends_run")) or r["reads"] is None, B(r["writes"]), B(r["reads"] or ())) for r in rec]
         affecting = set()
         changed = True
         while changed:
             changed = False
-            for d in drivers:
-                if any(elem_base(base_key(x)) in R for x in d.lhs):
-                    new = {elem_base(base_key(x)) for x in d.deps if not x.startswith(("inst:", "fn:"))} - R
-                    if new:
-                        R |= new; changed = True
-            for i, r in enumerate(rec):
+            for lhs, deps in drivers:
+                if not lhs.isdisjoint(R) and not deps <= R:
+                    R |= deps; changed = True
+            for i, (always_in, writes, reads) in enumerate(recs):
                 if i in affecting:
                     continue
-                if r.get("ends_run") or r["reads"] is None or any(elem_base(base_key(w)) in R for w in r["writes"]):
+                if always_in or not writes.isdisjoint(R):
                     affecting.add(i); changed = True
-                    R |= {elem_base(base_key(x)) for x in (r["reads"] or ())}
+                    R |= reads
         self._relevant = R
+        self._rel_version = getattr(self, "_rel_version", 0) + 1
         self._hz_keys, self._hz_scopes = set(), set()
         for i in affecting:
             r = rec[i]
@@ -2392,7 +2398,14 @@ class Engine:
         is exact.
 
         monitor(ch, k) is called every `monitor_every` states (and at the end) with the changes so far;
-        returning True stops the replay there (self.stopped_at = k), e.g. at a checker failure."""
+        returning True stops the replay there (self.stopped_at = k), e.g. at a checker failure.
+
+        With the native core built (chipctx/native.py) the same algorithm runs in C++ and returns a
+        read-only mapping with the same contents; self.native = False (or CHIPCTX_NATIVE=0) forces Python."""
+        if self.fast and self.native:
+            from chipctx import native
+            if native.available(self):
+                return native.replay(self, forced, k_end, max_runs, always, k_start, stop_keys, monitor, monitor_every)
         self._readers()
         self.horizon = None
         self.stopped_at = None
@@ -2624,7 +2637,14 @@ class Engine:
         a function whose body does."""
         import os
         rp = os.path.realpath(path)
-        hit = lambda d: any(os.path.realpath(f) == rp and l in lines for f, l in d.lines)
+        real = {}                                       # realpath per file: one lstat chain per file, not per line
+
+        def same_file(f):
+            r = real.get(f)
+            if r is None:
+                r = real[f] = os.path.realpath(f) == rp
+            return r
+        hit = lambda d: any(l in lines and same_file(f) for f, l in d.lines)
         fns = set()
         for d in self.g.drivers:
             if d.kind == "fn" and hit(d):

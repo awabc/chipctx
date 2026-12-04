@@ -5,11 +5,52 @@ q <= f(...), q in S(k+1) = f(S(k)); for combinational x = g(...), x in S(k) = g(
 Names are hierarchical paths with the top scope 'TOP.' stripped, so they match slang's
 hierarchicalPath for an elaboration whose top is the simulated top module.
 """
-import bisect
+import bisect, os
+
+try:
+    from chipctx import _native
+except ImportError:                       # no compiler at install time: pure Python
+    _native = None
+
+
+def native_enabled():
+    return _native is not None and os.environ.get("CHIPCTX_NATIVE", "1") != "0"
+
+
+_CACHE, _CACHE_SIZE = {}, 4
+
+
+def _parsed(path):
+    """the native parse of `path`, reused while the file is unchanged (a patch validation reads the
+    same recording again for every candidate)"""
+    st = os.stat(path)
+    key = (os.path.realpath(path), st.st_mtime_ns, st.st_size)
+    hit = _CACHE.pop(key, None)
+    if hit is None:
+        w = _native.Wave(path)
+        code_of = {}
+        for name, code in w.names():
+            code_of.setdefault(name, code)
+        hit = (w, code_of, dict(w.widths()))
+    _CACHE[key] = hit                             # most recent last
+    while len(_CACHE) > _CACHE_SIZE:
+        del _CACHE[next(iter(_CACHE))]
+    return hit
 
 
 class VCD:
     def __init__(self, path, clock="ibex_simple_system.IO_CLK"):
+        self.early = set()
+        self.edge_of = {}
+        self._w = None
+        if native_enabled():
+            # native store (chipctx/native/wave.cc): same answers, a fraction of the time and memory
+            w, code_of, width = _parsed(path)
+            self._w = w.copy()                    # its own timeline (set_clocks); the changes are copied, not re-parsed
+            self.code_of, self.width = dict(code_of), dict(width)
+            self.times = self.vals = None
+            self.set_clocks([clock] if clock in self.code_of else [])
+            return
         self.code_of, self.width = {}, {}
         times, vals = {}, {}
         scope = []
@@ -51,6 +92,8 @@ class VCD:
 
     def rising(self, name):
         cc = self.code_of[name]
+        if self._w is not None:
+            return self._w.rising(cc)
         t, v = self.times[cc], self.vals[cc]
         return [tt for tt, x, px in zip(t, v, ["0"] + v[:-1]) if x == "1" and px != "1"]
 
@@ -58,14 +101,20 @@ class VCD:
         """Multi-clock timeline: state index k = after the k-th rising edge of ANY clock in
         `names` (simultaneous edges merge). edge_of[clock] = indices where that clock rose."""
         names = [n for n in names if n in self.code_of]
-        per = {n: self.rising(n) for n in names}
+        per = {}                                   # per waveform (aliases of one clock net share it)
+        for n in names:
+            c = self.code_of[n]
+            if c not in per:
+                per[c] = self.rising(n)
         self.edges = sorted(set(t for ts in per.values() for t in ts))
         idx = {t: i for i, t in enumerate(self.edges)}
         self.edge_of = {}
-        for n, ts in per.items():
-            self.edge_of[self.code_of[n]] = {idx[t] for t in ts}
+        for c, ts in per.items():
+            self.edge_of[c] = {idx[t] for t in ts}
         self.clocks = names
         self.ncycles = len(self.edges)
+        if self._w is not None:
+            self._w.set_edges(self.edges)
 
     def ticks(self, clock_name, k):
         """did `clock_name` rise at edge k? (True when unknown: single-clock assumption)"""
@@ -89,6 +138,8 @@ class VCD:
         code = self.code_of.get(name)
         if code is None:
             return None
+        if self._w is not None:
+            return self._w.raw(code, k, code in self.early)
         if k < -1:
             return "x" * self.width[code]
         # k = -1: the initial state, before the first edge (the simulator's time-0 values)
@@ -110,6 +161,8 @@ class VCD:
         code = self.code_of.get(name)
         if code is None or not (0 <= k < self.ncycles):
             return None
+        if self._w is not None:
+            return self._w.at_edge(code, k)
         ts = self.times[code]
         i = bisect.bisect_right(ts, self.edges[k]) - 1
         if i < 0:

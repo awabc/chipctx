@@ -91,9 +91,17 @@ each caught by a test judged by an ISA model:
 Re-simulation agrees with every one of the 97 decided Ethernet verdicts and every decided Ibex
 verdict.
 
-**Speed.** Rejecting a wrong fix takes about a second. Certifying a fix takes about 30 seconds of
-replay today, against about 80 seconds to rebuild and re-run these small designs in Verilator. A
-native replay engine is in progress to bring certification well under a second.
+**Speed.** A native C++ replay core ([`docs/round7.md`](docs/round7.md)) gives the same verdicts as
+the Python engine on every patch above, about 10× faster:
+
+| | Python engine (round 6) | native core |
+|---|---|---|
+| Ibex: certify a fix (median) | 30 s | 2.6 s (1.5 s with the design already loaded) |
+| Ibex: refute a wrong fix (median) | 5 s | 0.8 s |
+| Ethernet: certify a fix on 4 tests (median) | 31 s | 4.0 s |
+| Ethernet: refute a wrong fix (median) | 1 s | 0.4 s |
+
+Rebuilding and re-running these small designs in Verilator takes about 80 seconds.
 
 Along the way: the reference-free checker found a bug in our own Ethernet testbench that comparing
 against a golden run had hidden for a whole round, and tests of replay exactness found and fixed
@@ -102,10 +110,13 @@ against a golden run had hidden for a whole round, and tests of replay exactness
 ## Quick start
 
 ```sh
-pip install -e .              # pyslang, numpy
+pip install -e .              # pyslang, numpy; builds the native core if a C++17 compiler is present
 (cd tok && npm ci)            # optional: offline token counting (needs node)
 for t in tests/test_*.py; do python3 $t || echo FAIL $t; done
 ```
+
+Without a compiler, everything runs in Python: same answers, slower. `CHIPCTX_NATIVE=0` forces the
+Python engine. After editing `native/`, rebuild with `python3 setup.py build_ext --inplace`.
 
 Judge a patch from the shell:
 
@@ -154,6 +165,8 @@ Honest list; [`docs/HANDOFF.md`](docs/HANDOFF.md) has the detail.
 chipctx/            the library
   dyn.py            the replay engine: re-execution, explanations, forward replay
   compile.py        units compiled to integer code (checked against the reference evaluator)
+  lower.py          units lowered to the native core's VM programs
+  native.py         runs replay in the native core; answers its questions from the Python engine
   validate.py       patch verdicts by replay (and by re-simulation, for ground truth)
   session.py        case file -> design, recordings, spec, configured engine
   spec.py           checkers over recorded or replayed runs (scoreboards, golden diffs, ...)
@@ -162,6 +175,7 @@ chipctx/            the library
   vcd.py            multi-clock VCD reader
   iss.py, symptom.py  RISC-V ISA model used as the Ibex spec
   mcp_server.py     the MCP server for agents
+native/             the C++ replay core: recording store, replay loop, VM (Python bindings)
 experiments/        evaluation drivers: Ibex (mutants, real bugs), Ethernet, early static slicing
 results/            raw results per bug, mutant and patch
 tests/              small designs with hand-checkable answers; soundness and exactness tests
@@ -174,6 +188,7 @@ Large inputs (Ibex checkouts, simulator builds, recordings, about 10 GB) live ou
 ## Further reading
 
 - [`docs/HANDOFF.md`](docs/HANDOFF.md): current state, what blocks industrial use, and what's next
+- [`docs/round7.md`](docs/round7.md): the native replay core, how it is checked, and its speed
 - [`docs/round6.md`](docs/round6.md): real Ibex bugs, compiled replay, structural patches
 - [`docs/round5.md`](docs/round5.md): sound, reference-free patch verdicts
 - [`docs/round4.md`](docs/round4.md), [`docs/history.md`](docs/history.md): earlier rounds

@@ -63,8 +63,16 @@ class Trace:
         return v if v is not None else self.e.value(key, k)
 
     def int(self, key, k):
-        b = bits(self.value(key, k))
-        return None if b is None or b[2] else b[1]
+        ch = self.ch
+        if ch:
+            fast = getattr(ch, "int_at", None)            # native replay: one call, no ConstantValue
+            if fast is not None:
+                return fast(key, k)
+            v = ch.get(k, {}).get(key)
+            if v is not None:
+                b = bits(v)
+                return None if b is None or b[2] else b[1]
+        return self.e.value_int(key, k)                   # the recording: same answer as bits(value())
 
     def ticks(self, clock, k):
         return self.e.vcd.ticks(clock, k)

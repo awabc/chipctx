@@ -23,6 +23,15 @@ from pyslang import ast
 EK, ST, SK = ast.ExpressionKind, ast.StatementKind, ast.SymbolKind
 
 
+def case_item_constant(x):
+    """the constant of a casez/casex item: slang leaves .constant unset in function bodies, where the
+    item is still a literal"""
+    if x.constant is not None:
+        return x.constant
+    if x.kind == ast.ExpressionKind.IntegerLiteral:
+        return pyslang.ConstantValue(x.value)
+    return None
+
 class Unsupported(Exception):
     pass
 
@@ -327,7 +336,7 @@ class _Fn:
             if nm == "$onehot0" and len(args) == 1:
                 return f"int(bin({self.ex(args[0])}).count('1') <= 1)"
             if nm == "$clog2" and len(args) == 1:
-                return f"(max(0, (({self.ex(args[0])}) - 1).bit_length()) & {self.mask(w)})"
+                return f"((lambda v: (v - 1).bit_length() if v > 1 else 0)({self.ex(args[0])}) & {self.mask(w)})"
             if nm == "$isunknown":
                 return "0"
             raise Unsupported(f"system function {nm}")
@@ -553,9 +562,10 @@ class _Fn:
             for x in it.expressions:
                 if cond in ("WildcardJustZ", "WildcardXOrZ"):
                     from chipctx.dyn import Engine
-                    if x.constant is None:
+                    cv = case_item_constant(x)
+                    if cv is None:
                         raise Unsupported("casez/casex with a non-constant item")
-                    w, v, xm, zm = Engine._bits(x.constant)
+                    w, v, xm, zm = Engine._bits(cv)
                     dc = zm | (xm if cond == "WildcardXOrZ" else 0)
                     if xm and cond == "WildcardJustZ":
                         raise Unsupported("casez item with x bits")
