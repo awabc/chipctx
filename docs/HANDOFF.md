@@ -1,328 +1,180 @@
-# HANDOFF (updated 2026-12-02, round 6): read this first
+# HANDOFF (2026-12-03, after round 6): read this first
 
-Round 6 (`docs/round6.md`): compiled replay (`chipctx/compile.py`, differential-tested by
-`tests/test_compile.py`), any patch (`chipctx/structdiff.py`), 5 real Ibex bugs mined with ISA-model
-failing tests (`experiments/ibex/realbugs.py`, `realbugs_eval.py`; ISS models traps now). Next: directed
-stimulus for PMP / debug / interrupt bugs; a harness for pre-2020 revisions; the agent A/B.
-Gotchas: element keys vs generate scopes (`dyn.is_elem` / `elem_base`), never memoise re-entrant
-`value()` queries, zsh does not word-split `$var` in loops.
+Earlier handoffs (rounds 1–5) are in `docs/handoff_archive.md`. Results per round: `docs/round4.md`,
+`docs/round5.md`, `docs/round6.md`, and `docs/history.md` for rounds 1–3. Every number below is from those
+documents and the JSON under `results/`.
 
-# HANDOFF (2026-12-01, round 5)
+## 1. What chipctx is, in plain words
 
-## State in one paragraph
-Round 5 (`docs/round5.md`) removes the golden run. The testbench is replayed together with the
-design. Processes replay cannot re-execute (stimulus, `#delay`, `$urandom`, I/O, DPI) come from the
-recording, and replay is exact until it changes a value one of them reads (the horizon). A spec
-(scoreboard, ISA model) judges the replayed run. Patch verdicts are REJECTED / CERTIFIED (both
-sound) or OPEN past the horizon. Exactness is tested by whole-design null replay, by a golden
-cross-check (the true fix replayed on the mutant's recording must reproduce the reference design's
-real recording) and by determinism. These found 15 engine semantics bugs, now fixed (table in round5.md).
+A chip test fails. The simulator recorded a waveform: the value of every signal at every clock edge.
+chipctx takes the design source, that recording and a definition of "correct" (the testbench's own
+checker: a scoreboard, or an ISA model for a CPU), and does two things:
 
-## Where the code is (new in round 5)
-- `chipctx/session.py`: case file -> design, recordings, spec, configured engines (`engine_hooks`
-  e.g. memory images). `chipctx/spec.py`: specs over traces. `chipctx/validate.py`: verdicts, `--resim`.
-- `chipctx/dyn.py`: `refresh_relevance` (the spec's cone of influence, horizon keys, sinks),
-  `replay(..., k_start=-1, monitor=...)` with `horizon`, `finished_at`, `replayed_through`.
-- `chipctx/graph.py`: `replay_obstacle` / `g.recorded` (which processes are recorded, and why).
-- `chipctx/symptom.py`: `IsaSpec`, `elf_word_image`. `chipctx/crosscheck.py`: golden cross-check.
-- Ethernet v2: `experiments/eth/{tb_eth.sv, spec_eth.py, eth2_build.py, eth2_cases.py, eth2_validate.py,
-  eth2_localize.py, eth2_summary.py}`. Builds and recordings in `$CHIPCTX_EXT/eth2`.
-- Ibex: `experiments/ibex/{ibex2_validate.py, ibex2_summary.py}`.
-- Tests: `tests/test_replay.py` (null replay, verdicts on a reactive handshake testbench, structural
-  patch, golden-run case). `tests/handshake/`.
+1. **Explains the failure.** It walks back from the first wrong value to the lines that caused it.
+   At each step it asks: "had this input been different, would the output have been right?"
+   (counterfactual tree; why-slice as the fallback). The result is a few hundred tokens instead of a
+   ~200k-token design, so an LLM agent or a person can read it.
+2. **Judges a proposed fix without re-simulating.** It re-executes the changed logic over the
+   recorded run, with the testbench in the loop, and gives one of three verdicts:
+   - **REJECTED**: the fix still fails this test (sound).
+   - **CERTIFIED**: the fix passes this test over the whole run (sound).
+   - **OPEN**: replay is exact only up to a horizon (the first edge where the patch changes a value a
+     non-replayable testbench process reads). Past it, re-simulate.
 
-## Next steps
-1. Replay of declaration / parameter / generate changes (now OPEN).
-2. Automatic OPEN -> re-simulation in repair search; run `repair_search.search_session` on Ethernet v2
-   and Ibex and measure overfitting against the four-test suite.
-3. Speed: replay is Python (about 5k unit executions/s). Parallelise tests; compile hot units.
-4. Real bugs with their testbench's own checker (HWE-Bench failing tests), then the agent A/B.
+No golden (known-good) design or run is needed. Agents use it through an MCP server
+(`chipctx/mcp_server.py`).
 
-## Gotchas
-- Never rewrite a candidate patch in place and re-elaborate it in the same process: pyslang caches
-  sources by path (`validate.materialize` handles it).
+## 2. Where things stand (measured)
+
+| evidence | result |
+|---|---|
+| 10G Ethernet MAC, 46 mutants × 4 tests | true fixes 45 CERTIFIED, 1 OPEN, 0 rejected; wrong edits 35 REJECTED (median 1.0 s), 3 CERTIFIED; all 97 decided verdicts agree with Verilator re-simulation |
+| Ibex simple system, 39 mutants, ISA model as spec | true fixes 28 CERTIFIED, 11 OPEN, 0 rejected; wrong edits 24 REJECTED (median 5 s), 1 CERTIFIED (passes in real simulation) |
+| **5 real Ibex bugs from git history** (ISA-model failing tests) | the counterfactual tree reaches the real fix's lines in all 5, in 213–3,471 tokens of 146k–201k; 4 real upstream fixes CERTIFIED, 1 OPEN; every replayed real fix matches the fixed revision's real recording exactly (~2,000 signals × every edge) |
+| replay exactness | null replay of whole designs = 0 differences; compiled vs reference evaluator 0 mismatches in ~29k unit executions; deterministic across hash seeds |
+| speed (round 6 compiled replay) | Ethernet certify on 4 tests 31 s median (13 s with tests in parallel); refute 0.7 s; Ibex certify 30 s; Verilator rebuild + 4 runs 78 s |
+
+Real-bug mining coverage: 61 functional Ibex fixes. 32 are too old for the build harness (pre-May 2020).
+Of the 29 buildable, 5 have a failing test from random programs. The other 24 are in PMP, debug mode,
+interrupts, the icache, ECC and similar features that ISA-level random programs do not reach.
+
+**Honest summary:** this is a research prototype with a novel, tested core: sound, reference-free
+patch verdicts by testbench-in-the-loop replay, plus causal localization sized for an agent. It is not
+an industrial tool yet. Sections 3 and 4 say why and what it would take.
+
+## 3. What stands in the way of real industrial use
+
+1. **Scale.** Evaluated on a small RISC-V core (Ibex simple system, ~2,000 replay units, ~200k tokens
+   of RTL) and a 10G Ethernet MAC. Industrial SoCs are 100–1000× bigger. The engine is Python. Replay
+   cost grows with (recorded edges) × (units re-executed), and certifying a fix already takes ~30 s on
+   Ibex, so long industrial tests (millions of cycles) are out of reach today.
+2. **Recordings.** chipctx assumes a near-complete VCD of the run. Large projects rarely dump every
+   signal, because the files would be enormous. They dump selected scopes, usually in FSDB or similar
+   formats. chipctx can recompute some untraced signals (combinational logic, memories), but sparse
+   recordings and commercial formats are untested. Only VCD is read (`chipctx/vcd.py`).
+3. **Testbenches.** Here the testbenches are small SystemVerilog modules plus a Python spec. Industrial
+   benches are UVM with class-based, randomized, reactive stimulus, DPI and C models. chipctx treats
+   every process it cannot re-execute as recorded, and replay is exact only until the patch changes a
+   value such a process reads. Highly reactive UVM benches would shorten that horizon and turn many
+   verdicts into OPEN.
+4. **Existing tools.** Commercial debuggers (e.g. Synopsys Verdi, Cadence's debug and AI-assisted
+   regression tools) already do driver tracing, backward root-cause tracing and some what-if analysis.
+   Being "a waveform debugger" is not new. What is distinctive: **sound** REJECTED/CERTIFIED verdicts
+   from replay with the testbench in the loop, judged by the testbench's own checker with no golden run,
+   and causal context packaged for LLM agents. Any write-up must position against these tools honestly.
+5. **No evidence yet that it saves time.** No agent or engineer has been measured using it. "Tokens until
+   the fix line is visible" and "seconds per verdict" are proxies. The agent A/B study was deliberately
+   postponed.
+
+## 4. To become a real industrial tool, it needs three things
+
+### 4.1 A faster engine
+- **Goal:** certify a fix on Ibex in well under a second, and handle runs of millions of cycles.
+- **Option A: generate C/C++ from the existing compiler.** `chipctx/compile.py` already lowers units to
+  integer code with explicit widths. Emit C++ instead of Python, build once per patch (only changed
+  units), keep the replay loop in C++. Expected 50–100× over the compiled Python.
+- **Option B: reuse Verilator for replay.** Build the patched design with Verilator, then drive it from
+  the recording: force recorded testbench and unchanged-logic values, and let only the patched cone
+  evaluate. This needs `--public-flat-rw` or forcing support, and keeps chipctx's horizon logic on top.
+  It is the most realistic path to industrial scale, but it reintroduces a build step (fast
+  incremental builds, or checkpoint/restore, would be needed).
+- **Either way:** keep `tests/test_compile.py`-style differential checks (new engine vs `Run` on every
+  unit and edge) and the exactness cross-checks. They have found 20+ semantics bugs so far.
+- **Cheap wins first:** start replay at a checkpoint near the patch's first effect instead of edge −1.
+  Bound the work by the spec's cone (already done by `refresh_relevance`).
+
+### 4.2 Partial recordings and UVM-style testbenches
+- **Sparse recordings:** extend `Engine.value` so any untraced signal is reconstructed from traced
+  registers and inputs. This works for combinational logic already; registers need either their own
+  trace or re-execution from reset. Measure exactness when only registers + module ports are dumped,
+  then only selected scopes. Add an FSDB path (e.g. convert with vendor tools to VCD, or read via an
+  open converter) before assuming any format.
+- **UVM benches:** the natural next target is Ibex's own UVM environment (`dv/uvm/core_ibex` in the
+  Ibex repo, with cosim against Spike). This would test chipctx's horizon on a real industrial-style
+  bench. Measure the OPEN rate and horizon length. If the horizon is short, look at transaction-level
+  horizons: treat the bench as replayable at the transaction boundary (a driver/monitor contract) instead
+  of the signal level.
+- **The checker:** use the bench's own scoreboard/cosim as the spec (as `symptom.IsaSpec` does now).
+
+### 4.3 An agent (and user) study
+- **Protocol:** the same model and prompt with and without the chipctx MCP tools, on the Ethernet mutants
+  (46), Ibex mutants (39) and the 5 real Ibex bugs. Measure solve rate, tokens read, wall time, number
+  of simulator runs, and patch correctness, checked by replay **and** by full re-simulation.
+- **Needs:** an API key and the owner's approval to spend credits. Ask first; never start it unprompted.
+- **MCP gap to close first:** `chipctx_validate_patch` takes one patched file, but real fixes span files
+  (`validate.validate_patch` already accepts a map `{original: patched}`). Expose that.
+- **A positive result here is the publishable claim.** Without it, the work is a strong engine with proxy
+  metrics.
+
+## 5. Other next steps (smaller)
+- **More real bugs.** Directed stimulus for PMP, debug mode and interrupts (24 buildable bugs are
+  unreached), plus a build harness for 2019–2020 revisions (32 bugs). Also a second real design with a
+  bug history (CVA6, OpenTitan IPs).
+- **OPEN → automatic re-simulation** inside repair search (`chipctx/repair_search.py`), so OPEN never
+  blocks a loop.
+- **Weak "wrong variant" generator for real fixes.** 3 of 7 generated wrong edits were harmless on the
+  failing program (certified, and they really pass). Use edits that are known to break other tests,
+  or more tests per bug.
+
+## 6. Code map (current)
+- `chipctx/session.py`: case file → design files, recordings, spec, configured engines.
+- `chipctx/graph.py`: slang elaboration → units and dependencies; `replay_obstacle` (which testbench
+  processes must be recorded, and why).
+- `chipctx/dyn.py`: the engine. `Run` (reference evaluator for one unit), `Engine.value`, `replay`
+  (horizon, `$finish`, multi-clock, memories), `why`, `repair`, `narrative_*`, `refresh_relevance`.
+- `chipctx/compile.py`: units → Python integer code (`IntVal`, `run_compiled`), with fallback to `Run`.
+- `chipctx/structdiff.py`: semantic signatures of two elaborations → units to re-execute.
+- `chipctx/validate.py`: `validate_patch` (verdicts, parallel tests), `patch_units`, `resimulate`.
+- `chipctx/spec.py`, `chipctx/symptom.py` (`IsaSpec`), `chipctx/iss.py` (RV32IMC + Zcmp + M-mode traps).
+- `chipctx/crosscheck.py`: replayed fix vs a real recording of the fixed design.
+- `chipctx/mcp_server.py`: the agent tools. `chipctx/vcd.py`: multi-clock timeline.
+- `experiments/eth/`: Ethernet v2 bench, spec and pipeline (`eth2_*.py`).
+- `experiments/ibex/`: harness (`run_test.sh`), program generator (`gen_prog.py`), mutants
+  (`ibex2_*.py`), real bugs (`realbugs.py` mines, `realbugs_eval.py` evaluates).
+- `tests/`: `test_replay.py` (null replay, verdict soundness, structural patches, determinism),
+  `test_compile.py` (compiled vs reference), `test_limits.py`, `test_tiny.py`, `test_fields.py`.
+  Small designs in `tests/{handshake,dualport,limits,structural,packed2d}`.
+
+## 7. Running it
+```
+pip install -e .                                  # pyslang 12.2, numpy, scipy, scikit-learn
+for t in tests/test_*.py; do python3 $t || echo FAIL $t; done        # all pass at commit d52ee70+
+python -m chipctx.validate <case.json> <patched file> [--resim]
+claude mcp add chipctx -- python3 -m chipctx.mcp_server
+```
+- Large data lives in `$CHIPCTX_EXT` (default `../ext`, ~10 GB): Ibex and Ethernet checkouts, builds,
+  recordings, `venv_ot` (FuseSoC fork for Ibex; needs `packaging`), real-bug builds `ibex_real*`. All of
+  it can be regenerated, and the `wt_*` worktrees and `*_build` directories are safe to delete.
+- Tools: Verilator 5.054, Homebrew `llvm` + `lld` as the RISC-V assembler (there is no RISC-V GCC), node
+  for token counting (`tok/`).
+- Pushing: the GitHub token lacks the `workflow` scope (no `.github/workflows` pushes), and `gh` is
+  not installed.
+
+## 8. Gotchas (learned the hard way)
+- **Element keys vs generate scopes.** `mem[5]` is an array element, `gen_cntrs[19].x` is not. Always
+  use `dyn.is_elem` / `dyn.elem_base`, never `"[" in key`.
+- Never memoise a `value()` query that re-entered itself while being computed.
+- Packed multidimensional selects are in elements: scale by element width (both `Run` and the compiler).
+- Never rewrite a candidate patch in place and re-elaborate in the same process: pyslang caches by
+  path (`validate.materialize` makes content-addressed copies).
 - `Engine._bits` must render wide values with `SVInt.toString` (str() abbreviates).
-- The v1 Ethernet testbench (`tb_eth_v1.sv`) is kept only to reproduce `results/ethmut` etc.
+- Verilator's trace shows some combinational values one edge early (cases e030, m114). Registers
+  always match. Don't "fix" the engine to agree with those.
+- Parallel validation uses spawned processes: drive it from script files, not stdin.
+- Graph elaboration must use the same defines and parameters as the simulation.
+- zsh does not word-split `$var` in loops (`for a in "x 1"; do cmd $a` passes one argument). Running
+  re-simulations in parallel in the same worktree collides: use one worktree per job.
+- macOS has no `timeout`: use `perl -e 'alarm N; exec @ARGV'`.
 
----
+## 9. Things that did not work (measured; don't retry blindly)
+- Single-point certified decisions: bugs are persistent, so no single value at a single cycle fixes a run.
+- Novelty ordering of the explanation search: worse in 7/8 cases.
+- Blind repair search as a localizer: it overfits. With a reference-free spec, 8 certified repairs out of
+  3,392 candidates, only 1 at the bug. That is a test-adequacy limit, not a replay error.
+- Static-cone tricks (rounds 1–3): folding, dead-branch pruning, field sensitivity. ~1.0×.
 
-# HANDOFF (updated 2026-11-30): read this first
-
-## State in one paragraph
-The README's Round 4 section has every number.
-- The replay engine (`chipctx/dyn.py`) is now exact: null replay of the Ethernet MAC's files
-  reproduces the recording with 0 differences.
-- Correct semantics now: nonblocking writes, multi-clock, latches, untraced memories,
-  testbench edge races, held registers.
-- On top of it:
-  - why-slice: the robust localizer (Ethernet 51/56, geomean 1.3k tokens, 4.6× better than
-    the fix-file oracle);
-  - counterfactual tree: the explanation layer, 36/56 and 19/37 after the engine fixes;
-  - **patch validation by replay:** 55/56 true fixes accepted, 50/51 wrong rejected,
-    ~3 s vs minutes to rebuild;
-  - MCP server for agents.
-- Automatic repair search finds exact fixes only when they are in the edit space, and
-  otherwise overfits (single stimulus).
-
-## Files added this session
-- `chipctx/patchcheck.py`: check A (failing run, until testbench inputs diverge) and check B
-  (`check_on_reference`, whole reference run, early stop).
-- `chipctx/repair_search.py`
-- `chipctx/mcp_server.py`: `claude mcp add chipctx -- python3 -m chipctx.mcp_server`, with case
-  JSONs like `tests/limits/case.json`.
-- `experiments/dyn/dyn_generic.py`: certified-decision search, unified guided/unguided search, search-order
-  rendering.
-- `experiments/eth/{patch_eval,repair_eval,eth_summary}.py`; `tests/test_limits.py`.
-
-## Things that did not work (measured; don't retry blindly)
-- Single-point certified decisions. Bugs are persistent: no single value at a single cycle
-  fixes the run (checked with ground truth).
-- First-time-behaviour (novelty) ordering: worse in 7/8 cases.
-- Blind repair search as a localizer: overfits.
-
-## Next steps
-1. **Agent A/B with the MCP server** (needs an API key; ask the user). Compare an agent with
-   and without chipctx tools on the Ethernet and Ibex mutants and the 3 real bugs, measuring
-   solve rate, tokens and patch correctness, with the patch checked by replay *and* by full
-   re-simulation.
-2. Ibex patch validation: wire the ISA/RVFI reference and the instruction-memory model into
-   replay.
-3. Several reference runs (seeds) for check B, against overfitting.
-4. Speed: replay is Python; checkpointed Verilator for very large designs.
-
----
-
-# HANDOFF (updated 2026-11-29): read this first
-
-## State
-Round 4 is described at the top of README.md (numbers and caveats are all there). In short:
-- An execution-replay engine (`chipctx/dyn.py`) handles any SystemVerilog/Verilog design:
-  multi-clock, latches, untraced memories, golden-run or ISA reference. Validated
-  475 of 476 values against Verilator.
-- Measured on 3 real Ibex bugs, 37 Ibex mutants, and 56 mutants of a 2-clock 10G
-  Ethernet MAC (verilog-ethernet).
-- **The robust method is the execution why-slice.** The hybrid (counterfactual tree up to a
-  budget, then why-slice) never misses and is 4.3× / 1.8× better than the static cone.
-- The counterfactual tree is excellent on wrong-value bugs and fails on
-  wrong-transaction (control-flow) bugs.
-
-## Where the code is
-- `chipctx/dyn.py`: the engine. `Run` executes one unit; `Engine.why` is the BFS slice;
-  `Engine.repair` does value replacement; `narrative_tree` renders the explanation;
-  `add_memory_port` inverts a testbench memory; `state_only` hides combinational signals.
-- `chipctx/vcd.py` (multi-clock timeline, aliases), `chipctx/iss.py` (RV32IMC+Zcmp),
-  `chipctx/symptom.py` (ISA divergence: PC, then event kind, then value).
-- `experiments/dyn/dyn_eval.py` (Ibex), `experiments/dyn/dyn_generic.py` (any design, golden-diff), `chipctx/explain.py`
-  (agent-facing CLI).
-- `experiments/ibex/`: Ibex harness, tests, mutation (`mutate.py`, `mut_worker.py`, `mut_regen.py`,
-  `mut_rescore.py`, `mut_summary.py`), random programs (`gen_prog.py`, `rand/`).
-- `experiments/eth/`: Ethernet MAC TB (`tb_eth.sv`, loopback, 2 clocks), `build.sh`, `eth_worker.py`,
-  `eth_summary.py`. Mutant artifacts are in `../ext/ethmut/<id>`; Ibex ones in `../ext/mutkeep/<id>`.
-- `results/mut`, `results/ethmut`: JSON per mutant plus `.tree.txt` explanations.
-  `results/dyn`: the 3 real bugs.
-
-## Next steps (priority order; see the architecture discussion in the session)
-1. **Replay-based patch validation.** Re-elaborate the patched module, replay the recorded
-   run through its cone, and check that the symptom is gone and other outputs match golden.
-   Seconds, independent of design size. Closes the agent loop.
-2. **Agent tool API + A/B.** Expose `why`, `candidates` and `assume(sig, cycle, value)`, and let
-   the LLM choose branches (it replaces the "surprise" heuristic). Needs an API key and the
-   user's go-ahead to spend credits.
-3. Wrong-transaction bugs: align events/transactions (which instruction or packet should be
-   in flight) instead of values; or a small MaxSAT over the dynamic slice for joint causes.
-4. Trace-derived module contracts as a design-level compression (summaries checked
-   against passing runs).
-5. Speed: replace Python re-execution with Verilator checkpoints or public-signal access.
-
-## Gotchas
-- Graph elaboration must use the *same* defines and params as the simulation (an `ifdef BUG`
-  bit me once).
-- `mut_worker` used to save no sources: fixed; `mut_regen.py` rebuilds them with
-  `fusesoc --setup`.
-- macOS has no `timeout`; the Ethernet TB has its own watchdog.
-- `../ext` is large (Ibex builds ~3 GB, Ethernet mutants), all safe to delete.
-
----
-
-# HANDOFF (updated 2026-11-28): read this section first
-
-## Current state in one paragraph
-Task 1 (real bisect) is done, and it weakened the round-3 claim; see `experiments/ibex/README.md`.
-Since then, a **new method** has been built and measured on 3 real Ibex bugs. It slices
-the *failing execution*, not the static design. Its best variant, **temporal value
-replacement**, reaches the true root-cause line after **3.3k–6.4k tokens** of a ~199k-token
-design. The static cone needs 46k–91k for the same bugs, and the breadth-first dynamic slice
-13.9k–26.8k. It uses no bug history and no learned prior, and the symptom is found
-automatically. n = 3, so this is promising, not proven. The next step (mutation-based
-evaluation) was just set up.
-
-## How the new method works (`chipctx/dyn.py`, `experiments/dyn/dyn_eval.py`)
-1. **Automatic symptom** (`chipctx/iss.py`, `chipctx/symptom.py`): a Python RV32IMC+Zcmp ISS
-   is compared with the RTL's RVFI stream taken from a VCD. The first diverging register write
-   or store, plus its cycle, is the symptom. It is mapped to the real interface: the data-bus
-   store or the register-file write port (`--symptom iface`).
-2. **Re-execution with slang**: every unit (always block, assign, port binding) can be
-   re-executed at any cycle. Recorded VCD values are bound as `EvalContext` locals and slang
-   evaluates the expressions, functions included. Unpacked-array reads go through a small
-   fallback evaluator (`Run.ev2`). Untraced signals are computed lazily.
-   Fallback rate on all three bugs: 0.
-3. **why-slice** (`Engine.why`): BFS over (signal, cycle). It covers executed assignments,
-   taken decisions, and "potential" decisions whose untaken branch writes the signal.
-   Optional but-for pruning (`--prune`). This gave only 2–2.5× over static.
-4. **Temporal value replacement** (`Engine.repair`, `--repair`): the expected value at the
-   symptom comes from the ISS. At each step, keep only the inputs whose single replacement
-   repairs the output to its expected value, then recurse with that input's expected value
-   and a **care mask** (the bits that matter). Candidate values are:
-   - algebraic deltas: the expected value itself, `x + (exp − y)`, `x ^ (exp ^ y)`;
-   - all values, for signals of 4 bits or fewer;
-   - **values the same signal took in other cycles of the run** (hardware reuses logic,
-     so the correct value usually appeared elsewhere).
-
-   Primary DUT inputs (clock, reset, memory data) are never "repaired". Only drivers on the
-   repair path are shown.
-
-Reproduce a row (VCDs come from `TRACE=1 experiments/ibex/run_test.sh`; see `results/dyn/README.md`):
-```
-python3 experiments/dyn/dyn_eval.py --build <ext/builds/..._vcd> --vcd <ext/vcd/x.vcd> --elf experiments/ibex/<t>.elf \
-    --fix rtl/<file>.sv:<line> --repair          # or: --prune --symptom iface
-```
-
-## Honest caveats
-- n = 3, and these are bugs I already knew about. Fix lines were scored strictly: for Zcmp,
-  only line 418. Line 493 is a side optimisation on every instruction's path, and counting it
-  would flatter the result.
-- Prior art: dynamic slicing, Verdi active-driver tracing, value-replacement and angelic
-  debugging in software, SAT-based design debugging (Veneris). What is new: combining an
-  automatic ISA-oracle symptom, slang re-execution and *temporal* value replacement as
-  agent context, measured in tokens.
-- Not yet shown: that the cost is independent of design size (on very large designs), and
-  agent A/B results.
-- The ISS counts a Zcmp instruction as 1 for minstret; Ibex counts micro-ops. Random
-  programs therefore leave out counter CSRs.
-- Two engine bugs were found and fixed: unit identity collided across module instances and
-  generate replicas, and partial writes ignored earlier definitions. All numbers above are
-  from after these fixes.
-
-## Next steps (in order)
-1. **Mutation evaluation** (the infrastructure is ready): `experiments/ibex/gen_prog.py SEED` generates
-   random programs that match the fixed RTL (6/6 programs checked at `64184334`, WB=1).
-   - Write `mutate.py`: single-statement mutants in `rtl/*.sv` (drop an `&` term, `&`↔`|`,
-     negate a condition, constant ±1, swap mux arms).
-   - Build each mutant with `run_test.sh` (TRACE=1, about 40 s).
-   - Keep the killed mutants and run `experiments/dyn/dyn_eval.py` in its three modes with
-     `--fix <mutated line>`.
-   - Report the median and geomean of tokens until fix, plus the hit rate.
-2. Add `--prune`/`--repair` output as an agent-facing CLI or MCP tool (`why <sig> <cycle>`),
-   then run the agent A/B (old Task 3).
-3. Look at scaling: the same bug in a larger SoC (OpenTitan earlgrey) to compare static vs
-   repair growth.
-4. HWE-Bench failing tests (old Task 2) as real symptoms.
-
-## Environment notes
-- Builds: `experiments/ibex/run_test.sh` (`SIM_ARGS="--WritebackStage=1"`, `TRACE=1`, `TRACE_OUT=`).
-  The fusesoc `@ot` fork venv is at `../ext/venv_ot`.
-- Assembler: `brew llvm lld`; there is no RISC-V GCC (downloading one was blocked).
-- Large local data (not in the project): `../ext/builds` (~3 GB, safe to delete),
-  `../ext/vcd`, and worktrees `../ext/wt_*`.
-
----
-
-# HANDOFF: chipctx → Claude Code
-
-Read this first, then README.md (every number, method and caveat is there).
-
-## Who and what
-- **Owner:** Awab Choudhury, McGill Honours EE undergrad (mixed-signal / IC track).
-- **Goal:** a genuinely new way to compress or represent chip designs so LLM agents can
-  verify and debug them with far less context. He wants an open-source tool and a result
-  strong enough to share publicly ("look what a student built"). It has to be *true*,
-  so no overclaiming.
-- **Working style he expects:** keep trying new ideas; measure everything; report
-  negative results plainly; render math in LaTeX.
-
-## Where things stand (all measured on 61 real Ibex bug fixes from git history)
-Metric: **tokens an agent reads until the line the real fix changed is visible**
-(o200k tokenizer). For each bug, take the median over up to 8 checked outputs
-(`rvfi_*`, instruction and data bus) that the bug can reach; then the geomean across bugs.
-
-| method | tokens until fix | vs full design |
-|---|---|---|
-| full design | ~105k | 1× |
-| sound cycle-bounded cone, causal-distance order (round 1) | ~15k | 6.6× |
-| + learned p/c optimal-search order (round 2, 10-fold CV) | – | 16.3× (2.45× over round 1, CI [1.71, 3.47]) |
-| + git-history features (temporal test) | – | 16.8× |
-| **change-window slicing, bisect to introducing commit (round 3)** | **~1.1k** | **~91×** |
-| change window = nightly / weekly CI | 2.0k / 3.4k | 52× / 30× |
-
-Key findings:
-- Control dependence (stall/valid/flush guards) causes the cone blowup: 25× more
-  tokens than data-only at k=1. It is also where bugs are: 55% of bug–symptom pairs
-  reach the fix only through a control edge, and the controller holds 19 of 61 bugs. Never prune control.
-- These did not help (measured): folding repeated code (1.0× on hand-written RTL),
-  constant-dead-branch pruning (0.3%), field/element sensitivity (1.00–1.03×),
-  dataflow-first ordering (worse), lexical symptom matching (~0).
-
-**Unverified assumptions you should test first:**
-1. The round-3 bisect result was *reconstructed* with SZZ (the most recent blamed line among
-   the fix's code lines), not produced by running a test. Real bisect finds the first
-   failing commit, which can differ.
-2. There is no agent in the loop yet. "Tokens until visible" is a proxy for agent cost.
-3. Only one design (Ibex) and one config (opentitan) have been used.
-
-## Next tasks, in priority order
-1. **DONE (2026-11-28), see `experiments/ibex/README.md`.** Result: fix in bisected window for 1/3 bugs;
-   SZZ windows are near-circular. Original task: **Real bisect with a simulator.** `brew install verilator`. Build Ibex's simple_system
-   (`examples/simple_system`, needs a RISC-V GCC: `brew install riscv-gnu-toolchain`
-   or use a prebuilt) or the cosim flow. For 2–3 bugs (start with `aad1b84728`, the
-   Zcmp handshake bug, introduced by `c42aab7a`), write a test that fails at the buggy
-   commit, `git bisect run` it, and check that the change-window slice from the
-   bisected commit contains the fix line. This converts the round-3 claim from
-   reconstructed to demonstrated.
-2. **Get HWE-Bench data.** Run `hf download henryen/hwe-bench --repo-type dataset`
-   (`lowRISC__ibex.jsonl` etc.). It has real issue texts and execution-validated failing tests. Use
-   them to (a) replace the "median over symptoms" assumption with the real failing
-   signal, and (b) add issue-text features to the prior (likely the largest remaining
-   gain beyond regressions).
-3. **Agent A/B.** Run an agent on HWE-Bench Ibex tasks with and without a chipctx tool
-   (an MCP server or CLI exposing `slice`, `expand`, `--good/--bad`). Report solve rate, total
-   tokens, cost and file precision. This is the publishable result.
-4. **Dynamic slicing** now that a simulator exists: prune cone drivers whose signals
-   never toggled in the failing window (`--trace-fst --public-flat-rw`). Measure on top
-   of the change window.
-5. **Second design** (CVA6 or OpenTitan) to check that the prior and change-window gains transfer.
-
-## Setup on the Mac
-```
-tar xzf chipctx.tar.gz && cd chipctx
-git clone https://github.com/lowRISC/ibex ../ext/ibex       # default REPO; override with IBEX_REPO=..., IBEX_WORK=...
-pip install pyslang scikit-learn scipy numpy
-brew install node verilator && (cd tok && npm i gpt-tokenizer)
-python3 tests/test_tiny.py && python3 tests/test_fields.py
-```
-Paths: `REPO` defaults to `../ext/ibex` and `WORK` to `/tmp/ibex_versions` (env `IBEX_REPO`,
-`IBEX_WORK`); `experiments/static/t_slice.py` takes the root as argv. Old-commit checkouts are recreated
-automatically with `git archive`. Simulator flow: `brew install verilator llvm lld libelf`,
-see `experiments/ibex/README.md`.
-
-Reproduce:
-- `python3 experiments/static/experiment.py` (about 15 min): mines fixes and writes `results/ibex_fixes_v3.jsonl`.
-- `DUMP=results/dump4 python3 experiments/static/dump.py`: per-bug features, including git blame.
-- `python3 experiments/static/stats.py hist,lex` (learned ordering) and `python3 experiments/static/regression.py` (change windows).
-
-## File map
-- `chipctx/graph.py`: slang AST → statement-level dependency graph. Data and control deps are kept
-  separate (`cdeps`), access paths are field-sensitive, dead flags are recorded.
-- `chipctx/slice.py`: cycle-bounded sound cone; orderings (`hops`, `dataflow`, `tokens`,
-  `fanin`, `learned`); rendering; token counting through `tok/count.mjs`.
-- `chipctx/cli.py`: `python -m chipctx.cli <root> <signal> -k 2 --order learned [--repo R --good G --bad B]`.
-- `chipctx/fold.py`: lossless template/affine folding (a negative result, kept for generated RTL).
-- `chipctx/targets/ibex.py`: Ibex file list, opentitan config parameters, RVFI define.
-- `experiment.py`, `dump.py`, `experiments/static/{rank,model_select,stats}.py`, `regression.py`: the evaluation pipeline.
-- `results/`: JSONL per bug, `dump4/` features, `prior_ibex.npz`, and the demo slices.
-
-## Rules of the road
-- Model selection on dev only (≤2020 bugs); score the temporal test once.
-- Report confidence intervals and sign tests; n=19 temporal-test bugs is small.
-- Keep the cone **sound**. Compression may reorder it or intersect it with change windows
-  (sound under a stated assumption), and must always fall back to the full cone.
-- The excluded non-functional commits are listed in `experiments/static/analyze.py` (`EXCLUDE`).
+## 10. Working with the owner
+- The goal is something genuinely novel and true. No overclaiming: report negative results plainly.
+- Measure everything, and check claims against real re-simulation.
+- The owner has given standing permission to commit and push to `awabc/chipctx`.
+- Spending API credits (the agent study) needs explicit approval.

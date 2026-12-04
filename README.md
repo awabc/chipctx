@@ -42,7 +42,7 @@ Earlier results (round 4, golden-run reference; 3 real Ibex bugs explained in 0.
 ordering, change windows over 61 real Ibex fixes): [`docs/history.md`](docs/history.md).
 
 **Not shown yet:** no LLM agent has been run with these tools; mutants are simpler than real bugs.
-Certifying a fix costs about a minute of Python replay, comparable to rebuilding these small designs.
+Certifying a fix costs ~30 s of compiled Python replay (refuting one about a second), vs ~80 s to rebuild and re-run these small designs; industrial scale is untested (see `docs/HANDOFF.md`).
 
 ## Quick start
 
