@@ -82,11 +82,15 @@ def _const_int(cv):
 
 
 def _range(t):
-    try:
-        r = t.getFixedRange() if hasattr(t, "getFixedRange") else t.range
-        return r.left, r.right
-    except Exception:
-        return None
+    for tt in (t, getattr(t, "canonicalType", None)):     # a typedef (e.g. an enum alias) has none itself
+        if tt is None:
+            continue
+        try:
+            r = tt.getFixedRange() if hasattr(tt, "getFixedRange") else tt.range
+            return r.left, r.right
+        except Exception:
+            continue
+    return None
 
 
 class _Fn:

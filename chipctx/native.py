@@ -119,8 +119,14 @@ class Native:
     def _mem_initial(self, name):
         return to_t(self.e.mem_initial(name))
 
-    def _exec(self, i, k):
-        r = self.e._exec(self.uids[i], k, StateView(self.n, k))
+    def _exec(self, i, k, settling=False):
+        if settling:                          # chipctx.sparse.expand: read the settle buffer
+            try:
+                r = self.e._exec(self.uids[i], k, SettleView(self.n, self.e))
+            except UnknownValue:
+                return (True, False, False, [], [], [])
+        else:
+            r = self.e._exec(self.uids[i], k, StateView(self.n, k))
         self.e.stats["native_py_runs"] += 1
         return (bool(r.fallback), bool(r.inexact), bool(r.finished), list(r.inexact_keys), list(r.final),
                 [(key, to_t(v)) for key, v in r.values.items()])
@@ -183,6 +189,60 @@ def get(e):
 
 def replay(e, forced, k_end, max_runs, always, k_start, stop_keys, monitor, monitor_every):
     return get(e).replay(forced, k_end, max_runs, always, k_start, stop_keys, monitor, monitor_every)
+
+
+class UnknownValue(BaseException):
+    """raised when a settle's Python fallback reads a value that is unknown in the buffer. Not an
+    Exception, so no handler inside the evaluator can swallow it and carry on with a guess."""
+
+
+class SettleView:
+    """the settle buffer of chipctx.sparse.expand as an override dict for Engine._exec.
+    Every combinational value is in the buffer, so a value that is in neither the buffer nor the
+    recording is state no recording has: unknown here (rebuilding it would re-run the design's history
+    in Python on every read, and an unknown is always allowed)."""
+    __slots__ = ("_n", "_e")
+
+    def __init__(self, n, e):
+        self._n, self._e = n, e
+
+    def _get(self, key):
+        t = self._n.settle_get(key)
+        if t is False:
+            raise UnknownValue(key)
+        if t is None:
+            e = self._e
+            if not e.vcd.has(key) and not e.is_automatic(key) and e.writer_units(key):
+                raise UnknownValue(key)
+        return t
+
+    def get(self, key, default=None):
+        t = self._get(key)
+        return default if t is None else from_t(t[0])
+
+    def __getitem__(self, key):
+        t = self._get(key)
+        if t is None:
+            raise KeyError(key)
+        return from_t(t[0])
+
+    def __contains__(self, key):
+        return self._get(key) is not None
+
+    def items(self):
+        return []
+
+    def keys(self):
+        return []
+
+    def __iter__(self):
+        return iter(())
+
+    def __len__(self):
+        return 0
+
+    def __bool__(self):                       # never "no override" (Run tests `if override`)
+        return True
 
 
 class StateView:

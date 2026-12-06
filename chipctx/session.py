@@ -18,6 +18,8 @@ Case file (JSON; relative paths resolve against the case file, see chipctx/refer
   tests                         [{"name", "vcd"}] more recordings of the same design (other seeds and
                                 tests): patch validation replays the candidate on every one
   defines, incdirs, params      elaboration options
+  partial_recordings            true when the recordings hold only state, inputs and clocks: every
+                                combinational signal is rebuilt once (chipctx/sparse.py) before use
   resim                         optional {"build": "cmd {filelist} {outdir}", "run": "cmd {outdir} {name} [args]",
                                 "tests": [{"name", "args"}], "vcd": "{outdir}/{name}.vcd"}: full re-simulation for
                                 verdicts replay cannot decide
@@ -79,7 +81,28 @@ class Session:
             s._checker = load_checker(c["checker"], base)
         if c.get("reference_filelist"):
             s.reference_files = read_filelist(c["reference_filelist"])
+        if c.get("partial_recordings"):
+            s.expand_partial()
         return s
+
+    def expand_partial(self):
+        """The recordings hold only state, inputs and clocks (chipctx/sparse.py): rebuild every
+        combinational signal once, into <name>.expanded.vcd next to each (reused while newer than its
+        source), and use those from now on."""
+        from chipctx import native, sparse
+        out = {}
+        for _, path in self.all_tests():
+            dst = path[:-4] + ".expanded.vcd"
+            if not (os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(path)):
+                e = self.engine(path, fresh_vcd=True)
+                if not native.available(e):
+                    raise RuntimeError("partial recordings need the native core (python3 setup.py build_ext --inplace)")
+                sparse.expand(e, dst)
+            out[path] = dst
+        self.failing_vcd = out[self.failing_vcd]
+        self.tests = [dict(t, vcd=out.get(t["vcd"], t["vcd"])) for t in self.tests]
+        self._vcds.clear()
+        self.__dict__.pop("_orig_e", None)
 
     # --- design and recordings -------------------------------------------------------------
     def graph(self, files=None):

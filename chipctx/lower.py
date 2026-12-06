@@ -610,9 +610,55 @@ class _Prog:
             x = v
         return None
 
+    def whole_unpacked(self, a, nb):
+        """dst = src for a whole one-dimensional unpacked array, element by element, exactly the cases
+        Run._assign_whole_unpacked handles: another array of the same range, a row arr2d[c] of a
+        two-dimensional one, or an assignment pattern ('{a, b} / '{default: v}). False if not one."""
+        from chipctx.dyn import Run
+        l, r = a.left, a.right
+        while r.kind == EK.Conversion:
+            r = r.operand
+        if a.isCompound or l.kind not in (EK.NamedValue, EK.HierarchicalValue) or l.symbol in self.locals:
+            return False
+        rng = Run._whole_unpacked(None, l)
+        if rng is None:
+            return False
+        dst = l.symbol.hierarchicalPath
+        ew = _width(l.symbol.type.elementType)
+        if ew is None:
+            raise Unsupported("unpacked element width")
+        def put(i, v):
+            self.stores.append((0, self.key(f"{dst}[{i}]"), ew, ew, bool(nb), -1))
+            self.emit(STORE, -1, self.reg(v), -1, len(self.stores) - 1)
+        if r.kind in (EK.SimpleAssignmentPattern, EK.StructuredAssignmentPattern):
+            el = list(r.elements)
+            t = l.symbol.type.range
+            order = list(range(t.left, t.right + 1)) if t.left <= t.right else list(range(t.left, t.right - 1, -1))
+            if len(el) != len(order):
+                return False
+            vals = [self.ex(x) for x in el]                # all read before any write, as Run does
+            for i, v in zip(order, vals):
+                put(i, v)
+            return True
+        src = Run._sub_array(r, rng)
+        if src is None:
+            if r.kind not in (EK.NamedValue, EK.HierarchicalValue) or Run._whole_unpacked(None, r) != rng:
+                return False
+            src = r.symbol.hierarchicalPath
+        vals = []
+        for i in rng:
+            v = self.slot(ew)
+            self.emit(LOAD, v, c=self.key(f"{src}[{i}]"))
+            vals.append(v)
+        for i, v in zip(rng, vals):
+            put(i, v)
+        return True
+
     def assign(self, a, nonblocking=None):
         nb = bool(getattr(a, "isNonBlocking", False)) if nonblocking is None else nonblocking
         l = a.left
+        if l.kind in (EK.NamedValue, EK.HierarchicalValue) and self.whole_unpacked(a, nb):
+            return
         nu = self.nested_unpacked_target(l) if l.kind != EK.Concatenation else None
         if nu is not None:
             base, sel = nu

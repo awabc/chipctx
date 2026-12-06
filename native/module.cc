@@ -116,7 +116,7 @@ struct PyEngine {
             return to_val(r, out);
         };
         cb.exec = [this](int uid, int k, RunRes& r) {
-            py::tuple t = exec_cb(uid, k);
+            py::tuple t = exec_cb(uid, k, eng->settle_buf != nullptr);
             r.fallback = t[0].cast<bool>();
             r.inexact = t[1].cast<bool>();
             r.finished = t[2].cast<bool>();
@@ -278,6 +278,58 @@ PYBIND11_MODULE(_native, m) {
             Val* v = s->find(sid);
             if (!v) return py::none();
             return py::make_tuple(from_val(*v));          // wrapped: (None,) is a stored None
+        })
+        .def("expand", [](PyEngine& p, std::vector<int> order, std::vector<std::vector<int>> reads,
+                          std::vector<std::vector<int>> writes, std::vector<std::string> targets,
+                          std::vector<uint32_t> widths, int k_lo, int k_hi, long max_runs) {
+            // chipctx.sparse.expand: per target, [(state, value tuple or None)] where its value changes
+            SettleSpec sp;
+            sp.order = std::move(order); sp.reads = std::move(reads); sp.writes = std::move(writes);
+            for (auto& n : targets) sp.tsid.push_back(p.eng->intern(n));
+            sp.twidth = std::move(widths);
+            sp.prepare();
+            long runs = 0, unknown = 0;
+            std::vector<std::vector<std::pair<int, Val>>> ch;
+            {
+                ch = p.eng->expand(sp, k_lo, k_hi, max_runs, runs, unknown);
+            }
+            py::list out;
+            for (auto& c : ch) {
+                py::list l;
+                for (auto& kv : c) l.append(py::make_tuple(kv.first, kv.second.nil ? py::object(py::none()) : from_val(kv.second)));
+                out.append(l);
+            }
+            p.eng->last_expand_runs = runs;
+            return py::make_tuple(out, unknown);
+        })
+        .def_property_readonly("last_expand_runs", [](PyEngine& p) { return p.eng->last_expand_runs; })
+        .def("settle_one", [](PyEngine& p, std::vector<int> order, std::vector<std::vector<int>> reads,
+                              std::vector<std::vector<int>> writes, std::vector<std::string> targets,
+                              std::vector<uint32_t> widths, int k, bool ones, long max_runs) {
+            // diagnostics: (values, failed order positions, converged)
+            SettleSpec sp;
+            sp.order = std::move(order); sp.reads = std::move(reads); sp.writes = std::move(writes);
+            for (auto& n : targets) sp.tsid.push_back(p.eng->intern(n));
+            sp.twidth = std::move(widths);
+            sp.prepare();
+            std::vector<Val> out; std::vector<char> failed;
+            bool conv = p.eng->settle(sp, k, ones, out, max_runs, &failed);
+            py::list vals, fl;
+            for (auto& v : out) vals.append(v.nil ? py::object(py::none()) : from_val(v));
+            for (size_t i = 0; i < failed.size(); i++) if (failed[i]) fl.append((int)i);
+            return py::make_tuple(vals, fl, conv);
+        })
+        .def("settle_get", [](PyEngine& p, const std::string& name) -> py::object {
+            // during a settle's Python fallback: (value,) from the buffer, False if unknown there,
+            // None if the buffer does not hold it (the recording does)
+            StateMap* S = p.eng->settle_buf;
+            int sid = p.eng->find(name);
+            if (!S || sid < 0) return py::none();
+            Val* v = S->find(sid);
+            if (!v) return py::none();
+            if (p.eng->read_log) p.eng->read_log->push_back(sid);
+            if (v->nil) return py::bool_(false);
+            return py::make_tuple(from_val(*v));
         })
         .def("int_at", [](PyEngine& p, int k, const std::string& name) -> py::object {
             // Trace.int of a replay: the changed value at k, else the recorded one; None if not 2-state

@@ -1,4 +1,5 @@
 #include "engine.h"
+#include <deque>
 #include <algorithm>
 #include <stdexcept>
 
@@ -288,10 +289,16 @@ bool Engine::vm(int uid, int kread, StateMap* over, RunRes& r) {
             src = &tmpv;
         } else {
             Val* ov = over ? over->find(sid) : nullptr;
+            if (ov && read_log) read_log->push_back(sid);
             if (ov) {
-                if (ov->nil || ov->has_xz()) throw Unsup();
+                if (ov->nil) { nil_read = true; throw Unsup(); }
+                if (ov->has_xz()) throw Unsup();
                 src = ov;
             } else {
+                // settling: every combinational value is in the buffer, so one in neither it nor the
+                // recording is state no recording has: unknown (as SettleView in chipctx/native.py)
+                if (read_log && s.code < 0) { nil_read = true; throw Unsup(); }
+                if (wave_log) wave_log->push_back(sid);
                 if (!value_int(sid, kread, tmpv)) throw Unsup();
                 src = &tmpv;
             }
@@ -681,6 +688,394 @@ void Engine::rec_elems(int uid, int k, std::vector<int>& out) {
         return;
     }
     cb.exec_rec_elems(uid, k, out);
+}
+
+// ---- expansion of a reduced recording ----------------------------------------------------------
+static Val filled(uint32_t w, bool ones) {
+    Val v = Val::zero(w);
+    if (ones) {
+        uint32_t n = v.n();
+        for (uint32_t i = 0; i < n; i++) v.v()[i] = ~0ULL;
+        v.v()[n - 1] &= topmask(v.w);
+    }
+    return v;
+}
+
+bool Engine::settle(SettleSpec& sp, int k, bool ones, std::vector<Val>& out, long max_runs,
+                    std::vector<char>* failed_out) {
+    const size_t nt = sp.tsid.size(), nu = sp.order.size();
+    StateMap S;
+    for (size_t t = 0; t < nt; t++) S.set(sp.tsid[t], filled(sp.twidth[t], ones));
+    std::vector<char> queued(nu, 1), failed(nu, 0), written(nt, 0);
+    std::deque<int> work;
+    for (size_t p = 0; p < nu; p++) work.push_back((int)p);
+    long runs = 0;
+    std::unordered_set<int> inex;
+    // readers: the static ones, plus every unit seen reading the value (reads inside called
+    // functions, element reads through a computed index)
+    std::vector<std::vector<int>> dyn(nt);
+    std::vector<int> log;
+    auto touch = [&](int t) {
+        for (int q : sp.readers[t])
+            if (!queued[q]) { queued[q] = 1; work.push_back(q); }
+        for (int q : dyn[t])
+            if (!queued[q]) { queued[q] = 1; work.push_back(q); }
+    };
+    auto note_reads = [&](int p) {
+        for (int sid : log) {
+            auto it = sp.tidx.find(sid);
+            if (it == sp.tidx.end()) continue;
+            std::vector<int>& d = dyn[it->second];
+            if (std::find(d.begin(), d.end(), p) == d.end()) d.push_back(p);
+        }
+    };
+    auto drain = [&]() {
+        while (!work.empty() && runs < max_runs) {
+            int p = work.front(); work.pop_front(); queued[p] = 0;
+            int uid = sp.order[p];
+            if (!units[uid].asked) { units[uid].asked = true; cb.lower(uid); }
+            RunRes r;
+            runs++;
+            nil_read = false;
+            log.clear();
+            read_log = &log;
+            bool ok = units[uid].prog && vm(uid, k, &S, r);
+            // a construct the VM lacks, or X values: the Python engine, reading this buffer. One that mostly
+            // fails (e.g. it reads state no recording has) is retried only now and then; its outputs are
+            // unknown meanwhile, which is always allowed
+            int &nf = sp.py_fail[p], &nok = sp.py_ok[p];
+            if (!ok && !nil_read && (nf < 8 || nf <= 2 * nok || (k & 63) == 0)) {
+                r = RunRes();
+                settle_buf = &S;
+                cb.exec(uid, k, r);
+                settle_buf = nullptr;
+                ok = !r.fallback;
+                (ok ? nok : nf)++;
+            }
+            read_log = nullptr;
+            note_reads(p);
+            if (!ok) { failed[p] = 1; continue; }
+            failed[p] = 0;
+            inex.clear();
+            for (int s : r.inexact_keys) inex.insert(s);
+            // a key the run wrote without a value it could compute (Run's inexact keys) is unknown
+            for (int s : r.final_keys) {
+                bool has = false;
+                for (auto& kv : r.values) if (kv.first == s) { has = true; break; }
+                if (!has || inex.count(s)) {
+                    auto it = sp.tidx.find(s);
+                    if (it == sp.tidx.end()) continue;
+                    written[it->second] = 1;
+                    Val* cur = S.find(s);
+                    if (cur && cur->nil) continue;
+                    S.set(s, Val::nil_val());
+                    touch(it->second);
+                }
+            }
+            for (auto& kv : r.values) {
+                auto it = sp.tidx.find(kv.first);
+                if (it == sp.tidx.end()) continue;
+                int t = it->second;
+                written[t] = 1;
+                Val nv = kv.second;
+                if (inex.count(kv.first) || nv.has_xz()) nv = Val::nil_val();
+                Val* cur = S.find(kv.first);
+                if (cur && ident(*cur, nv)) continue;
+                S.set(kv.first, nv);
+                touch(t);
+            }
+        }
+    };
+    // 1. settle; a unit may fail only because a provisional value sent it out of range
+    drain();
+    // 2. what still cannot be computed is unknown: the VM refuses to read an unknown value, so a
+    //    reader that uses one fails too, and one that does not keeps its exact value
+    for (int round = 0; round < 64 && work.empty(); round++) {
+        bool any = false;
+        for (size_t t = 0; t < nt; t++) {           // never written: no unit computes it here
+            if (written[t]) continue;
+            Val* cur = S.find(sp.tsid[t]);
+            if (cur && cur->nil) continue;
+            S.set(sp.tsid[t], Val::nil_val());
+            touch((int)t);
+            any = true;
+        }
+        for (size_t p = 0; p < nu; p++) {
+            if (!failed[p]) continue;
+            for (int t : sp.writes[p]) {
+                Val* cur = S.find(sp.tsid[t]);
+                if (cur && cur->nil) continue;
+                S.set(sp.tsid[t], Val::nil_val());
+                touch(t);
+                any = true;
+            }
+        }
+        if (!any) break;
+        drain();
+    }
+    bool converged = work.empty();
+    if (failed_out) *failed_out = failed;
+    out.resize(nt);
+    for (size_t t = 0; t < nt; t++) {
+        if (!converged || !written[t]) { out[t] = Val::nil_val(); continue; }
+        out[t] = *S.find(sp.tsid[t]);
+    }
+    return converged;
+}
+
+// Rebuild every target at every state k_lo..k_hi. Event-driven, as a simulator: a unit's outputs can
+// change only if a value it read changed, so at each state only the units that read a changed value
+// run again (recorded values: every read is logged; targets: through their readers). The first state
+// starts from all zeros, each later one from the previous state's values. Without a combinational
+// cycle the fixpoint is unique, whatever the start. To check that, units on a loop of observed reads
+// run a second pass, restarted from the complement of the values found: anything that comes out
+// different is unknown. A unit whose last run was not a clean VM run (Python fallback, failure) runs
+// again at every state, because its recorded reads are not logged.
+std::vector<std::vector<std::pair<int, Val>>> Engine::expand(SettleSpec& sp, int k_lo, int k_hi, long max_runs_per_state,
+                                                             long& stat_runs, long& stat_unknown) {
+    const size_t nt = sp.tsid.size(), nu = sp.order.size();
+    std::vector<std::vector<std::pair<int, Val>>> ch(nt);
+    std::vector<Val> prev(nt);
+    std::vector<char> have(nt, 0);
+    stat_runs = stat_unknown = 0;
+
+    std::vector<std::vector<int>> dyn(nt);              // readers seen at run time (beyond the static ones)
+    std::unordered_map<int, std::vector<int>> wreaders; // recorded sid -> units seen reading it
+    std::unordered_map<int, long> widx;                 // recorded sid -> its change index at the last state
+    std::vector<char> always(nu, 1), queued(nu, 0), cyc(nu, 0), cyct(nt, 0);
+    // a target has a value while some unit's latest run wrote it (wcnt = how many); a unit that
+    // stops writing it (e.g. an incomplete always_comb) does not leave a stale value behind
+    std::vector<int> wcnt(nt, 0);
+    std::vector<std::vector<int>> lastw(nu);
+    std::vector<int> neww;
+    bool graph_dirty = true;
+    std::vector<int> log, wlog;
+
+    // units on a loop: strongly connected components of p -> q (q reads a target p writes)
+    auto find_loops = [&]() {
+        std::vector<std::vector<int>> succ(nu);           // p -> q: q was seen reading a value p writes
+        for (size_t p = 0; p < nu; p++)
+            for (int t : sp.writes[p])
+                for (int q : dyn[t]) succ[p].push_back(q);
+        std::vector<int> index(nu, -1), low(nu, 0), stack;
+        std::vector<char> on(nu, 0);
+        int counter = 0;
+        std::fill(cyc.begin(), cyc.end(), 0);
+        for (size_t root = 0; root < nu; root++) {         // iterative Tarjan
+            if (index[root] >= 0) continue;
+            std::vector<std::pair<int, size_t>> cs{{(int)root, 0}};
+            index[root] = low[root] = counter++; stack.push_back((int)root); on[root] = 1;
+            while (!cs.empty()) {
+                int v = cs.back().first; size_t& it = cs.back().second;
+                if (it < succ[v].size()) {
+                    int w = succ[v][it++];
+                    if (index[w] < 0) {
+                        index[w] = low[w] = counter++; stack.push_back(w); on[w] = 1;
+                        cs.push_back({w, 0});
+                    } else if (on[w]) low[v] = std::min(low[v], index[w]);
+                    continue;
+                }
+                if (low[v] == index[v]) {
+                    std::vector<int> comp;
+                    int w;
+                    do { w = stack.back(); stack.pop_back(); on[w] = 0; comp.push_back(w); } while (w != v);
+                    bool loop = comp.size() > 1;
+                    if (!loop) for (int q : succ[v]) if (q == v) loop = true;
+                    if (loop) for (int q : comp) cyc[q] = 1;
+                }
+                cs.pop_back();
+                if (!cs.empty()) { int u = cs.back().first; low[u] = std::min(low[u], low[v]); }
+            }
+        }
+        std::fill(cyct.begin(), cyct.end(), 0);
+        for (size_t p = 0; p < nu; p++)
+            if (cyc[p]) for (int t : sp.writes[p]) cyct[t] = 1;
+        graph_dirty = false;
+    };
+
+    // one fixpoint on buffer S from the queued units; failed[p] = unit p could not run
+    struct Pass { std::deque<int> work; std::vector<char> failed; long runs = 0; };
+    auto touch = [&](Pass& P, int t) {
+        for (int q : sp.readers[t]) if (!queued[q]) { queued[q] = 1; P.work.push_back(q); }
+        for (int q : dyn[t]) if (!queued[q]) { queued[q] = 1; P.work.push_back(q); }
+    };
+    auto put = [&](Pass& P, StateMap& S, int t, const Val& v) {
+        Val* cur = S.find(sp.tsid[t]);
+        if (cur && ident(*cur, v)) return;
+        S.set(sp.tsid[t], v);
+        touch(P, t);
+    };
+    auto run_work = [&](Pass& P, StateMap& S, int k) {
+        std::unordered_set<int> inex;
+        while (!P.work.empty() && P.runs < max_runs_per_state) {
+            int p = P.work.front(); P.work.pop_front(); queued[p] = 0;
+            int uid = sp.order[p];
+            if (!units[uid].asked) { units[uid].asked = true; cb.lower(uid); }
+            RunRes r;
+            P.runs++;
+            nil_read = false;
+            log.clear(); wlog.clear();
+            read_log = &log; wave_log = &wlog;
+            bool ok = units[uid].prog && vm(uid, k, &S, r);
+            bool clean = ok;
+            int &nf = sp.py_fail[p], &nok = sp.py_ok[p];
+            if (!ok && !nil_read && (nf < 8 || nf <= 2 * nok || (k & 63) == 0)) {
+                r = RunRes();
+                settle_buf = &S;
+                cb.exec(uid, k, r);
+                settle_buf = nullptr;
+                ok = !r.fallback;
+                (ok ? nok : nf)++;
+            }
+            read_log = nullptr; wave_log = nullptr;
+            for (int sid : log) {
+                auto it = sp.tidx.find(sid);
+                if (it == sp.tidx.end()) continue;
+                std::vector<int>& d = dyn[it->second];
+                if (std::find(d.begin(), d.end(), p) == d.end()) { d.push_back(p); graph_dirty = true; }
+            }
+            if (clean) {
+                for (int sid : wlog) {
+                    std::vector<int>& d = wreaders[sid];
+                    if (std::find(d.begin(), d.end(), p) == d.end()) {
+                        d.push_back(p);
+                        if (!widx.count(sid)) {
+                            int code = sigs[sid].code;
+                            widx[sid] = wave->change_at(code, k, early[code]);
+                        }
+                    }
+                }
+            }
+            always[p] = !clean;
+            if (!ok) { P.failed[p] = 1; continue; }
+            P.failed[p] = 0;
+            inex.clear();
+            neww.clear();
+            for (int s2 : r.inexact_keys) inex.insert(s2);
+            for (int s2 : r.final_keys) {        // written without a value it could compute: unknown
+                bool has = false;
+                for (auto& kv : r.values) if (kv.first == s2) { has = true; break; }
+                if (!has || inex.count(s2)) {
+                    auto it = sp.tidx.find(s2);
+                    if (it == sp.tidx.end()) continue;
+                    neww.push_back(it->second);
+                    put(P, S, it->second, Val::nil_val());
+                }
+            }
+            for (auto& kv : r.values) {
+                auto it = sp.tidx.find(kv.first);
+                if (it == sp.tidx.end()) continue;
+                neww.push_back(it->second);
+                Val nv = kv.second;
+                if (inex.count(kv.first) || nv.has_xz()) nv = Val::nil_val();
+                put(P, S, it->second, nv);
+            }
+            std::sort(neww.begin(), neww.end());
+            neww.erase(std::unique(neww.begin(), neww.end()), neww.end());
+            for (int t : lastw[p]) wcnt[t]--;
+            for (int t : neww) wcnt[t]++;
+            lastw[p] = neww;
+        }
+    };
+    // a fixpoint: run the worklist; then what still cannot be computed is unknown (never written, or
+    // its writer failed). The VM refuses to read an unknown, so readers of it fail too: repeat
+    auto pass = [&](Pass& P, StateMap& S, int k) -> bool {
+        for (int round = 0; round < 64; round++) {
+            run_work(P, S, k);
+            if (!P.work.empty()) return false;                 // out of runs
+            bool any = false;
+            for (size_t t = 0; t < nt; t++) {
+                if (wcnt[t] > 0) continue;
+                Val* cur = S.find(sp.tsid[t]);
+                if (cur && cur->nil) continue;
+                put(P, S, (int)t, Val::nil_val()); any = true;
+            }
+            for (size_t p = 0; p < nu; p++) {
+                if (!P.failed[p]) continue;
+                for (int t : sp.writes[p]) {
+                    Val* cur = S.find(sp.tsid[t]);
+                    if (cur && cur->nil) continue;
+                    put(P, S, t, Val::nil_val()); any = true;
+                }
+            }
+            if (!any) return true;
+        }
+        return P.work.empty();
+    };
+
+    StateMap S;
+    bool fresh = true;
+    std::vector<Val> a(nt);
+    for (int k = k_lo; k <= k_hi; k++) {
+        if (graph_dirty) find_loops();
+        Pass P; P.failed.assign(nu, 0);
+        std::fill(queued.begin(), queued.end(), 0);
+        if (fresh) {                                       // everything from all zeros
+            S = StateMap();
+            for (size_t t = 0; t < nt; t++) S.set(sp.tsid[t], filled(sp.twidth[t], false));
+            std::fill(wcnt.begin(), wcnt.end(), 0);
+            for (auto& w : lastw) w.clear();
+            for (size_t p = 0; p < nu; p++) { queued[p] = 1; P.work.push_back((int)p); }
+            widx.clear();
+            for (auto& kv : wreaders) kv.second.clear();
+            fresh = false;
+        } else {
+            for (size_t p = 0; p < nu; p++)
+                if ((always[p] || cyc[p]) && !queued[p]) { queued[p] = 1; P.work.push_back((int)p); }
+            for (auto& kv : wreaders) {                    // recorded values that changed since k-1
+                int code = sigs[kv.first].code;
+                long i = wave->change_at(code, k, early[code]);
+                long& last = widx[kv.first];
+                if (i == last) continue;
+                last = i;
+                for (int q : kv.second) if (!queued[q]) { queued[q] = 1; P.work.push_back(q); }
+            }
+        }
+        bool conv = pass(P, S, k);
+        stat_runs += P.runs;
+        for (size_t t = 0; t < nt; t++) {
+            Val* v = S.find(sp.tsid[t]);
+            a[t] = (!conv || wcnt[t] <= 0 || !v) ? Val::nil_val() : *v;
+        }
+        // the second start: targets on loops from the complement of what was found
+        if (graph_dirty) find_loops();
+        bool loops = false;
+        for (size_t t = 0; t < nt && !loops; t++) loops = cyct[t];
+        if (conv && loops) {
+            StateMap S1 = S;
+            std::vector<char> asave = always;
+            std::vector<int> csave = wcnt;
+            std::vector<std::vector<int>> lsave = lastw;
+            Pass Q; Q.failed = P.failed;
+            std::fill(queued.begin(), queued.end(), 0);
+            for (size_t t = 0; t < nt; t++) {
+                if (!cyct[t]) continue;
+                Val* cur = S1.find(sp.tsid[t]);
+                Val c = filled(sp.twidth[t], true);
+                if (cur && !cur->nil && !cur->four && cur->w == c.w)
+                    for (uint32_t i = 0; i < c.n(); i++) c.v()[i] &= ~cur->v()[i];
+                put(Q, S1, (int)t, c);
+            }
+            for (size_t p = 0; p < nu; p++)
+                if (cyc[p] && !queued[p]) { queued[p] = 1; Q.work.push_back((int)p); }
+            bool c1 = pass(Q, S1, k);
+            stat_runs += Q.runs;
+            always = asave; wcnt = csave; lastw = lsave;
+            for (size_t t = 0; t < nt; t++) {
+                Val* v = S1.find(sp.tsid[t]);
+                if (!c1 || !v || !ident(a[t], *v)) a[t] = Val::nil_val();
+            }
+        }
+        if (!conv) fresh = true;                            // no fixpoint: start over at the next state
+        for (size_t t = 0; t < nt; t++) {
+            Val& v = a[t];
+            if (v.nil) stat_unknown++;
+            if (have[t] && ident(prev[t], v)) continue;
+            ch[t].emplace_back(k, v);
+            prev[t] = v; have[t] = 1;
+        }
+    }
+    return ch;
 }
 
 StateMap& Engine::st(int k) {

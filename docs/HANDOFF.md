@@ -1,7 +1,8 @@
-# HANDOFF (2026-12-03, after round 7): read this first
+# HANDOFF (2026-12-06, after round 8): read this first
 
 Earlier handoffs (rounds 1–5) are in `docs/handoff_archive.md`. Results per round: `docs/round4.md`,
-`docs/round5.md`, `docs/round6.md`, `docs/round7.md` (the native replay core), and `docs/history.md`
+`docs/round5.md`, `docs/round6.md`, `docs/round7.md` (the native replay core), `docs/round8.md` (partial recordings),
+and `docs/history.md`
 for rounds 1–3. Every number below is from those
 documents and the JSON under `results/`.
 
@@ -33,8 +34,9 @@ No golden (known-good) design or run is needed. Agents use it through an MCP ser
 | Ibex simple system, 39 mutants, ISA model as spec | true fixes 28 CERTIFIED, 11 OPEN, 0 rejected; wrong edits 24 REJECTED (median 5 s), 1 CERTIFIED (passes in real simulation) |
 | **5 real Ibex bugs from git history** (ISA-model failing tests) | the counterfactual tree reaches the real fix's lines in all 5, in 213–3,471 tokens of 146k–201k; 4 real upstream fixes CERTIFIED, 1 OPEN; every replayed real fix matches the fixed revision's real recording exactly (~2,000 signals × every edge) |
 | replay exactness | null replay of whole designs = 0 differences; compiled vs reference evaluator 0 mismatches in ~29k unit executions; deterministic across hash seeds |
-| speed (round 7 native core) | Ibex certify 2.6 s median (1.5 s warm; was 30 s), refute 0.8 s; Ethernet certify on 4 tests 4.0 s median (was 31 s), refute 0.4 s; Verilator rebuild + 4 runs 78 s |
+| speed (round 7 native core) | Ibex certify 2.6 s median (1.5 s warm; was 30 s), refute 0.8 s; Ethernet certify on 4 tests 4.0 s median (was 31 s), refute 0.4 s; Verilator rebuild + 4 runs 78 s. Round 8 (more units in the VM): all patches Ethernet 271 → 213 s, Ibex 178 → 137 s; real Ibex fixes 0.6–2.1 s |
 | native core = Python engine | 0 verdict differences over all 216 recorded mutant patches and the 5 real bugs; 0 mismatches in ~53k unit executions vs `Run`; identical change sets on whole replays |
+| partial recordings (round 8) | only state, inputs and clocks recorded (Ibex 1.6 MB instead of 11.2 MB): every dropped signal rebuilt, 0 wrong values in 13.5M checked (Ibex, Ethernet); all 216 mutant patch verdicts identical on rebuilt recordings |
 
 Real-bug mining coverage: 61 functional Ibex fixes. 32 are too old for the build harness (pre-May 2020).
 Of the 29 buildable, 5 have a failing test from random programs. The other 24 are in PMP, debug mode,
@@ -51,10 +53,10 @@ an industrial tool yet. Sections 3 and 4 say why and what it would take.
    C++ core (round 7: certifying an Ibex fix takes 1.5–2.6 s instead of 30 s), but cost still grows with
    (recorded edges) × (units re-executed), the patched design is re-elaborated by slang for every patch,
    and runs of millions of cycles have not been measured.
-2. **Recordings.** chipctx assumes a near-complete VCD of the run. Large projects rarely dump every
-   signal, because the files would be enormous. They dump selected scopes, usually in FSDB or similar
-   formats. chipctx can recompute some untraced signals (combinational logic, memories), but sparse
-   recordings and commercial formats are untested. Only VCD is read (`chipctx/vcd.py`).
+2. **Recordings.** Round 8: a recording of only state (flops, latches, memories), inputs and clocks
+   is enough; chipctx rebuilds every combinational signal exactly. Still missing: dumps of selected
+   scopes only (unrecorded *state*), and commercial formats such as FSDB. Only VCD is read
+   (`chipctx/vcd.py`).
 3. **Testbenches.** Here the testbenches are small SystemVerilog modules plus a Python spec. Industrial
    benches are UVM with class-based, randomized, reactive stimulus, DPI and C models. chipctx treats
    every process it cannot re-execute as recorded, and replay is exact only until the patch changes a
@@ -92,11 +94,15 @@ an industrial tool yet. Sections 3 and 4 say why and what it would take.
   Bound the work by the spec's cone (already done by `refresh_relevance`).
 
 ### 4.2 Partial recordings and UVM-style testbenches
-- **Sparse recordings:** extend `Engine.value` so any untraced signal is reconstructed from traced
-  registers and inputs. This works for combinational logic already; registers need either their own
-  trace or re-execution from reset. Measure exactness when only registers + module ports are dumped,
-  then only selected scopes. Add an FSDB path (e.g. convert with vendor tools to VCD, or read via an
-  open converter) before assuming any format.
+- **Sparse recordings: state + inputs done (round 8, `docs/round8.md`).** `chipctx/sparse.py`
+  reduces a recording and rebuilds the combinational part in the native core (`Engine::settle`:
+  worklist fixpoint from all-zeros and all-ones, disagreement or failure → `x`); case files take
+  `"partial_recordings": true`. Next: **unrecorded state** (dumps of selected scopes only): replay
+  forward from reset to rebuild it, as patched replay already does. Then halve expansion time by
+  speed (event-driven already, ~2 ms a state): loops checked per bit rather than per signal, or time
+  slices on several cores.
+  Add an FSDB path (vendor
+  converter to VCD, or an open reader) before assuming any format.
 - **UVM benches:** the natural next target is Ibex's own UVM environment (`dv/uvm/core_ibex` in the
   Ibex repo, with cosim against Spike). This would test chipctx's horizon on a real industrial-style
   bench. Measure the OPEN rate and horizon length. If the horizon is short, look at transaction-level
@@ -136,6 +142,8 @@ an industrial tool yet. Sections 3 and 4 say why and what it would take.
   (unit properties, untraced values, executions the VM declines), and exposes the change set as a
   read-only view. `Engine.replay` uses it automatically; `CHIPCTX_NATIVE=0` turns it off.
 - `chipctx/structdiff.py`: semantic signatures of two elaborations → units to re-execute.
+- `chipctx/sparse.py`: partial recordings: `classify` (what to keep), `strip_vcd`, `expand` (rebuild,
+  in the native core: `Engine::settle`/`expand` in `native/engine.cc`), `compare`, `reduce_and_expand`.
 - `chipctx/validate.py`: `validate_patch` (verdicts, parallel tests), `patch_units`, `resimulate`.
 - `chipctx/spec.py`, `chipctx/symptom.py` (`IsaSpec`), `chipctx/iss.py` (RV32IMC + Zcmp + M-mode traps).
 - `chipctx/crosscheck.py`: replayed fix vs a real recording of the fixed design.
@@ -145,8 +153,13 @@ an industrial tool yet. Sections 3 and 4 say why and what it would take.
   (`ibex2_*.py`), real bugs (`realbugs.py` mines, `realbugs_eval.py` evaluates).
 - `tests/`: `test_replay.py` (null replay, verdict soundness, structural patches, determinism),
   `test_compile.py` (compiled vs reference), `test_native.py` (native core vs Python: recording store,
-  every unit at every edge, patched replays, verdicts), `test_limits.py`, `test_tiny.py`, `test_fields.py`.
-  Small designs in `tests/{handshake,dualport,limits,structural,packed2d}`.
+  every unit at every edge, patched replays, verdicts), `test_sparse.py` (partial recordings: rebuilt
+  values and verdicts), `test_limits.py`, `test_tiny.py`, `test_fields.py`.
+  Small designs in `tests/{handshake,dualport,limits,structural,packed2d,combo}`; `tests/README.md`.
+- `experiments/sparse/`: `recon.py` (rebuilt vs full recording), `sweep.py` (verdicts on rebuilt
+  recordings).
+- Per-folder READMEs (`chipctx/`, `native/`, `tests/`, `experiments/`) hold the technical detail; the
+  top-level README is deliberately short and jargon-free.
 
 ## 7. Running it
 ```
@@ -176,6 +189,13 @@ claude mcp add chipctx -- python3 -m chipctx.mcp_server
 - **Element keys vs generate scopes.** `mem[5]` is an array element, `gen_cntrs[19].x` is not. Always
   use `dyn.is_elem` / `dyn.elem_base`, never `"[" in key`.
 - Never memoise a `value()` query that re-entered itself while being computed.
+- `Engine.value` must never guess. The zero fallback for an unrecorded combinational signal applies only
+  to signals a patch adds (`Engine.new_keys`); a signal with several writers is composed bit by bit
+  (`_compose_comb`).
+- Expansion (`Engine::settle`): a value in neither the buffer nor the recording is unknown. Asking the
+  Python engine to rebuild it re-runs the design's history (20 ms a read on Ibex) for no answer.
+- Don't rebuild the native extension while other processes have it loaded: the build overwrites the
+  `.so` in place.
 - Packed multidimensional selects are in elements: scale by element width (both `Run` and the compiler).
 - Never rewrite a candidate patch in place and re-elaborate in the same process: pyslang caches by
   path (`validate.materialize` makes content-addressed copies).

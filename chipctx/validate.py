@@ -46,7 +46,9 @@ def patch_units(session, e, patched_file, lines=None):
     patched_file: a path (with its changed `lines`) or {patched path: changed lines}.
     Returns (units, problems that make replay undecidable)."""
     from chipctx import structdiff
-    changed, problems = structdiff.diff(session.original_engine(), e, session.original_signatures())
+    orig = session.original_engine()
+    changed, problems = structdiff.diff(orig, e, session.original_signatures())
+    e.new_keys = {k for k in e.g.symbols if k not in orig.g.symbols}     # signals the patch adds
     pl = patched_file if isinstance(patched_file, dict) else {patched_file: lines}
     units = set(changed)
     for pf, ls in pl.items():

@@ -966,7 +966,8 @@ class Run:
         nb = bool(getattr(a, "isNonBlocking", False))
         drv = self.e.asg2drv.get((self.inst, locid(a.sourceRange)))
         dst = l.symbol.hierarchicalPath
-        if r.kind == EK.SimpleAssignmentPattern:          # dst = '{e0, e1, ...} in declared index order
+        if r.kind in (EK.SimpleAssignmentPattern, EK.StructuredAssignmentPattern):
+            # dst = '{e0, e1, ...} or '{default: v}: slang expands both into elements in declared order
             el = list(r.elements)
             t = l.symbol.type.range
             order = list(range(t.left, t.right + 1)) if t.left <= t.right else list(range(t.left, t.right - 1, -1))
@@ -984,9 +985,13 @@ class Run:
                 else:
                     self.values[dk] = v; self.final[dk] = d
             return True
-        if r.kind not in (EK.NamedValue, EK.HierarchicalValue) or Run._whole_unpacked(None, r) != rng:
+        sub = Run._sub_array(r, rng)
+        if sub is not None:
+            src = sub                                  # dst = arr2d[c]: element keys arr2d[c][i]
+        elif r.kind not in (EK.NamedValue, EK.HierarchicalValue) or Run._whole_unpacked(None, r) != rng:
             return False
-        src = r.symbol.hierarchicalPath
+        else:
+            src = r.symbol.hierarchicalPath
         d = self.new_def(drv, {f"{src}[{i}]" for i in rng}, set(), lines=self._src(a))
         for i in rng:
             sk, dk = f"{src}[{i}]", f"{dst}[{i}]"
@@ -1001,6 +1006,30 @@ class Run:
             else:
                 self.values[dk] = v; self.final[dk] = d
         return True
+
+    @staticmethod
+    def _sub_array(x, rng):
+        """'arr[c]' for x = arr[c], a constant index into a two-dimensional unpacked array whose rows have
+        the range `rng` (element keys arr[c][i], as recordings name them); else None"""
+        if x.kind != EK.ElementSelect or x.value.kind not in (EK.NamedValue, EK.HierarchicalValue):
+            return None
+        try:
+            t = x.value.symbol.type
+            if not (t.isUnpackedArray and x.type.isUnpackedArray) or getattr(x.type.elementType, "isUnpackedArray", False):
+                return None
+            c = x.selector.constant
+            if c is None:
+                return None
+            row = x.type.range
+            lo, hi = min(row.left, row.right), max(row.left, row.right)
+            if list(rng) != list(range(lo, hi + 1)):
+                return None
+            w, v, xm, zm = Engine._bits(c)
+            if xm or zm:
+                return None
+            return f"{x.value.symbol.hierarchicalPath}[{v}]"
+        except Exception:
+            return None
 
     @staticmethod
     def _whole_unpacked(isym, x):
@@ -1184,6 +1213,8 @@ class Engine:
         self.fast = True
         self.native = True                 # replay in the C++ core when it is built (chipctx/native.py)
         self._lowered, self._lower_reasons = {}, {}
+        self._fill_cache = {}
+        self.new_keys = set()          # signals a patch added (no recording can have them)
         self._rel_version = 0
         self.compiler = Compiler(self)
         self._imemo, self._rcache = {}, {}
@@ -1670,7 +1701,14 @@ class Engine:
         elif mk not in self._computing and k >= -1:          # -1: the initial state, before the first edge
             self._computing.add(mk)
             try:
-                for uid in self.writer_units(key):
+                ws = self.writer_units(key)
+                if ws and not is_elem(key) and \
+                        all(not self.units[u]["seq"] and self.units[u].get("kind") != "latch" for u in ws):
+                    # combinational: compose what each writer writes. A partial write (x[i] = ..,
+                    # assign x[i] = .. in a generate loop) must not read the value being computed.
+                    cv = self._compose_comb(ws, key, k)
+                    ws = ()
+                for uid in ws:
                     u = self.units[uid]
                     if u["seq"] or u.get("kind") == "latch":
                         cv = self._scan_back(uid, key, k)
@@ -1684,15 +1722,72 @@ class Engine:
             finally:
                 self._computing.discard(mk)
             self.stats["v_computed" if cv is not None else "v_unknown"] += 1
-        if cv is None and k >= -1 and not is_elem(key) and not self.vcd.has(key) and mk not in self._computing:
-            cv = self._unrecorded_comb_zero(key)
+        if cv is None and k >= -1 and key in self.new_keys and not self.vcd.has(key) and mk not in self._computing:
+            cv = self._unrecorded_comb_zero(key)       # only a signal the patch adds: never a guess for a dropped one
         if type(cv) is IntVal:
             cv = cv.to_cv()                # value() hands slang ConstantValues to its callers
         self.vmemo[mk] = cv
         return cv
 
+    def _compose_comb(self, uids, key, k):
+        """Value of an unrecorded signal written by combinational units, possibly slice by slice
+        (assign x[i] = .. in a generate loop): each unit runs twice, with all its outputs first all
+        zeros, then all ones; the bits of `key` that agree are the ones it writes. Filling every output
+        also keeps an always_comb block that drives many outputs from rebuilding its siblings by
+        running itself again. None if a writer cannot run, a written bit is unknown, or some bit is
+        written by no unit."""
+        sym = self.g.symbols.get(key)
+        try:
+            w = sym.type.bitWidth
+        except Exception:
+            return None
+        if not w or getattr(sym.type, "isUnpackedArray", False):
+            return None
+        full = (1 << w) - 1
+        out = covered = 0
+        for uid in uids:
+            got = []
+            for ones in (False, True):
+                r = self._exec(uid, k, self._fill_outputs(uid, key, w, ones))
+                v = r.values.get(key)
+                if r.fallback or key not in r.final or v is None or key in r.inexact_keys:
+                    return None
+                ww, vv, xm, zm = Engine._bits(v)
+                got.append((vv & full, (xm | zm) & full))
+            (v0, u0), (v1, u1) = got
+            mine = ~(v0 ^ v1) & full                  # bits this unit sets regardless of the old value
+            if (u0 | u1) & mine:
+                return None
+            out |= v0 & mine
+            covered |= mine
+        if covered != full:
+            return None
+        return pyslang.ConstantValue(pyslang.SVInt(f"{w}'h{out:x}"))
+
+    def _fill_outputs(self, uid, key, w, ones):
+        """{key written by unit uid: all zeros or all ones} (whole-variable keys of known width)"""
+        fo = self._fill_cache.get((uid, ones))
+        if fo is None:
+            fo = {}
+            for x in self._wr_keys(uid):
+                if is_elem(x):
+                    continue
+                sym = self.g.symbols.get(x)
+                try:
+                    ww = sym.type.bitWidth
+                    if not ww or getattr(sym.type, "isUnpackedArray", False):
+                        continue
+                except Exception:
+                    continue
+                fo[x] = pyslang.ConstantValue(pyslang.SVInt(f"{ww}'h{((1 << ww) - 1) if ones else 0:x}"))
+            self._fill_cache[(uid, ones)] = fo
+        if key not in fo:
+            fo = dict(fo)
+            fo[key] = pyslang.ConstantValue(pyslang.SVInt(f"{w}'h{((1 << w) - 1) if ones else 0:x}"))
+        return fo
+
     def _unrecorded_comb_zero(self, key):
-        """A signal the recording does not have (a patch added it) that only combinational units drive,
+        """A signal a patch added (self.new_keys, set by chipctx.validate.patch_units) that only combinational units drive,
         slice by slice: those units are all new, so replay re-executes every one of them in each state's
         fixpoint and composes the full value; the bits a unit does not write start from 0."""
         ws = self.writer_units(key)

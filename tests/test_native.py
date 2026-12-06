@@ -15,11 +15,12 @@ from chipctx.vcd import VCD
 from chipctx import native
 
 CASES = {"handshake": "handshake/case_data.json", "dualport": "dualport/case.json", "limits": "limits/case.json",
-         "packed2d": "packed2d/case.json"}
+         "packed2d": "packed2d/case.json", "combo": "combo/case.json"}
 PATCHES = {   # (case, original text, patched text)
     "handshake": ("q <= in_data + 8'd2;", "q <= in_data + 8'd1;"),
     "dualport": ("b_data + 8'd1;", "b_data;"),
     "packed2d": ("q[i] <= wd + 8'd1;", "q[i] <= wd;"),
+    "combo": ("3'd2: alu = a ^ b;", "3'd2: alu = a | b;"),
 }
 
 

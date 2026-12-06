@@ -136,6 +136,29 @@ struct ReplayResult {
     int stopped_key_k = 0;
 };
 
+// Expansion of a reduced recording (chipctx/sparse.py): the combinational values the recording lacks,
+// computed state by state from the recorded ones.
+struct SettleSpec {
+    std::vector<int> order;                       // units (topological order of their dependences)
+    std::vector<std::vector<int>> reads;          // per order position: target indices it reads
+    std::vector<std::vector<int>> writes;         // per order position: target indices it may write
+    std::vector<int> tsid;                        // per target: signal id
+    std::vector<uint32_t> twidth;                 // per target: width
+    // derived by prepare()
+    std::vector<std::vector<int>> readers;        // per target: order positions reading it
+    std::vector<int> py_fail, py_ok;              // per order position: failed / successful Python fallbacks
+    std::unordered_map<int, int> tidx;            // sid -> target index
+    void prepare() {
+        readers.assign(tsid.size(), {});
+        for (size_t p = 0; p < reads.size(); p++)
+            for (int t : reads[p]) readers[t].push_back((int)p);
+        tidx.clear();
+        for (size_t i = 0; i < tsid.size(); i++) tidx[tsid[i]] = (int)i;
+        py_fail.assign(order.size(), 0);
+        py_ok.assign(order.size(), 0);
+    }
+};
+
 class Engine {
   public:
     Engine(std::shared_ptr<Wave> wave, Callbacks cb);
@@ -165,6 +188,15 @@ class Engine {
         return units[uid].prog && vm(uid, k, nullptr, r);
     }
 
+    // settle state k from all targets = 0 (ones = false) or all ones: out[t] = value, nil = unknown.
+    // Returns false if it did not converge within max_runs unit executions.
+    bool settle(SettleSpec& sp, int k, bool ones, std::vector<Val>& out, long max_runs,
+                std::vector<char>* failed_out = nullptr);
+    // both starts at every state in [k_lo, k_hi]; per target, the states where its value changes
+    // (nil: unknown there). Values on which the two starts disagree are unknown.
+    std::vector<std::vector<std::pair<int, Val>>> expand(SettleSpec& sp, int k_lo, int k_hi, long max_runs_per_state,
+                                                         long& stat_runs, long& stat_unknown);
+
     // replay
     ReplayResult replay(const std::vector<std::tuple<int, int, Val>>& forced, int k_end, const std::vector<int>& always,
                         bool has_k_start, int k_start, long max_runs, const std::vector<int>& stop_keys,
@@ -176,6 +208,12 @@ class Engine {
         int i = k - ch_base;
         return (i >= 0 && i < (int)ch.size()) ? &ch[i] : nullptr;
     }
+
+    StateMap* settle_buf = nullptr;               // during settle(): the buffer Python fallbacks read
+    bool nil_read = false;                        // the last VM run failed on an unknown value
+    std::vector<int>* read_log = nullptr;          // during settle(): buffer values a run read
+    std::vector<int>* wave_log = nullptr;          // during expand(): recorded values a run read
+    long last_expand_runs = 0;                    // unit runs of the last expand() (statistics)
 
     std::vector<Sig> sigs;
     std::vector<Unit> units;

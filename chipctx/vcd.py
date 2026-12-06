@@ -40,6 +40,7 @@ def _parsed(path):
 
 class VCD:
     def __init__(self, path, clock="ibex_simple_system.IO_CLK"):
+        self.path = path
         self.early = set()
         self.edge_of = {}
         self._w = None
