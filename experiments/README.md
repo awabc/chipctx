@@ -39,6 +39,15 @@ error injection).
 | `eth2_repair.py` | automatic repair: try edits along the explanation, keep the first CERTIFIED |
 | `eth_*.py`, `patch_eval.py`, `repair_eval.py`, `tb_eth_v1.sv` | the first version of the benchmark (golden-run based) |
 
+## UVM ([`uvm/`](uvm))
+
+The starting point of [`docs/uvm-plan.md`](../docs/uvm-plan.md).
+
+| script | what |
+|---|---|
+| `stage_dut.sv`, `stage_tb.sv`, `build.sh` | a small real UVM bench (Accellera UVM, reactive driver, scoreboard) built and recorded with Verilator into `$CHIPCTX_EXT/uvm_stage` |
+| `feasibility.py stage\|ibex` | what chipctx sees of the stage bench today, and whether Ibex's own UVM environment elaborates |
+
 ## Partial recordings ([`sparse/`](sparse))
 
 | script | what |

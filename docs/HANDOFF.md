@@ -11,6 +11,7 @@ The docs are organized by topic and updated in place (no per-session write-ups):
 | [`partial-recordings.md`](partial-recordings.md) | recordings of only state, inputs and clocks |
 | [`past-the-end.md`](past-the-end.md) | replay past the end of a recording that stopped early |
 | [`static-context.md`](static-context.md) | the first, static approach (graph slicing, change windows) |
+| [`uvm-plan.md`](uvm-plan.md) | **next work**: the plan for full UVM support (measured starting point, phases, first steps) |
 
 Every number below is from those documents and the JSON under `results/`. Commits describe the change;
 there are no numbered rounds.
@@ -116,7 +117,9 @@ an industrial tool yet. Sections 3 and 4 say why and what it would take.
   benches that are done driving; a bench that keeps reacting (Ethernet e006 waits on `tx_tready`) needs
   its driver replayed or modelled. Concretely: re-execute testbench processes that use timing controls
   (`@(posedge clk)`, `wait`) as coroutines over the replayed values, instead of recording them.
-- **UVM benches:** the natural next target is Ibex's own UVM environment (`dv/uvm/core_ibex` in the
+- **UVM: see [`uvm-plan.md`](uvm-plan.md), the agreed next direction.** Note its §2.2: today a UVM
+  bench's class-based driver is invisible to the horizon, so verdicts on UVM benches are not yet sound.
+- **UVM benches (earlier note):** the natural next target is Ibex's own UVM environment (`dv/uvm/core_ibex` in the
   Ibex repo, with cosim against Spike). This would test chipctx's horizon on a real industrial-style
   bench. Measure the OPEN rate and horizon length. If the horizon is short, look at transaction-level
   horizons: treat the bench as replayable at the transaction boundary (a driver/monitor contract) instead
