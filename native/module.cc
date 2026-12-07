@@ -303,6 +303,8 @@ PYBIND11_MODULE(_native, m) {
             return py::make_tuple(out, unknown);
         })
         .def_property_readonly("last_expand_runs", [](PyEngine& p) { return p.eng->last_expand_runs; })
+        .def_property("full_from", [](PyEngine& p) { return p.eng->full_from; },
+                      [](PyEngine& p, int k) { p.eng->full_from = k; })
         .def("settle_one", [](PyEngine& p, std::vector<int> order, std::vector<std::vector<int>> reads,
                               std::vector<std::vector<int>> writes, std::vector<std::string> targets,
                               std::vector<uint32_t> widths, int k, bool ones, long max_runs) {

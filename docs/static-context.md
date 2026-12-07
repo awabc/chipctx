@@ -1,6 +1,10 @@
-# chipctx: history of rounds 1–3 (static context)
+# Static context: the first approach
 
-Kept verbatim from the original README, with paths updated to the current layout. The current method (round 4, replay of the failing run) is in the top-level README.
+chipctx started as a static tool: hand an agent a slice of the design's dependency graph. This is the
+original write-up, kept with paths updated. It was superseded by replay of the failing run
+([`how-it-works.md`](how-it-works.md)): static compression is bounded by the cone of influence, and
+change windows were near-circular once real `git bisect` was used
+([`experiments/ibex/README.md`](../experiments/ibex/README.md)).
 
 ## Overview
 
@@ -12,7 +16,7 @@ verbatim source lines (tier `AST_EXACT`) and ordered by causal distance from the
 Status: research prototype. It is evaluated on **61 real functional bug fixes from
 lowRISC Ibex's git history** (2019–2026), with a held-out split.
 
-## Round 3: change-window slicing (the biggest win so far)
+## Change-window slicing (the biggest static win)
 
 **Idea.** Verification failures rarely arrive alone. CI knows the last revision G
 where the test passed and the first revision B where it fails, and with a failing
@@ -36,7 +40,7 @@ the most recent blamed line), with blame taken at the buggy commit:
 
 | scenario | root cause inside window | window context | window first, then rest of cone (100% recall) |
 |---|---|---|---|
-| sound cone, no history (round 1) | – | – | 15.1k tok (6.8×) |
+| sound cone, no history | – | – | 15.1k tok (6.8×) |
 | **bisect to introducing commit** | 84% | 813 tok (126×) | **1.1k tok (91×)** |
 | CI nightly (window = 1 day) | 84% | 1.5k tok (67×) | 2.0k tok (52×) |
 | CI weekly (7 days) | 86% | 3.2k tok (32×) | 3.4k tok (30×) |
@@ -65,7 +69,7 @@ dates from 2020, which shows why SZZ must use the *most recent* blamed line.
   learned ordering from 15.1× to 16.8× on the temporal test (`experiments/static/stats.py hist`). The root-cause lines were a
   median 74 days old at the buggy commit, against 215 days for a typical cone line.
 
-## Round 2: compression as optimal search
+## Compression as optimal search
 
 **Idea.** An agent debugging a failure reads context until it sees the root cause.
 The context it needs is not the design, or even the cone. It is the *prefix* of the
@@ -88,7 +92,7 @@ checked symptoms per bug; `experiments/static/{rank,model_select,stats}.py`):
 
 | ordering of the sound cone | 10-fold CV, all 61 bugs | temporal: train ≤2020, test 2021–26 (19) |
 |---|---|---|
-| causal distance (`hops`, round 1) | 6.6× vs full design | 9.8× |
+| causal distance (`hops`) | 6.6× vs full design | 9.8× |
 | dataflow first, control deferred | worse than `hops` | 8.9× |
 | **learned $p/c$ (`--order learned`)** | **16.3×** | **15.1×** |
 | gain over `hops` | **2.45×, 95% CI [1.71, 3.47]**, wins 47–49/61, sign test p < 0.001 | 1.54×, CI [0.66, 3.62], 12/19 wins, p = 0.36 (not significant) |

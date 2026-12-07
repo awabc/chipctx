@@ -18,6 +18,10 @@ Case file (JSON; relative paths resolve against the case file, see chipctx/refer
   tests                         [{"name", "vcd"}] more recordings of the same design (other seeds and
                                 tests): patch validation replays the candidate on every one
   defines, incdirs, params      elaboration options
+  after_recording               "hold": after the recording ends, the testbench's clocks keep their period
+                                and its other inputs keep their values (a closed system after reset). A fix
+                                whose run outlives a failing run that stopped early is then replayed past
+                                the end instead of left OPEN (chipctx/extend.py); "extend_edges" bounds it
   partial_recordings            true when the recordings hold only state, inputs and clocks: every
                                 combinational signal is rebuilt once (chipctx/sparse.py) before use
   resim                         optional {"build": "cmd {filelist} {outdir}", "run": "cmd {outdir} {name} [args]",
@@ -64,6 +68,8 @@ class Session:
         self._checker = checker
         self._graphs, self._vcds = {}, {}
         self.engine_hooks = []          # f(engine): e.g. memory images loaded before time 0
+        self.after_recording = None     # "hold": past the recording, clocks keep their period and inputs hold
+        self.extend_edges = None        # how far to replay past the recording (default: max(4 x length, 2000))
 
     @classmethod
     def from_case(cls, path):
@@ -81,6 +87,8 @@ class Session:
             s._checker = load_checker(c["checker"], base)
         if c.get("reference_filelist"):
             s.reference_files = read_filelist(c["reference_filelist"])
+        s.after_recording = c.get("after_recording")
+        s.extend_edges = c.get("extend_edges")
         if c.get("partial_recordings"):
             s.expand_partial()
         return s

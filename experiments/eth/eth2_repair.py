@@ -1,6 +1,6 @@
 """Ethernet v2: reference-free automatic repair (repair_search.search_session): edits along the why-slice
 from the spec's symptom, each judged by testbench-in-the-loop replay of all four tests; stop at the
-first CERTIFIED edit. Measures whether sound validation removes round 4's overfitting.
+first CERTIFIED edit. Measures whether sound validation removes the overfitting seen with golden-run validation.
   python3 experiments/eth/eth2_repair.py WID NW FAMILIES   -> results/eth2/repair/<id>_<families>.json"""
 import glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))

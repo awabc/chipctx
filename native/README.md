@@ -2,7 +2,7 @@
 
 A C++17 extension (`chipctx._native`, built with pybind11) that runs replay about 10× faster than
 the Python engine and gives exactly the same answers. Design and measurements:
-[`docs/round7.md`](../docs/round7.md).
+[`docs/native-core.md`](../docs/native-core.md).
 
 ## Building
 
@@ -21,7 +21,7 @@ forces the Python engine at run time.
 |---|---|
 | `val.h` | 4-state values of any width (one fast 64-bit word, several words beyond) |
 | `wave.{h,cc}` | the recording, parsed once into packed 4-state words and queried by (signal, cycle) |
-| `engine.{h,cc}` | the replay loop (a statement-for-statement port of `Engine.replay` in `chipctx/dyn.py`), a register VM that runs units, and the settle loop that rebuilds partial recordings |
+| `engine.{h,cc}` | the replay loop (a statement-for-statement port of `Engine.replay` in `chipctx/dyn.py`, including `full_from` for replay past the end of a recording), a register VM that runs units, and the settle loop that rebuilds partial recordings |
 | `module.cc` | the Python bindings |
 
 The VM's programs come from [`chipctx/lower.py`](../chipctx/lower.py), which lowers each unit's

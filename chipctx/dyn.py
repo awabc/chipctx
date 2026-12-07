@@ -1215,6 +1215,7 @@ class Engine:
         self._lowered, self._lower_reasons = {}, {}
         self._fill_cache = {}
         self.new_keys = set()          # signals a patch added (no recording can have them)
+        self.full_from = None          # replay: from this state on, every replayable unit runs (past the recording)
         self._rel_version = 0
         self.compiler = Compiler(self)
         self._imemo, self._rcache = {}, {}
@@ -2526,9 +2527,14 @@ class Engine:
                     return oi != new.v
             old = self.value(key, k)
             return not Engine.same(new, old) if old is not None else True
+        full = self.full_from
+        all_comb = [u for u, x in self.units.items() if not x["seq"] and not x.get("rec")] if full is not None else []
+        all_seq = [u for u, x in self.units.items() if x["seq"] and not x.get("rec")] if full is not None else []
         for k in range(k0, k_end + 1):
             # combinational fixpoint inside cycle k
             work = collections.deque(always_comb)
+            if full is not None and k >= full:       # past the recording: nothing recorded to reuse
+                work.extend(u for u in all_comb if u not in always_comb)
             work.extend(u for u in latch_rerun if u not in always_comb)
             latch_rerun = set()
             for key in list(ch[k]):
@@ -2582,6 +2588,8 @@ class Engine:
                 break                              # an observed output already differs: enough
             # clock edge k -> k+1: clocked units that read or hold a changed value
             cand = set(always_seq)
+            if full is not None and k + 1 >= full:
+                cand |= set(all_seq)
             mine_of = collections.defaultdict(list)          # unit -> its keys changed at k
             for key in ch[k]:
                 cand |= {u for u in self.readers_of(key) if self.units[u]["seq"]}

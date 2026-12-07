@@ -1151,6 +1151,9 @@ ReplayResult Engine::replay(const std::vector<std::tuple<int, int, Val>>& forced
         StateMap& chk = st(k);
         // combinational fixpoint inside state k
         std::deque<int> work(always_comb.begin(), always_comb.end());
+        if (k >= full_from)                      // past the recording: nothing recorded to reuse
+            for (size_t u = 0; u < units.size(); u++)
+                if (!units[u].seq && !units[u].rec && !always_comb_set.count((int)u)) work.push_back((int)u);
         for (int u : latch_rerun) if (!always_comb_set.count(u)) work.push_back(u);
         latch_rerun.clear();
         for (int key : chk.keys()) {
@@ -1209,6 +1212,9 @@ ReplayResult Engine::replay(const std::vector<std::tuple<int, int, Val>>& forced
         // clock edge k -> k+1: clocked units that read or hold a changed value
         std::vector<int> cand(always_seq.begin(), always_seq.end());
         std::unordered_set<int> cand_set(cand.begin(), cand.end());
+        if (k + 1 >= full_from)
+            for (size_t u = 0; u < units.size(); u++)
+                if (units[u].seq && !units[u].rec && cand_set.insert((int)u).second) cand.push_back((int)u);
         std::unordered_map<int, std::vector<int>> mine_of;
         for (int key : st(k).keys()) {
             std::vector<int> rs = sigs[key].rd_seq;

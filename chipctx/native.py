@@ -165,6 +165,7 @@ class Native:
         mon = None
         if monitor is not None:
             mon = lambda k: bool(monitor(ch, k))
+        self.n.full_from = e.full_from if e.full_from is not None else 0x7fffffff
         R = self.n.replay(F, k_end, A, k_start, int(max_runs), sorted(stop_keys or ()), mon, int(monitor_every))
         e.horizon = tuple(R["horizon"]) if R["horizon"] is not None else None
         e.stopped_at = R["stopped_at"]

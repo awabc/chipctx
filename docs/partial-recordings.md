@@ -1,10 +1,10 @@
-# Round 8: partial recordings
+# Partial recordings
 
-Until now chipctx assumed a near-complete recording: every signal at every clock edge. The
-handoff named that as the second blocker for industrial use. Real projects do not dump every signal,
+chipctx first assumed a near-complete recording: every signal at every clock edge. Real projects do
+not dump every signal,
 because the files are too big. A common industrial practice is to dump only the **state** (flops,
 latches, memories) and the **inputs**, and rebuild everything else afterwards from the design (Verdi
-calls this "data expansion"). Round 8 makes that work for chipctx, and checks it the same way as
+calls this "data expansion"). chipctx supports that, and checks it the same way as
 everything else: every rebuilt value against the full recording, every verdict against the
 full-recording verdict.
 
@@ -119,7 +119,7 @@ The engine changes in section 3 touch ordinary validation too. Re-run on the ful
 Ethernet and 67 Ibex patch verdicts are unchanged, and so are the 5 real Ibex bugs (verdicts, and 0
 mismatches against the fixed revisions' real recordings). It is also faster, because more units run in
 the VM: all Ethernet patches 271 → 213 s, all Ibex patches 178 → 137 s, real Ibex fixes certified in
-0.6–2.1 s (round 7: 1.3–6.3 s).
+0.6–2.1 s (before: 1.3–6.3 s).
 
 ## 5. Using it
 

@@ -214,6 +214,7 @@ class Engine {
     std::vector<int>* read_log = nullptr;          // during settle(): buffer values a run read
     std::vector<int>* wave_log = nullptr;          // during expand(): recorded values a run read
     long last_expand_runs = 0;                    // unit runs of the last expand() (statistics)
+    int full_from = 0x7fffffff;                   // replay: from this state on, every replayable unit runs
 
     std::vector<Sig> sigs;
     std::vector<Unit> units;

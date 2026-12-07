@@ -1,6 +1,6 @@
 # Task 1: real `git bisect` with a simulator
 
-Round 3 dated each bug with **SZZ**, meaning the most recent commit that `git blame` names
+Change-window slicing ([`docs/static-context.md`](../../docs/static-context.md)) dated each bug with **SZZ**, meaning the most recent commit that `git blame` names
 among the fix's changed lines. This directory replaces that reconstruction with real
 bisection. For each bug, a self-checking RISC-V program runs on Ibex `simple_system` under
 Verilator 5.054. `git bisect run` finds the first failing commit. Then
@@ -72,12 +72,12 @@ Zcmp, k = 3 for minstret, the smallest k whose cone contains the fix):
 `learned` uses `results/prior_ibex.npz`, which was trained on all 61 bugs, including these three
 (in-sample). `hops` has no such leak.
 
-## What this means for the round-3 claim
+## What this means for the change-window claim
 
 1. **The SZZ evaluation is close to circular.** SZZ *defines* the introducing commit as the one
    that last touched the fix lines, so "the window contains the fix" holds by construction
    whenever the fix driver is in the cone. It held even for `64184334`, where SZZ named the
-   wrong commit. The 84% "root cause inside window" in round 3 is therefore an upper bound, not a
+   wrong commit. The 84% "root cause inside window" is therefore an upper bound, not a
    measurement.
 2. **With real bisect, the fix line was in the window for 1 of 3 bugs.** The two misses are not
    noise: they fail for two different structural reasons.
@@ -94,5 +94,5 @@ Zcmp, k = 3 for minstret, the smallest k whose cone contains the fix):
 - Score the window on "a line the window changed is on the symptom→fix causal path" instead of
   "contains the fix line". For miss (b) the window should contain the exposing change
   (`31b2f6c8`'s speculative-increment logic), but I have not measured that.
-- Rerun round 3 with bisect-dated windows for every bug that a test can trigger (HWE-Bench's
+- Rerun change-window slicing with bisect-dated windows for every bug that a test can trigger (HWE-Bench's
   failing tests, Task 2).

@@ -71,10 +71,8 @@ def materialize(patched_file):
     d = os.path.join(tempfile.gettempdir(), "chipctx_patches", hashlib.sha1(data).hexdigest()[:16])
     p = os.path.join(d, os.path.basename(patched_file))
     if not os.path.exists(p):
-        os.makedirs(d, exist_ok=True)
-        tmp = p + ".tmp"
-        open(tmp, "wb").write(data)
-        os.replace(tmp, p)
+        from chipctx import publish_file
+        publish_file(p, lambda f: f.write(data))
     return p
 
 
@@ -110,6 +108,20 @@ def validate_on(session, vcd_path, patched_file, target=None, max_runs=3_000_000
                  seconds=round(time.time() - t0, 1))
         r.update(verdict="fail", failure=f[0].to_json()) if f else r.update(verdict="pass")
         return r
+    n = e.vcd.ncycles
+    res, ch = _replay_and_judge(session, e, units, n - 1, max_runs, every)
+    if res["verdict"] == "open" and res.get("past_end"):
+        past = _replay_past_end(session, files, pl, e, n, max_runs, every)
+        if past is not None:
+            res = past
+    res["seconds"] = round(time.time() - t0, 1)
+    return res
+
+
+def _replay_and_judge(session, e, units, k_end, max_runs, every, full_from=None):
+    """replay the patched units over states -1..k_end and apply the spec. Returns (result, change set);
+    result["past_end"]: the patched run outlives a recording that ends with $finish"""
+    from chipctx.spec import Trace
     spec = session.checker()
     n = e.vcd.ncycles
     found = {}
@@ -121,18 +133,21 @@ def validate_on(session, vcd_path, patched_file, target=None, max_runs=3_000_000
             return True
         return False
 
+    e.full_from = full_from
     # from the initial state (before the first edge), so a patch that acts at the very first edge is replayed too
-    ch = e.replay({}, n - 1, always=units, k_start=-1, max_runs=max_runs, monitor=monitor, monitor_every=every)
+    ch = e.replay({}, k_end, always=units, k_start=-1, max_runs=max_runs, monitor=monitor, monitor_every=every)
     through = e.replayed_through
     finished = e.finished_at is not None and e.horizon is None
+    past_end = False
     if finished:
         through = min(through, e.finished_at - 1)      # the patched run is complete: it ends here
-    elif through >= n - 1 and _outlives_recording(e, ch, n):
+    elif full_from is None and through >= n - 1 and _outlives_recording(e, ch, n):
         e.horizon = (n - 1, "the recording ends with $finish, which the patched design no longer executes there")
         through = n - 2
+        past_end = True
     res = dict(edges=n, replayed_through=through, patched_units=len(units),
                changed_values=sum(len(v) for v in ch.values()), runs=e.stats["replay_runs"])
-    complete = finished or (through >= n - 1)
+    complete = finished or (full_from is None and through >= n - 1)
     if "f" not in found and through is not None and through >= 0:
         # the last monitor call may predate the horizon / budget stop: check exactly what is exact
         f = spec(Trace(e, ch, k_end=through), through, complete=complete)
@@ -148,9 +163,36 @@ def validate_on(session, vcd_path, patched_file, target=None, max_runs=3_000_000
         h = e.horizon[1] if e.horizon else ""
         why = (h if h.startswith(("cannot", "the recording")) else
                f"the patch changes {h} at edge {e.horizon[0]}, which a non-replayable process reads" if e.horizon
-               else "replay budget exhausted")
+               else "the patched run did not finish within the extended recording" if full_from is not None
+               and through >= k_end - 1 else "replay budget exhausted")
         res.update(verdict="open", horizon=e.horizon[0] if e.horizon else through + 1, reason=why)
-    res["seconds"] = round(time.time() - t0, 1)
+        if past_end:
+            res["past_end"] = True
+    return res, ch
+
+
+def _replay_past_end(session, files, pl, e, n, max_runs, every):
+    """The patched run outlives the recording. If the case declares that the testbench's clocks keep
+    their period and its other inputs hold after the recording (chipctx/extend.py), and the recording
+    agrees, replay on past the end with every unit running there. None if that is not possible (the
+    caller keeps OPEN); otherwise the verdict, with the assumption it rests on."""
+    from chipctx import extend
+    if getattr(session, "after_recording", None) != "hold":
+        return None
+    n_more = getattr(session, "extend_edges", None) or max(4 * n, 2000)
+    path, problems = extend.extended_recording(e, n_more)
+    if problems:
+        return None
+    e2 = session.engine(path, files=files, fresh_vcd=True)
+    units, problems = patch_units(session, e2, pl)
+    if problems or not units:
+        return None
+    budget = max_runs + 4 * len(e2.units) * n_more
+    res, _ = _replay_and_judge(session, e2, units, e2.vcd.ncycles - 1, budget, every, full_from=n)
+    res["edges"] = n
+    res["extended_by"] = n_more
+    res["assumes"] = (f"after edge {n - 1} (the end of the recording) the testbench's clocks keep their period "
+                      f"and its other inputs keep their values")
     return res
 
 

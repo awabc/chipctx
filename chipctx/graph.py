@@ -613,7 +613,16 @@ class Builder:
                         tm.visit(lambda x: (self._ev(x, ev), True)[1])
                 except Exception:
                     pass
+                n_drv = len(self.g.drivers)
                 self.walk_stmt(m.body, frozenset(ev), frozenset(), ctx)
+                if len(self.g.drivers) == n_drv and not ctx.get("recorded") and self._ends_run(m.body):
+                    # a self-check that only ends the run ($finish/$stop/$fatal) writes nothing, but replay
+                    # must still re-run it: a patch can change whether (and when) the run ends
+                    deps, fns = set(), set()
+                    self._stmt_reads_all(m.body, deps, fns)
+                    self.g.add_driver(Driver(0, kind, inst_path, lhs=set(), deps=deps | fns | ev,
+                                             lines=self._lines(m.syntax.sourceRange) if m.syntax else set(),
+                                             seq=seq, unit=("proc", m), ast=None))
             elif k in (SK.Net, SK.Variable):
                 init = getattr(m, "initializer", None)
                 key = self._value_key(m)
@@ -638,6 +647,21 @@ class Builder:
                     "$readmemh", "$readmemb", "$value$plusargs", "$test$plusargs", "$system", "$get_initial_random_seed"}
 
     ENDS_RUN = {"$finish", "$stop", "$fatal"}
+
+    def _ends_run(self, body):
+        found = []
+        def cb(x):
+            try:
+                if x.kind == EK.Call and x.isSystemCall and x.subroutineName in self.ENDS_RUN:
+                    found.append(1)
+            except Exception:
+                pass
+            return True
+        try:
+            body.visit(cb)
+        except Exception:
+            pass
+        return bool(found)
 
     def replay_obstacle(self, m, kind):
         """Why procedural block `m` cannot be re-executed edge by edge from recorded values ('' if it can)."""

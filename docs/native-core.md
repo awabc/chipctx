@@ -1,9 +1,35 @@
-# Round 7: a native replay core
+# The native replay core
 
-Round 6 made every patch judgeable, but certifying a fix still cost about 30 seconds of Python on
-Ibex and on Ethernet. The handoff named a faster engine as the first step toward industrial use, with
-the goal "certify a fix on Ibex in well under a second". Round 7 builds that engine. Every verdict is
-unchanged, and every number below is measured on the same patches as before.
+Replay engines, in the order they were built: `Run` walks slang's AST through its constant evaluator
+(the reference); `chipctx/compile.py` compiles units to Python integer code; the native core
+(`native/`, `chipctx/lower.py`, `chipctx/native.py`) runs the replay loop and a VM in C++. All three
+must agree exactly ([`correctness.md`](correctness.md)). Build instructions and the file map:
+[`native/README.md`](../native/README.md).
+
+## Compiled Python (`chipctx/compile.py`)
+
+Every replayable unit is translated once into a Python function over plain integers (2-state
+values, widths and signedness from slang's types), instead of walking the AST through slang's
+constant evaluator at every edge. Supported: blocking and nonblocking assignments to whole
+variables, packed selects (bit, part, indexed part, struct member, nested), unpacked-array
+elements, concatenation targets; if / case / casez / casex / for; block-local variables; calls of
+user functions (compile-time-constant calls are evaluated once through slang); `$finish`; the usual
+operators with signed variants. Anything else falls back to the reference evaluator (`Run`), per
+unit at compile time or per execution at run time (X values, division by zero, out-of-range
+selects).
+
+Coverage: 1,742 of 1,744 units of the Ethernet testbench + MAC, 1,992 of 2,076 of the Ibex system.
+
+The replay loop was the other cost: per-edge writer indexing (it was quadratic), integer comparisons,
+an integer path for memory words, and persistent memory differences carried without re-comparison.
+That took Ethernet replay of a fix that rewrites the RX path from ~60 s to 4 s; Ibex stayed at ~30 s a
+certification, dominated by fallbacks to slang's evaluator.
+
+## The C++ core
+
+Certifying a fix cost about 30 seconds of compiled Python on Ibex and on Ethernet. The goal was
+"certify a fix on Ibex in well under a second". The native core is that engine. Every verdict is
+unchanged, and every number below is measured on the same patches.
 
 ## 1. The choice: a C++ core with an interpreter, not generated code
 
@@ -12,8 +38,8 @@ Options considered:
 | option | for | against |
 |---|---|---|
 | **C++17 extension (pybind11), bytecode VM** | no compiler at validation time; the EDA ecosystem (slang, Verilator) is C++, so slang's API or Verilator can be linked later | hand-written VM |
-| C++ generated per patch (handoff option A) | fastest inner loop | invoking clang per patch costs seconds, which is the whole budget |
-| Verilator for replay (handoff option B) | industrial scale | a build step per patch; forcing recorded values needs `--public-flat-rw`; the horizon logic must be rebuilt on top |
+| C++ generated per patch  | fastest inner loop | invoking clang per patch costs seconds, which is the whole budget |
+| Verilator for replay  | industrial scale | a build step per patch; forcing recorded values needs `--public-flat-rw`; the horizon logic must be rebuilt on top |
 | Rust (PyO3) | memory safety | no toolchain here, and no path to slang/Verilator without a C++ bridge anyway |
 | C | none over C++ | weaker containers, same toolchain |
 
@@ -58,7 +84,7 @@ Also changed along the way:
   That was a memory leak in a long-running MCP server. The callbacks now hold a weak reference, and
   a test checks that an engine is freed.
 
-## 3. Correctness evidence
+## 3. Correctness evidence (see also [`correctness.md`](correctness.md))
 
 The native core is checked against the Python engine at three levels. All checks are exact equality.
 
@@ -81,10 +107,9 @@ The differential checks found two bugs in the existing code:
 
 ## 4. Speed
 
-Same machine (8-core laptop), same patches, one process per design. "Recorded" is the round-6 run
-of each patch from `results/`.
+Same machine (8-core laptop), same patches, one process per design.
 
-| | round 6 (compiled Python) | round 7 (native core) |
+| | compiled Python | native core |
 |---|---|---|
 | Ibex: replay of a fix, whole program to `$finish` (m108, 327 edges, 165k changed values) | 17.5 s | **0.84 s** |
 | Ibex: certify a fix, warm session (m108) | ~30 s | **1.5 s** |
@@ -94,8 +119,8 @@ of each patch from `results/`.
 | Ethernet: certify a fix on 4 tests in sequence (median over 45) | 30.7 s | **4.0 s** |
 | Ethernet: refute a wrong fix (median over 35) | 1.0 s | 0.37 s |
 | Ethernet: slowest certification | 371 s | 11.5 s |
-| All 149 Ethernet patches / all 67 Ibex patches | 2,701 s / 1,620 s | 271 s / 178 s |
-| Real Ibex fixes (5) | 18–75 s | 1.3–6.3 s |
+| All 149 Ethernet patches / all 67 Ibex patches | 2,701 s / 1,620 s | 271 s / 178 s (now 213 s / 137 s) |
+| Real Ibex fixes (5) | 18–75 s | 1.3–6.3 s (now 1.0–3.5 s, with more units in the VM) |
 
 Where a warm Ibex certification's 1.5 s goes now: replay 0.9 s (native core 0.4 s; Python callbacks
 0.5 s, mostly the instruction tracer's string formatting, which the VM does not run), elaborating
@@ -110,10 +135,10 @@ Both are the next steps (section 5).
 
 - **Long runs.** Record an Ibex program of 10⁵–10⁶ cycles and measure replay time and memory. The
   change set is stored per state, so memory grows with the number of changed values. Checkpointed
-  replay (start near the patch's first effect, the handoff's "cheap win") becomes worthwhile here.
+  replay (start near the patch's first effect, the cheap win) becomes worthwhile here.
 - **Elaboration.** Re-elaborating the whole design per patch (0.4 s on Ibex) will dominate on larger
   designs. Reuse unchanged files' syntax trees, or elaborate only the changed modules.
 - **Strings and system tasks in the VM**, so trace printers stop costing Python time.
-- **Untraced values natively.** Reconstructing signals that were never recorded still goes through
-  Python (`Engine.value`). Sparse recordings, the handoff's second industrial blocker, will make this
-  the hot path.
+- **Untraced values natively.** Rebuilding partial recordings now runs in the core
+  ([`partial-recordings.md`](partial-recordings.md)); single queries of unrecorded values during
+  replay still go through Python (`Engine.value`).

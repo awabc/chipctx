@@ -19,8 +19,11 @@ instructions. No golden run is used.
 | `realbugs_eval.py` | for each real bug: explanation, and verdicts on the real fix and on wrong variants of it → `results/ibex_real/eval/` |
 | `mutate.py`, `mut_worker.py`, `mut_summary.py` | injected single-token bugs: generate, build, check which tests catch them → `results/mut/` |
 | `ibex2_validate.py`, `ibex2_summary.py` | verdicts on each injected bug's true fix and a wrong fix → `results/ibex2/` |
+| `past_end.py` | every injected-bug patch again with replay past the end of the recording, plus true fixes vs real reference recordings → `results/ibex2/past_end_*.jsonl`; `past_end.py summary` prints the table |
+| `realbugs_past_end.py` | the 5 real bugs again with replay past the end → `results/ibex_real/past_end.jsonl` |
+| `resim_patch.py` | ground truth for one injected-bug patch: Verilator rebuild and re-run against the ISA model |
 | `gen_prog.py`, `rand*/` | the random test programs |
-| bisect material (`*.S`, `run_test.sh`, `check_slice.py`, ...) | round 3's real `git bisect` study, described in [`ibex/README.md`](ibex/README.md) |
+| bisect material (`*.S`, `run_test.sh`, `check_slice.py`, ...) | the real `git bisect` study of change-window slicing, described in [`ibex/README.md`](ibex/README.md) |
 
 ## Ethernet, a 10G MAC ([`eth/`](eth))
 
@@ -34,7 +37,7 @@ error injection).
 | `eth2_resim.py` | ground truth: rebuild each patched design in Verilator, re-run all four tests, compare with the verdict |
 | `eth2_localize.py` | explanation quality: tokens read until the bug line is visible |
 | `eth2_repair.py` | automatic repair: try edits along the explanation, keep the first CERTIFIED |
-| `eth_*.py`, `patch_eval.py`, `repair_eval.py`, `tb_eth_v1.sv` | the first version of the benchmark (rounds 4 and 5) |
+| `eth_*.py`, `patch_eval.py`, `repair_eval.py`, `tb_eth_v1.sv` | the first version of the benchmark (golden-run based) |
 
 ## Partial recordings ([`sparse/`](sparse))
 
@@ -43,8 +46,8 @@ error injection).
 | `recon.py eth\|ibex <bug>` | reduce a recording to state + inputs, rebuild it, and check every rebuilt value against the full recording |
 | `sweep.py eth\|ibex W N` | re-validate every recorded patch on rebuilt recordings and compare with the full-recording verdict → `results/sparse/` |
 
-## Earlier rounds
+## Earlier approaches
 
 - [`dyn/`](dyn): the first dynamic explanation studies (`dyn_eval.py` on Ibex, `dyn_generic.py` on
   any design with a golden run; `tests/test_limits.py` uses the latter).
-- [`static/`](static): static cone-of-influence slicing and ranking, rounds 1–3.
+- [`static/`](static): static cone-of-influence slicing and ranking ([`docs/static-context.md`](../docs/static-context.md)).

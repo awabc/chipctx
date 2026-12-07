@@ -1,5 +1,5 @@
 """Real Ibex bugs with a failing test judged by Ibex's own kind of checker (the ISA model).
-For every functional bug fix F in results/ibex_fixes_v3.jsonl (rounds 1-3): build F and its parent B
+For every functional bug fix F in results/ibex_fixes_v3.jsonl (the static-context study): build F and its parent B
 with Verilator (traced), run every random test program, and compare each run with the ISS. A program
 that diverges on B and matches on F is a real failing test for that bug: its waveform and B's
 elaborated sources are kept for replay (results/ibex_real/<F>.json, $CHIPCTX_EXT/ibex_real/<F>/).

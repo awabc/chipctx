@@ -68,8 +68,9 @@ def record_fixed(F, cfgrec, prog, tag):
     return out if os.path.exists(out) else None
 
 
-def exactness_multi(s, pm, golden_vcd, max_runs=3_000_000):
-    """exactness() for a multi-file patch: mismatches against the real recording of the fixed design"""
+def exactness_multi(s, pm, golden_vcd, max_runs=3_000_000, past_end=False):
+    """exactness() for a multi-file patch: mismatches against the real recording of the fixed design.
+    past_end: replay on past the end of the recording (chipctx/extend.py) and compare that part too."""
     from chipctx.validate import materialize, changed_lines, patch_units
     from chipctx.vcd import VCD
     pmm = {os.path.realpath(t): materialize(p) for t, p in pm.items()}
@@ -77,6 +78,16 @@ def exactness_multi(s, pm, golden_vcd, max_runs=3_000_000):
     gold = VCD(golden_vcd, clock=None); gold.set_clocks(e.clocks())
     gold.early = {gold.code_of[n] for n, c in e.vcd.code_of.items() if c in e.vcd.early and n in gold.code_of}
     units, problems = patch_units(s, e, {p: changed_lines(t, p) for t, p in pm.items()})
+    if past_end:
+        from chipctx import extend
+        n = e.vcd.ncycles
+        path, problems = extend.extended_recording(e, max(4 * n, 2000))
+        if problems:
+            return dict(skipped=f"cannot extend the recording: {problems[0]}")
+        e = s.engine(path, files=[pmm.get(os.path.realpath(f), f) for f in s.files], fresh_vcd=True)
+        units, _ = patch_units(s, e, {p: changed_lines(t, p) for t, p in pm.items()})
+        e.full_from = n
+        max_runs += 4 * len(e.units) * (e.vcd.ncycles - n)
     ch = e.replay({}, e.vcd.ncycles - 1, always=units, k_start=-1, max_runs=max_runs)
     through = e.replayed_through if e.finished_at is None else min(e.replayed_through, e.finished_at - 1)
     through = min(through, e.vcd.ncycles - 2, gold.ncycles - 2)

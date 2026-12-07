@@ -49,13 +49,16 @@ Tested on two open-source designs: **Ibex**, a real RISC-V processor, and a **10
 Every CERTIFIED and REJECTED verdict was checked against a real re-run of the simulator.
 
 - **5 real bugs** from Ibex's history. chipctx pointed at the lines the real fix changed after
-  reading 213–3,471 tokens (out of ~150,000–200,000 for the whole design). 4 of the 5 real fixes
-  were CERTIFIED, 1 was OPEN, and none was wrongly rejected.
-- **85 injected bugs**, each with a correct fix and a plausible wrong one. Every correct fix was
-  certified or left OPEN, never rejected. Most wrong fixes were rejected in under a second.
+  reading 213–3,471 tokens (out of ~150,000–200,000 for the whole design). All 5 real fixes were
+  CERTIFIED, in 1–4 seconds each.
+- **85 injected bugs**, each with a correct fix and a plausible wrong one. 84 of the 85 correct fixes
+  were certified and none was rejected. Most wrong fixes were rejected in under a second.
   **No verdict ever disagreed with re-simulation.**
 - **Fast.** Checking a fix takes about 1–4 seconds, versus ~80 seconds to rebuild and re-run even
   these small designs.
+- **Handles tests that stop early.** When a bug crashes a test, the recording ends sooner than the
+  fixed design's run would. If you say what the test bench does after that point (for a processor
+  running a program: nothing but keep the clock going), chipctx carries on past the end.
 - **Works from small recordings.** Real projects don't record every signal; it's too much data.
   chipctx only needs the registers and the inputs (Ibex: 1.6 MB instead of 11 MB) and rebuilds
   the rest: 0 wrong values out of 13.5 million checked, and the same verdict for all 216 patches
@@ -94,7 +97,7 @@ but:
 - [`native/`](native/README.md): the C++ engine
 - [`tests/`](tests/README.md): the test designs and what each test proves
 - [`experiments/`](experiments/README.md): how every number above was produced
-- [`docs/HANDOFF.md`](docs/HANDOFF.md): current state and what's next; `docs/round*.md` for the
-  full write-ups
+- [`docs/`](docs): how it works, every result, how correctness is checked; start with
+  [`docs/HANDOFF.md`](docs/HANDOFF.md) for the current state and what's next
 
 Built on the [slang](https://github.com/MikePopoloski/slang) SystemVerilog compiler. MIT license.

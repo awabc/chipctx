@@ -1,7 +1,7 @@
 # chipctx: the library
 
 How chipctx works, what it needs, and where each part lives. The [top-level README](../README.md)
-says what it is for; [`docs/`](../docs) has the full write-ups and measurements.
+says what it is for; [`docs/`](../docs) has the full write-ups and measurements, by topic.
 
 ## The idea
 
@@ -54,7 +54,17 @@ simulator: the combinational units run on the recorded values until nothing chan
 is not uniquely determined, or that a unit cannot compute, is written as `x` (unknown), never
 guessed. On Ibex the reduced recording is 1.6 MB instead of 11.2 MB, every rebuilt value matches the
 full recording, and all 216 recorded patches get the same verdict (`experiments/sparse/`,
-[`docs/round8.md`](../docs/round8.md)).
+[`docs/partial-recordings.md`](../docs/partial-recordings.md)).
+
+### Tests that end early
+
+A failing test often stops early (the bug trips a self-check), while the fixed design would run on.
+With `"after_recording": "hold"` in the case file (after the recording, clocks keep their period and
+other inputs keep their values: true for a CPU running a program from memory), replay continues past
+the end of the recording to the patched run's own end (`extend.py`). The declaration is checked
+against the recording (regular clocks, inputs constant over the second half), and verdicts decided
+past the end say what they assume. Without it, such a fix stays OPEN.
+[`docs/past-the-end.md`](../docs/past-the-end.md)
 
 ## Using it
 
@@ -73,6 +83,8 @@ A JSON file; relative paths resolve against it. Example:
 | `tests` | `[{"name", "vcd"}]`: more recordings; a fix must pass all of them |
 | `defines`, `incdirs`, `params` | elaboration options |
 | `partial_recordings` | `true` when the recordings hold only state, inputs and clocks: chipctx rebuilds the rest once, into `<name>.expanded.vcd` next to each recording |
+| `after_recording` | `"hold"`: after the recording ends, the testbench's clocks keep their period and its other inputs keep their values; replay may continue past the end (checked against the recording) |
+| `extend_edges` | how many clock edges replay may continue past the end (default `max(4 × recorded edges, 2000)`) |
 | `resim` | optional commands to rebuild and re-run, for deciding OPEN verdicts |
 | `vcd_prefix` | VCD scope of the top when it is not the testbench (default `tb.dut`) |
 
@@ -120,8 +132,9 @@ claude mcp add chipctx -- python3 -m chipctx.mcp_server
 | `spec.py` | checkers over recorded or replayed runs (scoreboards, golden comparisons, ...) |
 | `iss.py`, `symptom.py` | a small RISC-V instruction-set model, used as the Ibex spec |
 | `sparse.py` | partial recordings: what to keep, and rebuilding the rest |
+| `extend.py` | replay past the end of a recording: check the declaration, extend the clocks |
 | `vcd.py` | multi-clock VCD reader (the native core has its own, checked against this one) |
 | `mcp_server.py` | the agent tools |
-| `slice.py`, `fold.py`, `reference.py`, `simtarget.py` | static cone slicing, source folding, golden-run comparison, Verilator build introspection (earlier rounds) |
+| `slice.py`, `fold.py`, `reference.py`, `simtarget.py` | static cone slicing, source folding, golden-run comparison, Verilator build introspection (the first, static approach) |
 | `repair_search.py`, `edits.py`, `patchcheck.py`, `crosscheck.py` | repair search, single-token edits (mutants), evaluation helpers |
 | `targets/` | per-design settings (Ibex) |

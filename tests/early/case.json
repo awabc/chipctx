@@ -1,0 +1,9 @@
+{
+  "filelist": "files.f",
+  "top": "tb",
+  "dut": "tb.d",
+  "failing_vcd": "bug.vcd",
+  "checker": "spec_early.py:checker",
+  "defines": ["BUG", "VCDFILE=\"x.vcd\""],
+  "after_recording": "hold"
+}

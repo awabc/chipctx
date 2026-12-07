@@ -24,7 +24,9 @@ def resolve(top, search_globs, exclude=()):
             src = text[defs[f"prim_generic_{n[5:]}"]]
             shim = os.path.join(shimdir, f"{n}.sv")
             body = re.sub(rf"\bprim_generic_{n[5:]}\b", n, src)
-            open(shim, "w").write(body)
+            if not os.path.exists(shim) or open(shim).read() != body:
+                from chipctx import publish_file
+                publish_file(shim, lambda f: f.write(body.encode()))
             text[shim] = body; defs[n] = shim
         if n in seen or n not in defs: continue
         seen.add(n); f = defs[n]
